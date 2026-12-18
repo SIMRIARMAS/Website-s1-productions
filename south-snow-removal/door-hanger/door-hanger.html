@@ -1,0 +1,143 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Door hanger</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+@page{size:4.5in 11.25in;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:Barlow,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.side{width:4.5in;height:11.25in;position:relative;overflow:hidden;page-break-after:always;background:#0b2147;color:#fff}
+/* 0.125in bleed; safe area 0.25in in from trim = 0.375in from edge */
+.in{position:absolute;inset:0.375in;display:flex;flex-direction:column}
+.hole{height:2.05in;flex:none}
+.guide .side::before{content:"";position:absolute;left:50%;top:0.95in;width:1.25in;height:1.25in;margin-left:-.625in;border-radius:50%;border:2px dashed rgba(255,255,255,.5)}
+.guide .side::after{content:"";position:absolute;inset:.125in;border:1px dashed rgba(255,106,19,.7);pointer-events:none}
+h1,h2,.ph{font-family:"Barlow Condensed",sans-serif;font-weight:800;line-height:1;margin:0}
+.logo{display:flex;align-items:center;justify-content:center;gap:7px;font:800 21px "Barlow Condensed";letter-spacing:.2px}
+.logo span{color:#ff6a13}
+h1{font-size:46px;text-align:center;margin:14px 0 10px}
+.art{width:100%;border-radius:10px;display:block}
+ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px;font:600 18.5px Barlow}
+li{display:flex;gap:9px;align-items:center}
+li::before{content:"";width:9px;height:9px;border-radius:50%;background:#ff6a13;flex:none}
+.call{margin-top:auto;background:#ff6a13;border-radius:12px;padding:12px 10px;text-align:center}
+.call small{display:block;font:700 13px Barlow;text-transform:none;opacity:.95}
+.ph{font-size:40px;margin:2px 0}
+.since{text-align:center;font:600 13px Barlow;color:#c9d7ef;margin-top:10px}
+/* back */
+.back{background:#fff;color:#0c1a33}
+.back .top{background:#0b2147;color:#fff;position:absolute;left:0;right:0;top:0;height:3.05in}
+.back h2{font-size:34px;text-align:center;color:#fff;position:relative}
+.back .sub{text-align:center;color:#c9d7ef;font:600 14px Barlow;margin-top:6px;position:relative}
+.plans{display:grid;gap:12px;margin-top:34px}
+.plan{border:2px solid #d5e1ef;border-radius:10px;padding:10px 12px}
+.plan.hot{border-color:#ff6a13}
+.plan b{font:800 21px "Barlow Condensed";display:block}
+.plan p{margin:2px 0 0;font:500 13.5px/1.35 Barlow;color:#46566f}
+.quote{margin-top:14px;background:#e8f1fb;border-radius:10px;padding:10px 12px;font:600 14px Barlow}
+.line{border-bottom:1.5px solid #0b2147;height:24px;margin-top:2px}
+.row{display:flex;gap:10px}.row>div{flex:1}
+.bro{margin-top:14px;font:500 13.5px/1.4 Barlow;color:#46566f;text-align:center}
+.ig{display:flex;justify-content:center;gap:14px;margin-top:6px;font:700 13.5px Barlow;color:#0b2147}
+.ig span{display:inline-flex;align-items:center;gap:4px}
+.back .call{color:#fff}
+.towns{margin-top:16px;font:500 13.5px/1.45 Barlow;color:#46566f;text-align:center}.towns b{display:block;color:#0b2147;font:800 18px "Barlow Condensed"}
+</style></head><body >
+<section class="side">
+ <div class="in">
+  <div class="hole"></div>
+  <div class="logo"><svg width="22" height="22" viewBox="0 0 32 32"><g stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"><path d="M16 3v26M4.7 9.5l22.6 13M4.7 22.5l22.6-13"/><path d="M12 5l4 3 4-3M12 27l4-3 4 3"/></g></svg>South Snow <span>Removal CT</span></div>
+  <h1>Snowed in?<br>We'll dig you out.</h1>
+  <svg class="art" viewBox="0 0 640 400" role="img" aria-label="A plow truck clearing a snowy driveway in front of a house at dawn">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b3a73"/><stop offset="1" stop-color="#f3a76b"/></linearGradient>
+          <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d4e2f5"/></linearGradient>
+          <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff6c8" stop-opacity=".75"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></linearGradient>
+        </defs>
+        <rect width="640" height="400" fill="url(#sky)"/>
+        <!-- far hills -->
+        <path d="M0 250 Q120 200 240 238 T480 222 T640 236 V400 H0Z" fill="#a9bfe0"/>
+        <!-- pines -->
+        <g fill="#2d4c74">
+          <path d="M40 260 l22-70 22 70z"/><path d="M78 262 l16-52 16 52z"/>
+          <path d="M560 255 l24-80 24 80z"/><path d="M600 258 l16-50 16 50z"/>
+        </g>
+        <g fill="#fff" opacity=".9"><path d="M54 214 l8-24 8 24 -8-4z"/><path d="M574 202 l10-27 10 27 -10-5z"/></g>
+        <!-- house -->
+        <g>
+          <rect x="300" y="170" width="200" height="110" fill="#7a3b2e"/>
+          <rect x="300" y="170" width="40" height="110" fill="#62291f"/>
+          <path d="M285 176 L400 102 L515 176Z" fill="#33415c"/>
+          <path d="M283 178 Q300 160 330 150 L400 104 L470 150 Q500 160 517 178 L505 172 L400 112 L295 172Z" fill="#fff"/>
+          <rect x="360" y="210" width="34" height="70" fill="#2a1a16"/>
+          <rect x="414" y="200" width="56" height="40" fill="#ffd27a"/><path d="M442 200v40M414 220h56" stroke="#7a3b2e" stroke-width="4"/>
+          <rect x="316" y="200" width="30" height="34" fill="#ffd27a" opacity=".9"/>
+          <rect x="452" y="118" width="20" height="40" fill="#5b2a20"/><rect x="448" y="112" width="28" height="9" fill="#fff"/>
+        </g>
+        <!-- ground snow -->
+        <path d="M0 278 Q160 266 320 276 T640 272 V400 H0Z" fill="url(#snow)"/>
+        <!-- cleared driveway -->
+        <path d="M352 280 L398 280 L470 400 L250 400Z" fill="#5b6b82"/>
+        <path d="M352 280 L398 280 L470 400 L455 400 L392 286 L358 286 L262 400 L250 400Z" fill="#45546b"/>
+        <!-- snow banks -->
+        <path d="M228 400 Q236 350 300 322 Q330 300 352 282 L262 400Z" fill="#fff"/>
+        <path d="M480 400 Q470 352 432 330 Q408 306 398 282 L466 400Z" fill="#fff"/>
+        <!-- plow truck (driving left) -->
+        <g transform="translate(70 290)">
+          <ellipse cx="110" cy="92" rx="120" ry="10" fill="#0b2147" opacity=".25"/>
+          <!-- bed -->
+          <rect x="96" y="28" width="118" height="44" rx="4" fill="#e85a05"/>
+          <rect x="96" y="28" width="118" height="10" fill="#ff7d33"/>
+          <!-- cab -->
+          <path d="M34 72 V36 Q34 26 44 24 L70 6 Q74 2 82 2 H104 V72Z" fill="#ff6a13"/>
+          <path d="M52 30 L74 12 H98 V30Z" fill="#bcd6f2"/>
+          <path d="M58 26 L76 14 H84 L66 26Z" fill="#fff" opacity=".7"/>
+          <rect x="34" y="50" width="70" height="4" fill="#c84d04"/>
+          <!-- light bar -->
+          <rect x="70" y="-4" width="30" height="7" rx="3" fill="#ffb21a"/>
+          <!-- headlight -->
+          <rect x="34" y="40" width="8" height="8" rx="2" fill="#fff6c8"/>
+          <!-- plow blade -->
+          <path d="M-6 36 Q-18 58 -6 84 L14 84 L14 36Z" fill="#ffc21a"/>
+          <path d="M-6 36 Q-18 58 -6 84 L-2 84 Q-12 58 -2 36Z" fill="#d99c00"/>
+          <rect x="14" y="58" width="22" height="8" fill="#33415c"/>
+          <!-- snow spray -->
+          <g fill="#fff"><circle cx="-16" cy="80" r="8"/><circle cx="-26" cy="70" r="6"/><circle cx="-12" cy="66" r="5"/><circle cx="-30" cy="84" r="5"/></g>
+          <!-- wheels -->
+          <g><circle cx="62" cy="76" r="16" fill="#1a2233"/><circle cx="62" cy="76" r="7" fill="#9aa8bd"/><circle cx="176" cy="76" r="16" fill="#1a2233"/><circle cx="176" cy="76" r="7" fill="#9aa8bd"/></g>
+        </g>
+        <!-- falling snow -->
+        <g fill="#fff">
+          <circle  cx="60" cy="20" r="2.5" style="animation-duration:9s"/>
+          <circle  cx="150" cy="0" r="2" style="animation-duration:11s;animation-delay:-3s"/>
+          <circle  cx="230" cy="40" r="3" style="animation-duration:8s;animation-delay:-5s"/>
+          <circle  cx="330" cy="10" r="2" style="animation-duration:12s;animation-delay:-1s"/>
+          <circle  cx="420" cy="30" r="2.5" style="animation-duration:10s;animation-delay:-6s"/>
+          <circle  cx="520" cy="0" r="3" style="animation-duration:9s;animation-delay:-2s"/>
+          <circle  cx="600" cy="50" r="2" style="animation-duration:13s;animation-delay:-7s"/>
+          <circle  cx="270" cy="0" r="1.8" style="animation-duration:10s;animation-delay:-8s"/>
+        </g>
+      </svg>
+  <ul><li>Driveway plowing</li><li>Snow blowing and shoveling</li><li>Walkways and steps</li><li>Salting and sanding</li><li>Homes and businesses</li></ul>
+  <div class="call"><small>Call or text for a free quote</small><div class="ph">(860) 555-0142</div><small>Fully insured</small></div>
+  <div class="since">Two local brothers · Clearing CT since 2020</div>
+ </div>
+</section>
+<section class="side back">
+ <div class="top"></div>
+ <div class="in">
+  <div class="hole"></div>
+  <h2>We're plowing on your street</h2>
+  <div class="sub">Let us take care of the snow this winter.</div>
+  <div class="plans">
+   <div class="plan hot"><b>Seasonal contract</b><p>One price for the whole winter. You're on our route every time it snows. No calls needed.</p></div>
+   <div class="plan"><b>Per storm</b><p>No commitment. Call or text when it starts snowing and we'll add you to the route.</p></div>
+  </div>
+  <div class="quote">Your quote
+   <div class="row"><div><div class="line"></div><span style="font-size:12px;color:#46566f">Seasonal</span></div><div><div class="line"></div><span style="font-size:12px;color:#46566f">Per storm</span></div></div>
+  </div>
+  <div class="bro">We're two brothers who run every job ourselves. You get the owners on your driveway, not a random crew.</div>
+  <div class="ig"><span><svg width="14" height="14" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="17.3" cy="6.7" r="1.4" fill="currentColor"/></svg>@the.color.ri</span><span><svg width="14" height="14" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="17.3" cy="6.7" r="1.4" fill="currentColor"/></svg>@11.solis</span></div>
+  <div class="towns"><b>Serving</b> Hartford · West Hartford · Wethersfield · Newington · Rocky Hill · Glastonbury · Manchester · Berlin · New Britain · Cromwell</div>
+  <div class="call"><small>Call or text anytime</small><div class="ph">(860) 555-0142</div></div>
+ </div>
+</section>
+</body></html>
