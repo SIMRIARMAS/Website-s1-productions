@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>South Snow Removal CT</title>
+<meta name="claude:search" content="A mobile-first website for a Connecticut snow removal business run by two brothers. Visitors can call or text, see services, the towns served and the equipment, read about the owners and find their Instagram accounts, and fill in a quote request. Deep winter blue with an illustrated plow truck clearing a driveway at dawn, white snow and safety-orange accents. A local service landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#08142a);--ink:light-dark(#0c1a33,#eef4ff);--soft:light-dark(#46566f,#a9b8d0);
+  --deep:#0b2147;--deep2:#122e5e;--ice:light-dark(#e8f1fb,#0f2042);--line:light-dark(#d5e1ef,#1e3560);
+  --orange:#ff6a13;--orange2:#e85a05}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:76px}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1.05;margin:0 0 .4em;font-weight:800}
+h2{font-size:clamp(32px,5vw,48px)}
+h3{font-size:24px;font-weight:700}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+img,svg{max-width:100%;display:block}
+.band{padding-block:clamp(40px,6vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:10px;font:600 17px Barlow,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.o{background:var(--orange);color:#fff}.btn.o:hover{background:var(--orange2)}
+.btn.w{background:#fff;color:var(--deep)}
+.btn.g{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font:800 22px "Barlow Condensed",sans-serif;text-decoration:none;white-space:nowrap}
+.logo span{color:var(--orange)}
+nav .links{display:flex;gap:22px;font-weight:500}
+nav .links a{text-decoration:none;opacity:.85}nav .links a:hover{opacity:1}
+nav .btn{min-height:42px;padding:0 16px}
+@media(max-width:820px){nav .links{display:none}}
+
+/* hero */
+.hero{background:var(--deep);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(42px,6.4vw,72px)}
+.hero p{color:#c9d7ef;font-size:19px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 18px}
+.ticks{display:flex;flex-wrap:wrap;gap:8px 18px;padding:0;margin:0;list-style:none;color:#c9d7ef;font-size:15px}
+.ticks li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--orange);margin-right:8px;vertical-align:middle}
+.scene{border-radius:16px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.scene{order:-1}}
+
+/* services */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:26px}
+.card{background:var(--ice);border-radius:14px;padding:24px}
+.card svg{width:44px;height:44px;margin-bottom:14px}
+.card p{color:var(--soft);margin:0;font-size:16px}
+.lede{color:var(--soft);font-size:19px}
+
+/* plans */
+.plans{background:var(--ice)}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:26px}
+.plan>div{background:var(--bg);border-radius:14px;padding:26px;border:2px solid var(--line)}
+.plan>div.hot{border-color:var(--orange)}
+.plan .tag{display:inline-block;background:var(--orange);color:#fff;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;margin-bottom:10px}
+.plan ul{padding-left:20px;margin:10px 0 0;color:var(--soft)}
+.plan li{margin:4px 0}
+
+/* about */
+.about{background:var(--deep);color:#fff}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.about p{color:#c9d7ef}
+.about .sign{font:700 22px "Barlow Condensed",sans-serif;color:#fff;margin-top:6px}
+.duo{background:var(--deep2);border-radius:16px;padding:20px}
+.pic{margin:0 0 20px;border-radius:12px;overflow:hidden;position:relative}
+.pic img,.pic svg{width:100%;aspect-ratio:400/260;object-fit:cover}
+.pic figcaption{position:absolute;left:12px;bottom:10px;font-size:14px;color:#cfe0ff}
+@media(max-width:820px){.about .wrap{grid-template-columns:1fr}}
+.ig{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.ig a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:99px;background:rgba(255,255,255,.1);color:#fff;text-decoration:none;font-weight:600}
+.ig a:hover{background:rgba(255,255,255,.18)}
+.gear{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.gear div{background:rgba(255,255,255,.07);border-radius:12px;padding:14px 16px}
+.gear b{display:block;font:700 20px "Barlow Condensed",sans-serif;color:#fff}
+.gear span{font-size:14px;color:#a9bcdc}
+.note{font-size:13px;color:#8ea3c7;margin-top:10px}
+
+/* towns */
+.towns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;padding:0;list-style:none}
+.towns li{background:var(--ice);border-radius:99px;padding:8px 16px;font-weight:600}
+
+/* quote */
+.quote .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px)}
+@media(max-width:820px){.quote .wrap{grid-template-columns:1fr}}
+form{background:var(--ice);border-radius:16px;padding:clamp(18px,3vw,30px);display:grid;gap:14px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px Barlow,sans-serif;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:90px;resize:vertical}
+.done{display:none;background:var(--bg);border-radius:12px;padding:18px;border:2px solid var(--orange)}
+.done pre{white-space:pre-wrap;font:15px/1.5 Barlow,sans-serif;margin:8px 0 12px;color:var(--soft)}
+.contact{display:grid;gap:14px;margin-top:22px}
+.contact a{font:800 30px "Barlow Condensed",sans-serif;text-decoration:none;color:var(--orange)}
+.contact small{display:block;color:var(--soft);font-size:15px}
+
+/* faq */
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{font-weight:600;font-size:18px;cursor:pointer;list-style-position:outside}
+details p{color:var(--soft);margin:10px 0 0}
+
+footer{background:#061227;color:#9fb2d3;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+
+/* sticky call bar (phones) */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:10px max(12px,env(safe-area-inset-left));padding-bottom:max(10px,env(safe-area-inset-bottom));background:var(--deep);box-shadow:0 -6px 20px rgba(0,0,0,.25)}
+.bar .btn{min-height:50px;padding:0 8px;font-size:16px}
+@media(min-width:821px){.bar{display:none}body{padding-bottom:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flake{animation:none!important}}
+.flake{animation:fall linear infinite}
+@keyframes fall{from{transform:translateY(-20px)}to{transform:translateY(380px)}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#top">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M16 3v26M4.7 9.5l22.6 13M4.7 22.5l22.6-13"/><path d="M12 5l4 3 4-3M12 27l4-3 4 3" fill="none"/></g></svg>
+    South Snow <span>Removal CT</span>
+  </a>
+  <div class="links"><a href="#services">Services</a><a href="#plans">Plans</a><a href="#about">About us</a><a href="#area">Service area</a><a href="#quote">Free quote</a></div>
+  <a class="btn o" href="tel:+18605550142">Call now</a>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Snowed in? We'll dig you out.</h1>
+      <p>Driveways, walkways and lots cleared fast across Connecticut. Seasonal contracts or one storm at a time, from two brothers who've been showing up when it's coming down since 2020.</p>
+      <div class="cta">
+        <a class="btn o" href="tel:+18605550142">Call (860) 555-0142</a>
+        <a class="btn g" href="#quote">Get a free quote</a>
+      </div>
+      <ul class="ticks"><li>Out before you leave for work</li><li>Fully insured</li><li>Residential and commercial</li></ul>
+    </div>
+
+    <div class="scene">
+      <svg viewBox="0 0 640 400" role="img" aria-label="A plow truck clearing a snowy driveway in front of a house at dawn">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b3a73"/><stop offset="1" stop-color="#f3a76b"/></linearGradient>
+          <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d4e2f5"/></linearGradient>
+          <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff6c8" stop-opacity=".75"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></linearGradient>
+        </defs>
+        <rect width="640" height="400" fill="url(#sky)"/>
+        <!-- far hills -->
+        <path d="M0 250 Q120 200 240 238 T480 222 T640 236 V400 H0Z" fill="#a9bfe0"/>
+        <!-- pines -->
+        <g fill="#2d4c74">
+          <path d="M40 260 l22-70 22 70z"/><path d="M78 262 l16-52 16 52z"/>
+          <path d="M560 255 l24-80 24 80z"/><path d="M600 258 l16-50 16 50z"/>
+        </g>
+        <g fill="#fff" opacity=".9"><path d="M54 214 l8-24 8 24 -8-4z"/><path d="M574 202 l10-27 10 27 -10-5z"/></g>
+        <!-- house -->
+        <g>
+          <rect x="300" y="170" width="200" height="110" fill="#7a3b2e"/>
+          <rect x="300" y="170" width="40" height="110" fill="#62291f"/>
+          <path d="M285 176 L400 102 L515 176Z" fill="#33415c"/>
+          <path d="M283 178 Q300 160 330 150 L400 104 L470 150 Q500 160 517 178 L505 172 L400 112 L295 172Z" fill="#fff"/>
+          <rect x="360" y="210" width="34" height="70" fill="#2a1a16"/>
+          <rect x="414" y="200" width="56" height="40" fill="#ffd27a"/><path d="M442 200v40M414 220h56" stroke="#7a3b2e" stroke-width="4"/>
+          <rect x="316" y="200" width="30" height="34" fill="#ffd27a" opacity=".9"/>
+          <rect x="452" y="118" width="20" height="40" fill="#5b2a20"/><rect x="448" y="112" width="28" height="9" fill="#fff"/>
+        </g>
+        <!-- ground snow -->
+        <path d="M0 278 Q160 266 320 276 T640 272 V400 H0Z" fill="url(#snow)"/>
+        <!-- cleared driveway -->
+        <path d="M352 280 L398 280 L470 400 L250 400Z" fill="#5b6b82"/>
+        <path d="M352 280 L398 280 L470 400 L455 400 L392 286 L358 286 L262 400 L250 400Z" fill="#45546b"/>
+        <!-- snow banks -->
+        <path d="M228 400 Q236 350 300 322 Q330 300 352 282 L262 400Z" fill="#fff"/>
+        <path d="M480 400 Q470 352 432 330 Q408 306 398 282 L466 400Z" fill="#fff"/>
+        <!-- plow truck (driving left) -->
+        <g transform="translate(70 290)">
+          <ellipse cx="110" cy="92" rx="120" ry="10" fill="#0b2147" opacity=".25"/>
+          <!-- bed -->
+          <rect x="96" y="28" width="118" height="44" rx="4" fill="#e85a05"/>
+          <rect x="96" y="28" width="118" height="10" fill="#ff7d33"/>
+          <!-- cab -->
+          <path d="M34 72 V36 Q34 26 44 24 L70 6 Q74 2 82 2 H104 V72Z" fill="#ff6a13"/>
+          <path d="M52 30 L74 12 H98 V30Z" fill="#bcd6f2"/>
+          <path d="M58 26 L76 14 H84 L66 26Z" fill="#fff" opacity=".7"/>
+          <rect x="34" y="50" width="70" height="4" fill="#c84d04"/>
+          <!-- light bar -->
+          <rect x="70" y="-4" width="30" height="7" rx="3" fill="#ffb21a"/>
+          <!-- headlight -->
+          <rect x="34" y="40" width="8" height="8" rx="2" fill="#fff6c8"/>
+          <!-- plow blade -->
+          <path d="M-6 36 Q-18 58 -6 84 L14 84 L14 36Z" fill="#ffc21a"/>
+          <path d="M-6 36 Q-18 58 -6 84 L-2 84 Q-12 58 -2 36Z" fill="#d99c00"/>
+          <rect x="14" y="58" width="22" height="8" fill="#33415c"/>
+          <!-- snow spray -->
+          <g fill="#fff"><circle cx="-16" cy="80" r="8"/><circle cx="-26" cy="70" r="6"/><circle cx="-12" cy="66" r="5"/><circle cx="-30" cy="84" r="5"/></g>
+          <!-- wheels -->
+          <g><circle cx="62" cy="76" r="16" fill="#1a2233"/><circle cx="62" cy="76" r="7" fill="#9aa8bd"/><circle cx="176" cy="76" r="16" fill="#1a2233"/><circle cx="176" cy="76" r="7" fill="#9aa8bd"/></g>
+        </g>
+        <!-- falling snow -->
+        <g fill="#fff">
+          <circle class="flake" cx="60" cy="20" r="2.5" style="animation-duration:9s"/>
+          <circle class="flake" cx="150" cy="0" r="2" style="animation-duration:11s;animation-delay:-3s"/>
+          <circle class="flake" cx="230" cy="40" r="3" style="animation-duration:8s;animation-delay:-5s"/>
+          <circle class="flake" cx="330" cy="10" r="2" style="animation-duration:12s;animation-delay:-1s"/>
+          <circle class="flake" cx="420" cy="30" r="2.5" style="animation-duration:10s;animation-delay:-6s"/>
+          <circle class="flake" cx="520" cy="0" r="3" style="animation-duration:9s;animation-delay:-2s"/>
+          <circle class="flake" cx="600" cy="50" r="2" style="animation-duration:13s;animation-delay:-7s"/>
+          <circle class="flake" cx="270" cy="0" r="1.8" style="animation-duration:10s;animation-delay:-8s"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <h2>What we clear</h2>
+    <p class="lede">Tell us what needs to be done and we'll take care of it, every storm, all winter.</p>
+    <div class="grid" id="svc"></div>
+  </div>
+</section>
+
+<section class="band plans" id="plans">
+  <div class="wrap">
+    <h2>Pick how you want it handled</h2>
+    <p class="lede">Lock in the whole winter, or just call us when you need us. Prices depend on the size of your driveway or lot, so we'll give you an exact number up front.</p>
+    <div class="plan">
+      <div class="hot">
+        <span class="tag">Most popular</span>
+        <h3>Seasonal contract</h3>
+        <p>One price for the whole winter. You're on our route automatically, so we come every time it snows. No calls needed.</p>
+        <ul><li>Every storm over 2 inches</li><li>Priority before per-storm customers</li><li>Salt and sand available as an add-on</li></ul>
+      </div>
+      <div>
+        <h3>Per storm</h3>
+        <p>No commitment. Call or text when the snow starts and we'll add you to that storm's route.</p>
+        <ul><li>Pay only when we come out</li><li>Great for light winters</li><li>Same-day service when we can fit you in</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band about" id="about">
+  <div class="wrap">
+    <div>
+      <h2>Two brothers. One crew. Let us take care of it.</h2>
+      <p>Hey, we're the brothers behind South Snow Removal CT. We've been clearing Connecticut driveways since 2020, and we run the whole operation ourselves, from answering your call to running the plow at 4 a.m. You won't get a random crew. You get us, on your driveway.</p>
+      <p>We started with a couple of shovels and a lot less equipment than we have now. We built this one storm and one customer at a time, and we still treat every driveway like it's our mom's.</p>
+      <p>So stay inside, keep warm, and let us handle the snow. We're more than ready to work for you.</p>
+      <div class="sign">Proudly clearing CT since 2020</div>
+      <div class="ig">
+        <a href="https://www.instagram.com/the.color.ri/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>@the.color.ri</a>
+        <a href="https://www.instagram.com/11.solis/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>Santi · @11.solis</a>
+      </div>
+    </div>
+    <div class="duo">
+      <figure class="pic" id="pic">
+        <svg viewBox="0 0 400 260" aria-hidden="true"><rect width="400" height="260" fill="#1d3b70"/><g fill="#3a5a92"><circle cx="160" cy="96" r="34"/><path d="M96 230q8-78 64-84t64 84z"/><circle cx="244" cy="100" r="32"/><path d="M182 230q6-72 62-78t62 78z"/></g></svg>
+        <figcaption>Your photo of the two of you goes here</figcaption>
+      </figure>
+      <h3>Our equipment</h3>
+      <p style="margin:0;color:#a9bcdc;font-size:16px">Maintained and ready before the first flake falls.</p>
+      <div class="gear" id="gear"></div>
+      <p class="note">Sample list. Swap in what you actually run.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="area">
+  <div class="wrap">
+    <h2>Where we plow</h2>
+    <p class="lede">We serve homes and businesses in these Connecticut towns. Don't see yours? Call us anyway, we may still be able to fit you in.</p>
+    <ul class="towns" id="towns"></ul>
+    <p class="note" style="color:var(--soft)">Sample towns. Replace with your real service area.</p>
+  </div>
+</section>
+
+<section class="band quote plans" id="quote">
+  <div class="wrap">
+    <div>
+      <h2>Get a free quote</h2>
+      <p class="lede">Send us a few details and we'll get back to you with a price, usually the same day.</p>
+      <div class="contact">
+        <div><a href="tel:+18605550142">(860) 555-0142</a><small>Call or text anytime, including during storms</small></div>
+        <div><a href="mailto:hello@southsnowremovalct.com" style="font-size:22px">hello@southsnowremovalct.com</a><small>For quotes and seasonal contracts</small></div>
+      </div>
+      <p class="note" style="color:var(--soft)">Sample phone and email.</p>
+    </div>
+
+    <form id="qf" novalidate>
+      <div class="row">
+        <label>Name<input id="q-name" name="name" autocomplete="name" required></label>
+        <label>Phone<input id="q-phone" name="phone" type="tel" autocomplete="tel" required></label>
+      </div>
+      <label>Address<input id="q-addr" name="address" autocomplete="street-address" required></label>
+      <div class="row">
+        <label>Service
+          <select id="q-svc" name="service">
+            <option>Driveway plowing</option><option>Snow blowing and shoveling</option><option>Walkways and steps</option><option>Salting and sanding</option><option>Commercial lot</option>
+          </select>
+        </label>
+        <label>Plan
+          <select id="q-plan" name="plan"><option>Seasonal contract</option><option>Per storm</option><option>Not sure yet</option></select>
+        </label>
+      </div>
+      <label>Driveway size
+        <select id="q-size" name="size"><option>1 car</option><option>2 cars</option><option>3 to 4 cars</option><option>Long or extra wide</option><option>Commercial lot</option></select>
+      </label>
+      <label>Anything else?<textarea id="q-notes" name="notes" placeholder="Steep driveway, gate code, best time to reach you…"></textarea></label>
+      <button class="btn o" type="submit">Send my quote request</button>
+      <div class="done" id="done" role="status">
+        <strong>Thanks! Here's your request:</strong>
+        <pre id="sum"></pre>
+        <a class="btn o" id="smsl" href="#">Text it to us</a>
+        <button class="btn w" type="button" id="cp" style="box-shadow:inset 0 0 0 2px var(--line)">Copy</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap" style="max-width:820px">
+    <h2>Questions we get a lot</h2>
+    <div id="faqs"></div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <span>© 2026 South Snow Removal CT · Since 2020 · Fully insured</span>
+    <span><a href="https://www.instagram.com/the.color.ri/">@the.color.ri</a> · <a href="https://www.instagram.com/11.solis/">@11.solis</a> · <a href="tel:+18605550142">(860) 555-0142</a></span>
+  </div>
+</footer>
+
+<div class="bar">
+  <a class="btn o" href="tel:+18605550142">Call</a>
+  <a class="btn w" href="sms:+18605550142">Text</a>
+  <a class="btn g" href="#quote">Quote</a>
+</div>
+
+<script>
+{
+  const ic = {
+    plow:'<path d="M6 30h26v-8H20l-4-8H8z" fill="#ff6a13"/><path d="M2 18q-3 7 0 14h4V18z" fill="#ffc21a"/><circle cx="12" cy="33" r="5" fill="#0b2147"/><circle cx="28" cy="33" r="5" fill="#0b2147"/>',
+    blow:'<rect x="10" y="18" width="22" height="14" rx="3" fill="#ff6a13"/><path d="M28 18l8-12" stroke="#0b2147" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="36" r="4" fill="#0b2147"/><circle cx="30" cy="36" r="4" fill="#0b2147"/><circle cx="8" cy="10" r="3" fill="#9ec3ef"/><circle cx="16" cy="6" r="2.5" fill="#9ec3ef"/>',
+    walk:'<path d="M6 38h10v-8h10v-8h10v-8h6" stroke="#0b2147" stroke-width="4" fill="none" stroke-linejoin="round"/><circle cx="12" cy="12" r="6" fill="#ff6a13"/>',
+    salt:'<path d="M14 6h16l4 10H10z" fill="#0b2147"/><rect x="10" y="16" width="24" height="10" rx="2" fill="#ff6a13"/><g fill="#9ec3ef"><circle cx="14" cy="32" r="2"/><circle cx="22" cy="36" r="2"/><circle cx="30" cy="32" r="2"/><circle cx="18" cy="40" r="1.6"/><circle cx="27" cy="40" r="1.6"/></g>',
+    roof:'<path d="M4 24L22 8l18 16" stroke="#0b2147" stroke-width="4" fill="none" stroke-linejoin="round"/><path d="M8 22L22 10l14 12v4H8z" fill="#fff" stroke="#9ec3ef" stroke-width="2"/><rect x="12" y="26" width="20" height="14" fill="#ff6a13"/>',
+    lot:'<rect x="4" y="8" width="36" height="30" rx="3" fill="#0b2147"/><path d="M14 8v12M24 8v12M34 8v12" stroke="#fff" stroke-width="2.5"/><rect x="8" y="26" width="10" height="7" rx="2" fill="#ff6a13"/>'
+  };
+  const svc = [
+    ['plow','Driveway plowing','Fast, clean plowing so you can get out the door on time.'],
+    ['blow','Snow blowing and shoveling','For tight spaces, garage fronts and spots a plow can\'t reach.'],
+    ['walk','Walkways and steps','Front walks, stairs and porches cleared so no one slips.'],
+    ['salt','Salting and sanding','Treatment after the storm to keep ice from forming.'],
+    ['roof','Roof snow removal','Taking heavy snow off before it causes leaks or damage.'],
+    ['lot','Commercial lots','Parking lots and entrances cleared before you open.']
+  ];
+  document.getElementById('svc').innerHTML = svc.map(([i,t,d]) =>
+    `<div class="card"><svg viewBox="0 0 44 44" aria-hidden="true">${ic[i]}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+  const gear = [['Plow truck','Pickup with a straight blade'],['Snow blowers','Two-stage, for walks and tight spots'],['Salt spreader','Tailgate spreader for ice'],['Shovels and tools','For steps, decks and edges']];
+  document.getElementById('gear').innerHTML = gear.map(([b,s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('');
+
+  const towns = ['Hartford','West Hartford','Wethersfield','Newington','Rocky Hill','Glastonbury','Manchester','Berlin','New Britain','Cromwell'];
+  document.getElementById('towns').innerHTML = towns.map(t => `<li>${t}</li>`).join('');
+
+  const faqs = [
+    ['When do you come out?','We start once about 2 inches have fallen and keep coming back during big storms so it never gets out of hand. Seasonal customers are always first on the route.'],
+    ['Do I have to be home?','No. Just make sure cars are out of the way of the plow if you can, and let us know about anything buried under the snow like edging or a low wall.'],
+    ['How do I pay?','We\'ll go over payment when we send your quote. Seasonal contracts can be paid up front or split into installments.'],
+    ['Are you insured?','Yes, we\'re fully insured, so your property is protected while we work.'],
+    ['Do you do commercial properties?','Yes. We clear parking lots, entrances and walkways for local businesses, and we can schedule around your opening hours.']
+  ];
+  document.getElementById('faqs').innerHTML = faqs.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+  const f = document.getElementById('qf'), done = document.getElementById('done'), sum = document.getElementById('sum');
+  const val = id => document.getElementById(id).value.trim();
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    for (const id of ['q-name','q-phone','q-addr']) {
+      const el = document.getElementById(id);
+      if (!el.value.trim()) { el.focus(); el.style.borderColor = 'var(--orange)'; return; }
+      el.style.borderColor = '';
+    }
+    const text = `Quote request\nName: ${val('q-name')}\nPhone: ${val('q-phone')}\nAddress: ${val('q-addr')}\nService: ${val('q-svc')}\nPlan: ${val('q-plan')}\nDriveway: ${val('q-size')}` + (val('q-notes') ? `\nNotes: ${val('q-notes')}` : '');
+    sum.textContent = text;
+    document.getElementById('smsl').href = 'sms:+18605550142?&body=' + encodeURIComponent(text);
+    done.style.display = 'block';
+    done.scrollIntoView({block:'nearest'});
+  });
+  document.getElementById('cp').addEventListener('click', async e => {
+    try { await navigator.clipboard.writeText(sum.textContent); e.target.textContent = 'Copied'; }
+    catch { e.target.textContent = 'Copy failed'; }
+  });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
