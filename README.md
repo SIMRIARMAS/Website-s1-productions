@@ -10,3 +10,10 @@ To personalize it, edit the `CONFIG` block near the bottom of `index.html` (name
 ## S1 Editor (video & photo editor)
 
 `editor/` is a separate installable web app for editing videos and photos on your phone. See [`editor/README.md`](editor/README.md).
+
+## S Snow Removal CT (snow/)
+
+`snow/index.html` is a separate one-page site for the snow removal brand. It's one file with no build step: open it in a browser to see it.
+
+Placeholders to replace (search the file for `PLACEHOLDER`): salting price, fleet/crew photos, customer reviews.
+The booking form currently opens a pre-filled text message to 203-606-7553; a version that sends requests directly comes next.

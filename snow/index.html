@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>S Snow Removal CT | Driveways cleared before Shabbat</title>
+<meta name="description" content="Residential snow removal in Hamden, North Haven and New Haven, CT. Driveway and walkway cleared before Friday evening, early plowing Sunday. Call or text 203-606-7553.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d7141a'/%3E%3Ctext x='32' y='45' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='40' text-anchor='middle' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+/* ---------- Base ---------- */
+:root{
+  --red:#d7141a;          /* buttons: white text on this = 5:1 contrast */
+  --red-bright:#ff4d52;   /* red text on black = 6:1 contrast */
+  --black:#0a0a0b;
+  --ink:#f5f5f7;
+  --muted:#c7c7cc;        /* still 11:1 on black */
+  --glass:rgba(255,255,255,.07);
+  --glass-strong:rgba(22,22,24,.78);
+  --line:rgba(255,255,255,.14);
+  --radius:22px;
+  --bar-h:76px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--black);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:1.0625rem; /* 17px, grows with phone text size */
+  line-height:1.55;
+  padding-bottom:calc(var(--bar-h) + env(safe-area-inset-bottom));
+  overflow-x:hidden;
+}
+body::before{ /* soft red glow behind everything */
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(60rem 40rem at 85% -10%,rgba(215,20,26,.28),transparent 60%),
+    radial-gradient(50rem 40rem at -10% 60%,rgba(215,20,26,.14),transparent 60%);
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em;margin:0 0 .5em}
+h2{font-size:clamp(1.9rem,6vw,2.8rem);font-weight:800}
+h3{font-size:1.25rem;font-weight:700}
+p{margin:0 0 1em}
+.wrap{width:min(1100px,100% - 2.5rem);margin-inline:auto}
+section{padding:4.5rem 0}
+.eyebrow{display:inline-block;color:var(--red-bright);font-weight:700;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.75rem}
+.lead{color:var(--muted);font-size:1.15rem;max-width:38rem}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:#000;padding:.75rem 1rem;z-index:100;border-radius:0 0 10px 0}
+.skip:focus{left:0}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:8px}
+
+/* ---------- Glass ---------- */
+.glass{
+  background:var(--glass);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  backdrop-filter:blur(18px) saturate(140%);
+}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  min-height:52px;padding:.8rem 1.5rem;border-radius:999px;
+  font:inherit;font-weight:700;font-size:1.05rem;text-decoration:none;
+  border:2px solid transparent;cursor:pointer;
+  transition:transform .2s ease,background-color .2s ease,box-shadow .2s ease;
+}
+.btn:active{transform:scale(.97)}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 10px 30px -10px rgba(215,20,26,.8)}
+.btn-red:hover{background:#b80f14}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border-color:var(--line)}
+.btn-ghost:hover{background:rgba(255,255,255,.16)}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* ---------- Header ---------- */
+header.top{
+  position:sticky;top:0;z-index:40;
+  background:rgba(10,10,11,.72);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:1rem}
+.logo{display:flex;align-items:center;gap:.6rem;min-height:44px;font-weight:800;text-decoration:none;font-size:1.05rem;letter-spacing:-.01em}
+.logo-mark{width:34px;height:34px;border-radius:9px;background:var(--red);display:grid;place-items:center;font-weight:900;font-size:1.2rem;color:#fff}
+.logo small{color:var(--red-bright);font-weight:800}
+.top-call{display:none}
+@media (min-width:760px){.top-call{display:inline-flex;min-height:44px;padding:.5rem 1.1rem;font-size:.95rem}}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;padding:4rem 0 4.5rem;overflow:hidden}
+.hero h1{font-size:clamp(2.6rem,10vw,5.2rem);font-weight:900;letter-spacing:-.035em;margin-bottom:.35em}
+.hero h1 em{font-style:normal;color:var(--red-bright)}
+.hero .lead{font-size:clamp(1.1rem,3.5vw,1.3rem);margin-bottom:1.75rem}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:2rem}
+.guarantee{display:grid;gap:.9rem;padding:1.25rem 1.35rem;max-width:34rem}
+.guarantee-row{display:flex;gap:.85rem;align-items:flex-start}
+.guarantee-row .dot{flex:none;width:36px;height:36px;border-radius:50%;background:rgba(215,20,26,.2);border:1px solid rgba(255,77,82,.5);display:grid;place-items:center}
+.guarantee-row .dot svg{width:18px;height:18px}
+.guarantee-row strong{display:block}
+.guarantee-row span{color:var(--muted);font-size:.98rem}
+.badge{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .85rem;border-radius:999px;font-size:.9rem;font-weight:600;margin-bottom:1.25rem;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--red-bright);box-shadow:0 0 0 0 rgba(255,77,82,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(255,77,82,0)}100%{box-shadow:0 0 0 0 rgba(255,77,82,0)}}
+
+/* Snowfall: transform + opacity only, so it stays smooth on phones */
+.snow{position:absolute;inset:0;pointer-events:none;z-index:0}
+.snow span{
+  position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:0;
+  animation:fall linear infinite;will-change:transform;
+}
+@keyframes fall{
+  0%{transform:translate3d(0,-10px,0);opacity:0}
+  10%{opacity:var(--o,.8)}
+  90%{opacity:var(--o,.8)}
+  100%{transform:translate3d(var(--drift,20px),110vh,0);opacity:0}
+}
+.hero .wrap{position:relative;z-index:1}
+
+/* ---------- Prices ---------- */
+.price-grid{display:grid;gap:1rem;margin-top:2rem}
+@media (min-width:760px){.price-grid{grid-template-columns:repeat(3,1fr)}}
+.price-card{
+  padding:1.6rem 1.5rem;display:flex;flex-direction:column;gap:.4rem;
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+}
+.price-card:hover,.price-card:focus-within{transform:translateY(-6px);border-color:rgba(255,77,82,.6);box-shadow:0 24px 50px -24px rgba(215,20,26,.6)}
+.price-card:active{transform:translateY(-3px) scale(.99)}
+.price-card.popular{border-color:rgba(255,77,82,.55);background:linear-gradient(180deg,rgba(215,20,26,.18),rgba(255,255,255,.05))}
+.price-card .tag{align-self:flex-start;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;background:var(--red);color:#fff;padding:.25rem .6rem;border-radius:999px}
+.price-card h3{margin:.25rem 0 0}
+.price{font-size:3.2rem;font-weight:900;letter-spacing:-.04em;line-height:1}
+.price small{font-size:1rem;font-weight:600;color:var(--muted);letter-spacing:0}
+.price-card p{color:var(--muted);margin:.25rem 0 1rem}
+.price-card .btn{margin-top:auto;width:100%}
+.addon{margin-top:1rem;padding:1.1rem 1.35rem;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;justify-content:space-between}
+.addon strong{font-size:1.1rem}
+.addon .tbd{color:var(--red-bright);font-weight:700}
+.size-help{color:var(--muted);margin-top:1rem}
+
+/* ---------- Included ---------- */
+.included{display:grid;gap:1rem;margin-top:2rem}
+@media (min-width:760px){.included{grid-template-columns:repeat(2,1fr)}}
+.inc{padding:1.35rem;display:flex;gap:1rem;align-items:flex-start}
+.inc .ic{flex:none;width:48px;height:48px;border-radius:14px;background:var(--red);display:grid;place-items:center}
+.inc .ic svg{width:24px;height:24px}
+.inc h3{margin-bottom:.25rem}
+.inc p{color:var(--muted);margin:0}
+
+/* ---------- Proof ---------- */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin:2rem 0}
+@media (min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{padding:1.25rem .75rem;text-align:center;min-width:0}
+.stat b{display:block;font-size:2.6rem;font-weight:900;letter-spacing:-.03em;line-height:1.05;color:#fff}
+.stat b.word{font-size:clamp(1.4rem,6vw,2rem);line-height:1.6;overflow-wrap:anywhere}
+.stat > span{color:var(--muted);font-size:.98rem}
+.photos{display:grid;gap:1rem;grid-template-columns:1fr}
+@media (min-width:600px){.photos{grid-template-columns:repeat(3,1fr)}}
+.ph{
+  aspect-ratio:4/3;display:grid;place-items:center;text-align:center;padding:1rem;
+  color:var(--muted);font-weight:600;
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 12px,rgba(255,255,255,.07) 12px 24px);
+}
+.reviews{display:grid;gap:1rem;margin-top:1.5rem}
+@media (min-width:760px){.reviews{grid-template-columns:repeat(3,1fr)}}
+.review{padding:1.35rem}
+.stars{color:var(--red-bright);letter-spacing:.15em;font-size:1.1rem;margin-bottom:.5rem}
+.review p{color:var(--muted);font-style:italic}
+.review cite{font-style:normal;font-weight:700}
+
+/* ---------- Towns ---------- */
+.towns{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem}
+.town{padding:.85rem 1.35rem;border-radius:999px;font-weight:700;font-size:1.1rem}
+.town.more{color:var(--muted);font-weight:600}
+.town.more a{display:inline-block;padding:.6rem .2rem;margin:-.6rem 0;color:#fff}
+
+/* ---------- Form ---------- */
+.book{padding:1.6rem 1.35rem;margin-top:2rem;max-width:40rem}
+@media (min-width:760px){.book{padding:2.25rem}}
+.field{margin-bottom:1.35rem}
+.field > label,.field legend{display:block;font-weight:700;margin-bottom:.45rem;font-size:1.05rem}
+.hint{display:block;color:var(--muted);font-size:.95rem;font-weight:400;margin-top:-.2rem;margin-bottom:.5rem}
+input[type=text],input[type=tel]{
+  width:100%;min-height:54px;padding:.8rem 1rem;font:inherit;font-size:1.0625rem;
+  color:#fff;background:rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.22);border-radius:14px;
+  transition:border-color .2s ease;
+}
+input::placeholder{color:#8e8e93}
+input:focus{outline:none;border-color:#fff}
+input[aria-invalid=true]{border-color:var(--red-bright)}
+fieldset{border:0;padding:0;margin:0}
+.choices{display:grid;gap:.6rem}
+.choices.three{grid-template-columns:repeat(3,1fr)}
+.choices.two{grid-template-columns:repeat(2,1fr)}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.choice span{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  min-height:64px;padding:.6rem .4rem;border-radius:14px;font-weight:700;
+  background:rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.22);
+  transition:background-color .2s ease,border-color .2s ease,transform .2s ease;
+}
+.choice span small{font-weight:600;color:var(--muted);font-size:.9rem}
+.choice input:checked + span{background:var(--red);border-color:var(--red)}
+.choice input:checked + span small{color:#fff}
+.choice input:focus-visible + span{outline:3px solid #fff;outline-offset:3px}
+.choice input:active + span{transform:scale(.97)}
+fieldset[aria-invalid=true] .choice span{border-color:var(--red-bright)}
+.error{display:none;color:#ffb3b5;font-weight:600;font-size:.98rem;margin-top:.45rem}
+.error.show{display:block}
+.error::before{content:"⚠ ";}
+.summary{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.1rem;border-radius:14px;background:rgba(0,0,0,.45);border:1px solid var(--line);margin-bottom:1.25rem;font-weight:600}
+.summary b{font-size:1.4rem}
+.book .btn{width:100%}
+.form-note{color:var(--muted);font-size:.95rem;margin-top:1rem;text-align:center}
+.sent{display:none;margin-top:1rem;padding:1rem;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.sent.show{display:block}
+
+/* ---------- Footer ---------- */
+footer{padding:3rem 0 2rem;border-top:1px solid var(--line);margin-top:2rem}
+footer .wrap{display:grid;gap:.5rem}
+footer .big-phone{font-size:clamp(1.8rem,7vw,2.6rem);font-weight:900;text-decoration:none;letter-spacing:-.02em}
+footer p{color:var(--muted);margin:0}
+
+/* ---------- Sticky Call / Text bar (always one tap away) ---------- */
+.callbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  padding:.65rem max(1rem,env(safe-area-inset-left)) calc(.65rem + env(safe-area-inset-bottom));
+  background:rgba(10,10,11,.8);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);
+  border-top:1px solid var(--line);
+  transform:translateY(0);transition:transform .35s ease;
+}
+.callbar .inner{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:.5rem;max-width:640px;margin:0 auto}
+.callbar .btn{min-height:54px;padding:.5rem .6rem;font-size:1rem}
+
+/* ---------- Scroll reveal (only when JS is on) ---------- */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal.d1{transition-delay:.08s}.js .reveal.d2{transition-delay:.16s}.js .reveal.d3{transition-delay:.24s}
+
+/* ---------- Less motion for people who ask for it ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .snow{display:none}
+  .badge i{animation:none}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+  .js .reveal{opacity:1;transform:none}
+  .price-card:hover,.price-card:focus-within{transform:none}
+}
+/* Browsers without frosted-glass support: use solid dark panels so text stays readable */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .glass,.callbar,header.top{background:var(--glass-strong)}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#book">Skip to booking form</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="S Snow Removal CT, back to top">
+      <span class="logo-mark" aria-hidden="true">S</span>
+      <span>Snow Removal <small>CT</small></span>
+    </a>
+    <a class="btn btn-red top-call" href="tel:+12036067553">Call 203-606-7553</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- 1. HERO + SHABBAT GUARANTEE -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="snow" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="badge reveal"><i aria-hidden="true"></i> Booking now for this winter</div>
+    <h1 id="hero-title" class="reveal d1">Cleared before <em>Shabbat.</em> Guaranteed.</h1>
+    <p class="lead reveal d2">Residential snow removal for Hamden, North Haven and New Haven. Reserve your driveway in under a minute.</p>
+    <div class="hero-ctas reveal d2">
+      <a class="btn btn-red" href="#book">Reserve my driveway</a>
+      <a class="btn btn-ghost" href="#prices">See prices</a>
+    </div>
+    <div class="guarantee glass reveal d3">
+      <div class="guarantee-row">
+        <span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <div><strong>Friday: done before evening</strong><span>Driveway and walkway cleared before Shabbat begins.</span></div>
+      </div>
+      <div class="guarantee-row">
+        <span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <div><strong>Sunday: early plowing</strong><span>Snow that falls over Shabbat is cleared first thing Sunday.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. PRICES -->
+<section id="prices" aria-labelledby="prices-title">
+  <div class="wrap">
+    <span class="eyebrow reveal">Simple pricing</span>
+    <h2 id="prices-title" class="reveal">One flat price per storm.</h2>
+    <p class="lead reveal">Pick your driveway size. No contracts, no surprises.</p>
+
+    <div class="price-grid">
+      <article class="price-card glass reveal">
+        <h3>Small</h3>
+        <div class="price">$120 <small>/ snow event</small></div>
+        <p>Small driveway, walkway and entrance.</p>
+        <button class="btn btn-ghost" type="button" data-pick="Small">Choose Small</button>
+      </article>
+      <article class="price-card glass popular reveal d1">
+        <span class="tag">Most popular</span>
+        <h3>Medium</h3>
+        <div class="price">$160 <small>/ snow event</small></div>
+        <p>Medium driveway, walkway and entrance.</p>
+        <button class="btn btn-red" type="button" data-pick="Medium">Choose Medium</button>
+      </article>
+      <article class="price-card glass reveal d2">
+        <h3>Large</h3>
+        <div class="price">$200 <small>/ snow event</small></div>
+        <p>Large driveway, walkway and entrance.</p>
+        <button class="btn btn-ghost" type="button" data-pick="Large">Choose Large</button>
+      </article>
+    </div>
+
+    <div class="addon glass reveal">
+      <div><strong>Salting / de-icing add-on</strong><br><span style="color:var(--muted)">Keeps driveways and steps safe from ice.</span></div>
+      <!-- PLACEHOLDER: salting price not decided yet. Replace "Price TBD" with the real price. -->
+      <span class="tbd">Price TBD</span>
+    </div>
+    <p class="size-help reveal">Not sure of your size? <a href="sms:+12036067553">Text us a photo</a> and we'll tell you.</p>
+  </div>
+</section>
+
+<!-- 3. WHAT'S INCLUDED -->
+<section aria-labelledby="inc-title">
+  <div class="wrap">
+    <span class="eyebrow reveal">What you get</span>
+    <h2 id="inc-title" class="reveal">Every visit includes</h2>
+    <div class="included">
+      <div class="inc glass reveal">
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h13l3-5h2v5h-2"/><circle cx="7" cy="18" r="2"/><circle cx="15" cy="18" r="2"/><path d="M3 17V9h8v8"/></svg></span>
+        <div><h3>Driveway plowing</h3><p>Your whole driveway plowed clear so you can get in and out.</p></div>
+      </div>
+      <div class="inc glass reveal d1">
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l9-7 9 7v11"/><path d="M9 21v-6h6v6"/></svg></span>
+        <div><h3>Walkways and entrances</h3><p>Paths, steps and front doors shoveled clear.</p></div>
+      </div>
+      <div class="inc glass reveal">
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.9 4.9l14.2 14.2M2 12h20M4.9 19.1 19.1 4.9"/></svg></span>
+        <div><h3>Salting and de-icing</h3><p>Added as needed when you choose the salting add-on.</p></div>
+      </div>
+      <div class="inc glass reveal d1">
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+        <div><h3>Call or text to schedule</h3><p>A real person answers. Serving Connecticut.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. PROOF: FLEET, CREW, REVIEWS -->
+<section aria-labelledby="proof-title">
+  <div class="wrap">
+    <span class="eyebrow reveal">Ready for the big ones</span>
+    <h2 id="proof-title" class="reveal">A real fleet. A real crew.</h2>
+    <div class="stats">
+      <div class="stat glass reveal"><b><span data-count="4">4</span></b><span>Salters</span></div>
+      <div class="stat glass reveal d1"><b class="word">Bobcat</b><span>Skid steer</span></div>
+      <div class="stat glass reveal d2"><b class="word">Multiple</b><span>Plow trucks</span></div>
+      <div class="stat glass reveal d3"><b><span data-count="15">15</span>+</b><span>Crew members</span></div>
+    </div>
+
+    <!-- PLACEHOLDER PHOTOS: swap each box for a real <img src="..." alt="describe the photo"> -->
+    <div class="photos">
+      <div class="ph glass reveal" role="img" aria-label="Photo placeholder: plow trucks">Fleet photo<br>coming soon</div>
+      <div class="ph glass reveal d1" role="img" aria-label="Photo placeholder: Bobcat skid steer">Bobcat photo<br>coming soon</div>
+      <div class="ph glass reveal d2" role="img" aria-label="Photo placeholder: crew">Crew photo<br>coming soon</div>
+    </div>
+
+    <h3 class="reveal" style="margin-top:2.5rem">What customers say</h3>
+    <!-- PLACEHOLDER REVIEWS: replace with real customer reviews (with their permission). -->
+    <div class="reviews">
+      <figure class="review glass reveal" style="margin:0">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote style="margin:0"><p>Customer review goes here.</p></blockquote>
+        <figcaption><cite>Customer name, Town</cite></figcaption>
+      </figure>
+      <figure class="review glass reveal d1" style="margin:0">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote style="margin:0"><p>Customer review goes here.</p></blockquote>
+        <figcaption><cite>Customer name, Town</cite></figcaption>
+      </figure>
+      <figure class="review glass reveal d2" style="margin:0">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote style="margin:0"><p>Customer review goes here.</p></blockquote>
+        <figcaption><cite>Customer name, Town</cite></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 5. TOWNS -->
+<section aria-labelledby="towns-title">
+  <div class="wrap">
+    <span class="eyebrow reveal">Where we plow</span>
+    <h2 id="towns-title" class="reveal">Towns we serve</h2>
+    <ul class="towns" role="list" style="list-style:none;padding:0">
+      <li class="town glass reveal">Hamden</li>
+      <li class="town glass reveal d1">North Haven</li>
+      <li class="town glass reveal d2">New Haven</li>
+      <li class="town glass more reveal d3">Nearby? <a href="tel:+12036067553">Call to ask</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 6. BOOKING FORM -->
+<section id="book" aria-labelledby="book-title">
+  <div class="wrap">
+    <span class="eyebrow reveal">Reserve in under a minute</span>
+    <h2 id="book-title" class="reveal">Reserve your driveway</h2>
+    <p class="lead reveal">Fill this in and we'll confirm by text.</p>
+
+    <form class="book glass reveal" id="bookForm" novalidate>
+      <div class="field">
+        <label for="name">Your name</label>
+        <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-err">
+        <p class="error" id="name-err" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="address">Home address</label>
+        <span class="hint" id="address-hint">Street, town. Example: 12 Maple St, Hamden</span>
+        <input type="text" id="address" name="address" autocomplete="street-address" aria-describedby="address-hint address-err">
+        <p class="error" id="address-err" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="phone">Mobile phone</label>
+        <span class="hint" id="phone-hint">We'll text you to confirm.</span>
+        <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="203-555-0123" aria-describedby="phone-hint phone-err">
+        <p class="error" id="phone-err" role="alert"></p>
+      </div>
+
+      <fieldset class="field" id="size-set" aria-describedby="size-err">
+        <legend>Driveway size</legend>
+        <div class="choices three">
+          <label class="choice"><input type="radio" name="size" value="Small" data-price="120"><span>Small<small>$120</small></span></label>
+          <label class="choice"><input type="radio" name="size" value="Medium" data-price="160"><span>Medium<small>$160</small></span></label>
+          <label class="choice"><input type="radio" name="size" value="Large" data-price="200"><span>Large<small>$200</small></span></label>
+        </div>
+        <p class="error" id="size-err" role="alert"></p>
+      </fieldset>
+
+      <fieldset class="field" id="salt-set" aria-describedby="salt-err">
+        <legend>Add salting / de-icing?</legend>
+        <span class="hint">Price TBD. We'll tell you the price before adding it.</span>
+        <div class="choices two">
+          <label class="choice"><input type="radio" name="salt" value="Yes"><span>Yes, add it</span></label>
+          <label class="choice"><input type="radio" name="salt" value="No"><span>No thanks</span></label>
+        </div>
+        <p class="error" id="salt-err" role="alert"></p>
+      </fieldset>
+
+      <div class="summary" aria-live="polite"><span id="sumLabel">Per snow event</span><b id="sumPrice">Choose a size</b></div>
+
+      <button class="btn btn-red" type="submit">Send my reservation</button>
+      <p class="form-note">This opens a text message to us with your details filled in. Just press send.</p>
+      <div class="sent" id="sent" role="status" tabindex="-1"></div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- 7. FOOTER -->
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true">S</span><span>S Snow Removal <small>CT</small></span></a>
+    <a class="big-phone" href="tel:+12036067553">203-606-7553</a>
+    <p>Serving Connecticut. Residential snow removal only.</p>
+    <p>Call or text any time during a storm.</p>
+    <p style="margin-top:1rem;font-size:.9rem">&copy; <span id="yr">2026</span> S Snow Removal CT</p>
+  </div>
+</footer>
+
+<!-- Sticky Call / Text / Reserve: one tap away on every screen -->
+<nav class="callbar" aria-label="Contact">
+  <div class="inner">
+    <a class="btn btn-ghost" href="tel:+12036067553" aria-label="Call 203-606-7553">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call</a>
+    <a class="btn btn-ghost" href="sms:+12036067553" aria-label="Text 203-606-7553">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Text</a>
+    <a class="btn btn-red" href="#book">Reserve</a>
+  </div>
+</nav>
+
+<script>
+(function(){
+  var PHONE = '+12036067553';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* Snowfall (skipped for reduced motion) */
+  if(!reduce){
+    var snow = document.querySelector('.snow');
+    var n = window.innerWidth < 600 ? 28 : 50;
+    for(var i=0;i<n;i++){
+      var s = document.createElement('span');
+      var size = (Math.random()*4+2).toFixed(1);
+      s.style.width = s.style.height = size+'px';
+      s.style.left = (Math.random()*100)+'%';
+      s.style.animationDuration = (Math.random()*8+7).toFixed(1)+'s';
+      s.style.animationDelay = (-Math.random()*15).toFixed(1)+'s';
+      s.style.setProperty('--drift', (Math.random()*80-40).toFixed(0)+'px');
+      s.style.setProperty('--o', (Math.random()*.5+.35).toFixed(2));
+      snow.appendChild(s);
+    }
+  }
+
+  /* Fade/slide sections in on scroll, and count up fleet numbers */
+  function countUp(el){
+    var end = +el.dataset.count, t0 = null;
+    function step(t){ if(!t0) t0=t; var p=Math.min((t-t0)/900,1); el.textContent=Math.round(end*p); if(p<1) requestAnimationFrame(step); }
+    if(!reduce) requestAnimationFrame(step);
+  }
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          e.target.classList.add('in');
+          e.target.querySelectorAll('[data-count]').forEach(countUp);
+          io.unobserve(e.target);
+        }
+      });
+    },{threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* Price card buttons pre-pick the size and jump to the form */
+  var form = document.getElementById('bookForm');
+  var sumPrice = document.getElementById('sumPrice');
+  function updateSummary(){
+    var r = form.querySelector('input[name=size]:checked');
+    sumPrice.textContent = r ? '$'+r.dataset.price : 'Choose a size';
+  }
+  document.querySelectorAll('[data-pick]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var r = form.querySelector('input[name=size][value="'+b.dataset.pick+'"]');
+      r.checked = true; updateSummary(); clearErr('size');
+      document.getElementById('book').scrollIntoView({behavior: reduce?'auto':'smooth'});
+      setTimeout(function(){ document.getElementById('name').focus({preventScroll:true}); }, reduce?0:600);
+    });
+  });
+  form.addEventListener('change', function(e){
+    if(e.target.name==='size') { updateSummary(); clearErr('size'); }
+    if(e.target.name==='salt') clearErr('salt');
+  });
+
+  /* Validation with plain-language messages */
+  function setErr(id,msg){
+    var el = document.getElementById(id+'-err'); el.textContent = msg; el.classList.add('show');
+    var target = document.getElementById(id) || document.getElementById(id+'-set');
+    target.setAttribute('aria-invalid','true');
+  }
+  function clearErr(id){
+    var el = document.getElementById(id+'-err'); el.textContent=''; el.classList.remove('show');
+    var target = document.getElementById(id) || document.getElementById(id+'-set');
+    target.removeAttribute('aria-invalid');
+  }
+  ['name','address','phone'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', function(){ clearErr(id); });
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = form.elements.name.value.trim(), address = form.elements.address.value.trim(), phone = form.elements.phone.value.trim();
+    var size = form.querySelector('input[name=size]:checked');
+    var salt = form.querySelector('input[name=salt]:checked');
+    var first = null, digits = phone.replace(/\D/g,'');
+    ['name','address','phone','size','salt'].forEach(clearErr);
+
+    if(!name){ setErr('name','Please type your name.'); first = first || form.elements.name; }
+    if(address.length < 5){ setErr('address','Please type your street address and town so we know where to plow.'); first = first || form.elements.address; }
+    if(digits.length < 10 || digits.length > 11){ setErr('phone','Please type a 10-digit phone number, like 203-555-0123.'); first = first || form.elements.phone; }
+    if(!size){ setErr('size','Please pick Small, Medium or Large.'); first = first || form.querySelector('input[name=size]'); }
+    if(!salt){ setErr('salt','Please choose Yes or No for salting.'); first = first || form.querySelector('input[name=salt]'); }
+    if(first){ first.focus(); return; }
+
+    /* Step 1 (for now): open a pre-filled text to Simri. Step 2 will send this straight to Simri instead. */
+    var msg = 'New snow removal reservation\n' +
+      'Name: '+name+'\nAddress: '+address+'\nPhone: '+phone+
+      '\nSize: '+size.value+' ($'+size.dataset.price+' per snow event)'+
+      '\nSalting add-on: '+salt.value;
+    var sent = document.getElementById('sent');
+    sent.innerHTML = '<strong>Almost done!</strong> Your text app should open with your details. Press send and we\'ll confirm. ' +
+      'If nothing opened, call or text <a href="tel:'+PHONE+'">203-606-7553</a>.';
+    sent.classList.add('show'); sent.focus();
+    window.location.href = 'sms:'+PHONE+'?&body='+encodeURIComponent(msg);
+  });
+})();
+</script>
+</body>
+</html>
