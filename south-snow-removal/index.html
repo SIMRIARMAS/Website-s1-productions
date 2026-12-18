@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>South Snow Removal CT</title>
-<meta name="claude:search" content="A mobile-first website for a Connecticut snow removal business run by two brothers. Visitors can call or text, see services, the towns served and the equipment, read about the owners and find their Instagram accounts, and fill in a quote request. Deep winter blue with an illustrated plow truck clearing a driveway at dawn, white snow and safety-orange accents. A local service landing page.">
+<meta name="claude:search" content="A mobile-first website for a Connecticut snow removal business run by two brothers. Visitors can call or text, see services, the towns served and the equipment, read about the owners and find their Instagram accounts, and fill in a quote request with photos of their driveway. It also notes Shabbat and holiday service. Deep winter blue with an illustrated plow truck clearing a driveway at dawn, white snow and safety-orange accents. A local service landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -91,13 +91,29 @@ nav .btn{min-height:42px;padding:0 16px}
 .towns li{background:var(--ice);border-radius:99px;padding:8px 16px;font-weight:600}
 
 /* quote */
+.shabbat{padding-block:28px;border-top:1px solid var(--line)}
+.shabbat .wrap{border-left:4px solid var(--deep2);padding-left:18px}
+.shabbat p{color:var(--soft);margin:0}
 .quote .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px)}
-@media(max-width:820px){.quote .wrap{grid-template-columns:1fr}}
+@media(max-width:820px){.shabbat{padding-block:28px;border-top:1px solid var(--line)}
+.shabbat .wrap{border-left:4px solid var(--deep2);padding-left:18px}
+.shabbat p{color:var(--soft);margin:0}
+.quote .wrap{grid-template-columns:1fr}}
 form{background:var(--ice);border-radius:16px;padding:clamp(18px,3vw,30px);display:grid;gap:14px}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
 label{display:grid;gap:6px;font-weight:600;font-size:15px}
 input,select,textarea{font:16px Barlow,sans-serif;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
 textarea{min-height:90px;resize:vertical}
+.hint{font-weight:400;font-size:14px;color:var(--soft)}
+input[type=file]{padding:10px;background:var(--bg)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px}
+.thumbs:empty{display:none}
+.thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.steps4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin:22px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps4 li{background:var(--bg);border-radius:12px;padding:16px;counter-increment:s}
+.steps4 li::before{content:counter(s);display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--deep);color:#fff;font:800 18px "Barlow Condensed";margin-bottom:8px}
+.steps4 b{display:block}.steps4 span{color:var(--soft);font-size:15px}
+.badge{display:inline-block;background:#fff;color:var(--deep);font-weight:700;font-size:14px;padding:4px 12px;border-radius:99px;margin-left:8px;vertical-align:middle}
 .done{display:none;background:var(--bg);border-radius:12px;padding:18px;border:2px solid var(--orange)}
 .done pre{white-space:pre-wrap;font:15px/1.5 Barlow,sans-serif;margin:8px 0 12px;color:var(--soft)}
 .contact{display:grid;gap:14px;margin-top:22px}
@@ -141,7 +157,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
         <a class="btn o" href="tel:+18605550142">Call (860) 555-0142</a>
         <a class="btn g" href="#quote">Get a free quote</a>
       </div>
-      <ul class="ticks"><li>Out before you leave for work</li><li>Fully insured</li><li>Residential and commercial</li></ul>
+      <ul class="ticks"><li>Out before you leave for work</li><li>Fully insured</li><li>Residential and commercial</li><li>Se habla español</li></ul>
     </div>
 
     <div class="scene">
@@ -282,11 +298,24 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
   </div>
 </section>
 
+<section class="band shabbat">
+  <div class="wrap">
+    <h3>Shabbat and holiday friendly</h3>
+    <p>Can't use your phone on Shabbat or holidays? No problem. Sign up for a seasonal contract ahead of time and we'll clear your snow automatically, Shabbat and holidays included. No calls, no texts, nothing to book. It's just easier for you.</p>
+  </div>
+</section>
+
 <section class="band quote plans" id="quote">
   <div class="wrap">
     <div>
       <h2>Get a free quote</h2>
-      <p class="lede">Send us a few details and we'll get back to you with a price, usually the same day.</p>
+      <p class="lede">Send us a few details and photos and we'll text you a price, usually the same day.</p>
+      <ol class="steps4">
+        <li><b>Put your jacket on.</b><span>Yes, it's cold. We know.</span></li>
+        <li><b>Take pictures.</b><span>Driveway, sidewalks, steps, door entrances.</span></li>
+        <li><b>Upload them here.</b><span>Takes about a minute.</span></li>
+        <li><b>Get your price by text.</b><span>Then go back inside. We've got it.</span></li>
+      </ol>
       <div class="contact">
         <div><a href="tel:+18605550142">(860) 555-0142</a><small>Call or text anytime, including during storms</small></div>
         <div><a href="mailto:hello@southsnowremovalct.com" style="font-size:22px">hello@southsnowremovalct.com</a><small>For quotes and seasonal contracts</small></div>
@@ -313,6 +342,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
       <label>Driveway size
         <select id="q-size" name="size"><option>1 car</option><option>2 cars</option><option>3 to 4 cars</option><option>Long or extra wide</option><option>Commercial lot</option></select>
       </label>
+      <label>Photos of what you need cleared
+        <span class="hint">Driveway, sidewalks, steps, door entrances. Snap them right from your phone.</span>
+        <input id="q-photos" type="file" accept="image/*" multiple>
+      </label>
+      <div class="thumbs" id="thumbs"></div>
+      <label>Who sent you? (optional)<input id="q-ref" name="referred" placeholder="A neighbor's name gets you both $10 off"></label>
       <label>Anything else?<textarea id="q-notes" name="notes" placeholder="Steep driveway, gate code, best time to reach you…"></textarea></label>
       <button class="btn o" type="submit">Send my quote request</button>
       <div class="done" id="done" role="status">
@@ -382,6 +417,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
   document.getElementById('faqs').innerHTML = faqs.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
   const f = document.getElementById('qf'), done = document.getElementById('done'), sum = document.getElementById('sum');
+  let pics = [];
+  const ph = document.getElementById('q-photos'), th = document.getElementById('thumbs');
+  ph.addEventListener('change', () => {
+    pics = [...ph.files].filter(f => f.type.startsWith('image/'));
+    th.innerHTML = '';
+    for (const f of pics) { const im = new Image(); im.alt = 'Uploaded photo'; im.src = URL.createObjectURL(f); th.appendChild(im); }
+  });
   const val = id => document.getElementById(id).value.trim();
   f.addEventListener('submit', e => {
     e.preventDefault();
@@ -390,7 +432,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
       if (!el.value.trim()) { el.focus(); el.style.borderColor = 'var(--orange)'; return; }
       el.style.borderColor = '';
     }
-    const text = `Quote request\nName: ${val('q-name')}\nPhone: ${val('q-phone')}\nAddress: ${val('q-addr')}\nService: ${val('q-svc')}\nPlan: ${val('q-plan')}\nDriveway: ${val('q-size')}` + (val('q-notes') ? `\nNotes: ${val('q-notes')}` : '');
+    const text = `Quote request\nName: ${val('q-name')}\nPhone: ${val('q-phone')}\nAddress: ${val('q-addr')}\nService: ${val('q-svc')}\nPlan: ${val('q-plan')}\nDriveway: ${val('q-size')}` + (val('q-ref') ? `\nReferred by: ${val('q-ref')}` : '') + (pics.length ? `\nPhotos: ${pics.length} attached` : '') + (val('q-notes') ? `\nNotes: ${val('q-notes')}` : '');
     sum.textContent = text;
     document.getElementById('smsl').href = 'sms:+18605550142?&body=' + encodeURIComponent(text);
     done.style.display = 'block';
