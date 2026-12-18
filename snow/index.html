@@ -5,19 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>S Snow Removal CT | Driveways cleared before Shabbat</title>
 <meta name="description" content="Residential snow removal in Hamden, North Haven and New Haven, CT. Driveway and walkway cleared before Friday evening, early plowing Sunday. Call or text 203-606-7553.">
-<meta name="theme-color" content="#0a0a0b">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d7141a'/%3E%3Ctext x='32' y='45' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='40' text-anchor='middle' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#06101f">
+<link rel="preconnect" href="https://api.open-meteo.com" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231565d8'/%3E%3Ctext x='32' y='45' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='40' text-anchor='middle' fill='white'%3ES%3C/text%3E%3C/svg%3E">
 <style>
-/* ---------- Base ---------- */
+/* ---------- Base: icy blue and white ---------- */
 :root{
-  --red:#d7141a;          /* buttons: white text on this = 5:1 contrast */
-  --red-bright:#ff4d52;   /* red text on black = 6:1 contrast */
-  --black:#0a0a0b;
-  --ink:#f5f5f7;
-  --muted:#c7c7cc;        /* still 11:1 on black */
-  --glass:rgba(255,255,255,.07);
-  --glass-strong:rgba(22,22,24,.78);
-  --line:rgba(255,255,255,.14);
+  --blue:#1565d8;         /* buttons: white text on this = 5.3:1 contrast */
+  --blue-hover:#0f52b5;
+  --ice:#9fdcff;          /* accent text on navy = 12:1 contrast */
+  --frost:#e8f6ff;
+  --navy:#06101f;
+  --ink:#f2f8ff;
+  --muted:#bcd0e6;        /* still 11:1 on navy */
+  --glass:rgba(170,215,255,.08);
+  --glass-strong:rgba(12,28,52,.86);
+  --line:rgba(190,230,255,.22);
   --radius:22px;
   --bar-h:76px;
 }
@@ -25,7 +28,7 @@
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
   margin:0;
-  background:var(--black);
+  background:var(--navy);
   color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-size:1.0625rem; /* 17px, grows with phone text size */
@@ -33,37 +36,63 @@ body{
   padding-bottom:calc(var(--bar-h) + env(safe-area-inset-bottom));
   overflow-x:hidden;
 }
-body::before{ /* soft red glow behind everything */
-  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+body::before{ /* cold blue glow behind everything */
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
   background:
-    radial-gradient(60rem 40rem at 85% -10%,rgba(215,20,26,.28),transparent 60%),
-    radial-gradient(50rem 40rem at -10% 60%,rgba(215,20,26,.14),transparent 60%);
+    radial-gradient(60rem 40rem at 85% -10%,rgba(80,170,255,.30),transparent 60%),
+    radial-gradient(50rem 40rem at -10% 55%,rgba(40,110,220,.22),transparent 60%),
+    radial-gradient(40rem 30rem at 100% 100%,rgba(160,220,255,.12),transparent 60%),
+    linear-gradient(180deg,#071427,#050c18);
 }
 img{max-width:100%;display:block}
 a{color:inherit}
 h1,h2,h3{line-height:1.1;letter-spacing:-.02em;margin:0 0 .5em}
 h2{font-size:clamp(1.9rem,6vw,2.8rem);font-weight:800}
 h3{font-size:1.25rem;font-weight:700}
+/* Frosty text: white fading into ice blue */
+h1,h2{
+  color:#fff;
+  background:linear-gradient(180deg,#ffffff 35%,#c4e9ff 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 18px rgba(140,210,255,.25));
+}
 p{margin:0 0 1em}
 .wrap{width:min(1100px,100% - 2.5rem);margin-inline:auto}
 section{padding:4.5rem 0}
-.eyebrow{display:inline-block;color:var(--red-bright);font-weight:700;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.75rem}
+.eyebrow{display:inline-flex;align-items:center;gap:.45rem;color:var(--ice);font-weight:700;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.75rem}
+.eyebrow::before{content:"❄";font-size:.95rem;letter-spacing:0}
 .lead{color:var(--muted);font-size:1.15rem;max-width:38rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:absolute;left:-999px;top:0;background:#fff;color:#000;padding:.75rem 1rem;z-index:100;border-radius:0 0 10px 0}
 .skip:focus{left:0}
 :focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:8px}
 
-/* ---------- Glass ---------- */
+/* ---------- Frosted glass ---------- */
 .glass{
-  background:var(--glass);
+  position:relative;
+  background:
+    linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,0) 40%),
+    var(--glass);
   border:1px solid var(--line);
   border-radius:var(--radius);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 20px 40px -28px rgba(0,0,0,.8);
   -webkit-backdrop-filter:blur(18px) saturate(140%);
   backdrop-filter:blur(18px) saturate(140%);
 }
 
+/* Snow piled on top of a box */
+.snowcap::before{
+  content:"";position:absolute;left:16px;right:16px;top:-9px;height:16px;pointer-events:none;
+  background:
+    radial-gradient(13px 9px at 50% 100%,var(--frost) 97%,transparent) 0 100%/26px 16px repeat-x,
+    radial-gradient(9px 6px at 50% 100%,var(--frost) 97%,transparent) 13px 100%/26px 13px repeat-x;
+  border-radius:10px 10px 4px 4px;
+  filter:drop-shadow(0 2px 2px rgba(120,190,255,.35));
+}
+
 /* ---------- Buttons ---------- */
 .btn{
+  position:relative;overflow:hidden;
   display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
   min-height:52px;padding:.8rem 1.5rem;border-radius:999px;
   font:inherit;font-weight:700;font-size:1.05rem;text-decoration:none;
@@ -71,46 +100,67 @@ section{padding:4.5rem 0}
   transition:transform .2s ease,background-color .2s ease,box-shadow .2s ease;
 }
 .btn:active{transform:scale(.97)}
-.btn-red{background:var(--red);color:#fff;box-shadow:0 10px 30px -10px rgba(215,20,26,.8)}
-.btn-red:hover{background:#b80f14}
-.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border-color:var(--line)}
-.btn-ghost:hover{background:rgba(255,255,255,.16)}
+.btn-blue{background:var(--blue);color:#fff;box-shadow:0 10px 30px -10px rgba(40,140,255,.85),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn-blue:hover{background:var(--blue-hover)}
+.btn-blue::after{ /* icy shine that sweeps across */
+  content:"";position:absolute;top:0;left:0;width:40%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);
+  transform:translateX(-150%) skewX(-20deg);animation:shine 5s ease-in-out infinite;
+}
+@keyframes shine{0%,70%{transform:translateX(-150%) skewX(-20deg)}100%{transform:translateX(350%) skewX(-20deg)}}
+.btn-ghost{background:rgba(190,230,255,.08);color:#fff;border-color:var(--line)}
+.btn-ghost:hover{background:rgba(190,230,255,.16)}
 .btn svg{width:20px;height:20px;flex:none}
+.btn-sm{min-height:44px;padding:.5rem 1rem;font-size:.95rem}
+.btn:disabled{opacity:.6;cursor:wait}
 
 /* ---------- Header ---------- */
 header.top{
   position:sticky;top:0;z-index:40;
-  background:rgba(10,10,11,.72);
+  background:rgba(6,16,31,.72);
   -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
   border-bottom:1px solid var(--line);
 }
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:1rem}
 .logo{display:flex;align-items:center;gap:.6rem;min-height:44px;font-weight:800;text-decoration:none;font-size:1.05rem;letter-spacing:-.01em}
-.logo-mark{width:34px;height:34px;border-radius:9px;background:var(--red);display:grid;place-items:center;font-weight:900;font-size:1.2rem;color:#fff}
-.logo small{color:var(--red-bright);font-weight:800}
+.logo-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(160deg,#3d8bff,var(--blue));display:grid;place-items:center;font-weight:900;font-size:1.2rem;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.logo small{color:var(--ice);font-weight:800}
 .top-call{display:none}
 @media (min-width:760px){.top-call{display:inline-flex;min-height:44px;padding:.5rem 1.1rem;font-size:.95rem}}
 
 /* ---------- Hero ---------- */
 .hero{position:relative;padding:4rem 0 4.5rem;overflow:hidden}
 .hero h1{font-size:clamp(2.6rem,10vw,5.2rem);font-weight:900;letter-spacing:-.035em;margin-bottom:.35em}
-.hero h1 em{font-style:normal;color:var(--red-bright)}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(100deg,#7cc8ff 0%,#e9f7ff 25%,#7cc8ff 50%,#e9f7ff 75%,#7cc8ff 100%);
+  background-size:200% 100%;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  animation:frostshine 6s linear infinite;
+}
+@keyframes frostshine{to{background-position:-200% 0}}
 .hero .lead{font-size:clamp(1.1rem,3.5vw,1.3rem);margin-bottom:1.75rem}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:2rem}
 .guarantee{display:grid;gap:.9rem;padding:1.25rem 1.35rem;max-width:34rem}
 .guarantee-row{display:flex;gap:.85rem;align-items:flex-start}
-.guarantee-row .dot{flex:none;width:36px;height:36px;border-radius:50%;background:rgba(215,20,26,.2);border:1px solid rgba(255,77,82,.5);display:grid;place-items:center}
+.guarantee-row .dot{flex:none;width:36px;height:36px;border-radius:50%;background:rgba(80,170,255,.2);border:1px solid rgba(159,220,255,.55);display:grid;place-items:center}
 .guarantee-row .dot svg{width:18px;height:18px}
 .guarantee-row strong{display:block}
 .guarantee-row span{color:var(--muted);font-size:.98rem}
-.badge{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .85rem;border-radius:999px;font-size:.9rem;font-weight:600;margin-bottom:1.25rem;background:rgba(255,255,255,.08);border:1px solid var(--line)}
-.badge i{width:8px;height:8px;border-radius:50%;background:var(--red-bright);box-shadow:0 0 0 0 rgba(255,77,82,.7);animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(255,77,82,0)}100%{box-shadow:0 0 0 0 rgba(255,77,82,0)}}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem}
+.badge{display:inline-flex;align-items:center;gap:.5rem;min-height:36px;padding:.35rem .85rem;border-radius:999px;font-size:.9rem;font-weight:600;background:rgba(190,230,255,.08);border:1px solid var(--line);text-decoration:none}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--ice);box-shadow:0 0 0 0 rgba(159,220,255,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(159,220,255,0)}100%{box-shadow:0 0 0 0 rgba(159,220,255,0)}}
+a.badge{min-height:44px}
+a.badge:hover{background:rgba(190,230,255,.16)}
+.hero .wrap{position:relative;z-index:1}
 
-/* Snowfall: transform + opacity only, so it stays smooth on phones */
+/* ---------- Snowfall: transform + opacity only, so it stays smooth on phones ---------- */
 .snow{position:absolute;inset:0;pointer-events:none;z-index:0}
-.snow span{
+.snow-page{position:fixed;inset:0;pointer-events:none;z-index:-1} /* light snow behind the whole page */
+.snow span,.snow-page span{
   position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:0;
+  box-shadow:0 0 6px rgba(200,235,255,.8);
   animation:fall linear infinite;will-change:transform;
 }
 @keyframes fall{
@@ -119,19 +169,49 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;m
   90%{opacity:var(--o,.8)}
   100%{transform:translate3d(var(--drift,20px),110vh,0);opacity:0}
 }
-.hero .wrap{position:relative;z-index:1}
+
+/* ---------- Weather ---------- */
+.wx{padding:1.4rem 1.35rem;margin-top:2rem}
+@media (min-width:760px){.wx{padding:2rem}}
+.wx-top{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.wx-place{font-weight:700;font-size:1.05rem;display:flex;align-items:center;gap:.4rem}
+.wx-place svg{width:18px;height:18px;flex:none}
+.wx-towns{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem}
+.wx-towns button{min-height:44px;padding:.4rem .95rem;border-radius:999px;font:inherit;font-weight:600;font-size:.95rem;color:#fff;background:rgba(190,230,255,.08);border:1px solid var(--line);cursor:pointer}
+.wx-towns button[aria-pressed=true]{background:var(--blue);border-color:#7cc8ff}
+.wx-now{display:flex;align-items:center;gap:1rem;margin-bottom:1.25rem}
+.wx-icon{font-size:3.4rem;line-height:1;filter:drop-shadow(0 4px 10px rgba(120,200,255,.35))}
+.wx-temp{font-size:3.6rem;font-weight:900;letter-spacing:-.04em;line-height:1}
+.wx-cond{font-weight:700;font-size:1.1rem}
+.wx-meta{color:var(--muted);font-size:.98rem}
+.wx-days{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-bottom:1.25rem}
+.wx-day{padding:.85rem .4rem;text-align:center;border-radius:16px;background:rgba(0,10,25,.35);border:1px solid var(--line);min-width:0}
+.wx-day b{display:block}
+.wx-day .ic{font-size:1.7rem;display:block;margin:.2rem 0}
+.wx-day .hl{font-weight:700}
+.wx-day .sn{color:var(--ice);font-size:.88rem;font-weight:600}
+.wx-advice{display:flex;gap:.85rem;align-items:flex-start;padding:1rem 1.1rem;border-radius:16px;border:1px solid var(--line);background:rgba(0,10,25,.4)}
+.wx-advice .ai{flex:none;font-size:1.6rem;line-height:1.2}
+.wx-advice strong{display:block;font-size:1.08rem}
+.wx-advice p{margin:.2rem 0 0;color:var(--muted)}
+.wx-advice.need{border-color:rgba(159,220,255,.7);background:linear-gradient(135deg,rgba(21,101,216,.35),rgba(0,10,25,.4))}
+.wx-advice .btn{margin-top:.8rem}
+.wx-note{color:var(--muted);font-size:.88rem;margin:1rem 0 0}
+.wx-msg{color:var(--muted);padding:.5rem 0}
+.skel{border-radius:12px;background:linear-gradient(90deg,rgba(190,230,255,.06),rgba(190,230,255,.14),rgba(190,230,255,.06));background-size:200% 100%;animation:skel 1.4s linear infinite}
+@keyframes skel{to{background-position:-200% 0}}
 
 /* ---------- Prices ---------- */
-.price-grid{display:grid;gap:1rem;margin-top:2rem}
+.price-grid{display:grid;gap:1.6rem 1rem;margin-top:2rem}
 @media (min-width:760px){.price-grid{grid-template-columns:repeat(3,1fr)}}
 .price-card{
   padding:1.6rem 1.5rem;display:flex;flex-direction:column;gap:.4rem;
   transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
 }
-.price-card:hover,.price-card:focus-within{transform:translateY(-6px);border-color:rgba(255,77,82,.6);box-shadow:0 24px 50px -24px rgba(215,20,26,.6)}
+.price-card:hover,.price-card:focus-within{transform:translateY(-6px);border-color:rgba(159,220,255,.7);box-shadow:0 24px 50px -24px rgba(60,160,255,.7)}
 .price-card:active{transform:translateY(-3px) scale(.99)}
-.price-card.popular{border-color:rgba(255,77,82,.55);background:linear-gradient(180deg,rgba(215,20,26,.18),rgba(255,255,255,.05))}
-.price-card .tag{align-self:flex-start;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;background:var(--red);color:#fff;padding:.25rem .6rem;border-radius:999px}
+.price-card.popular{border-color:rgba(159,220,255,.6);background:linear-gradient(180deg,rgba(21,101,216,.30),rgba(170,215,255,.05))}
+.price-card .tag{align-self:flex-start;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;background:var(--frost);color:#0a2a55;padding:.25rem .6rem;border-radius:999px}
 .price-card h3{margin:.25rem 0 0}
 .price{font-size:3.2rem;font-weight:900;letter-spacing:-.04em;line-height:1}
 .price small{font-size:1rem;font-weight:600;color:var(--muted);letter-spacing:0}
@@ -139,14 +219,14 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;m
 .price-card .btn{margin-top:auto;width:100%}
 .addon{margin-top:1rem;padding:1.1rem 1.35rem;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;justify-content:space-between}
 .addon strong{font-size:1.1rem}
-.addon .tbd{color:var(--red-bright);font-weight:700}
+.addon .tbd{color:var(--ice);font-weight:700}
 .size-help{color:var(--muted);margin-top:1rem}
 
 /* ---------- Included ---------- */
 .included{display:grid;gap:1rem;margin-top:2rem}
 @media (min-width:760px){.included{grid-template-columns:repeat(2,1fr)}}
 .inc{padding:1.35rem;display:flex;gap:1rem;align-items:flex-start}
-.inc .ic{flex:none;width:48px;height:48px;border-radius:14px;background:var(--red);display:grid;place-items:center}
+.inc .ic{flex:none;width:48px;height:48px;border-radius:14px;background:linear-gradient(160deg,#3d8bff,var(--blue));display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
 .inc .ic svg{width:24px;height:24px}
 .inc h3{margin-bottom:.25rem}
 .inc p{color:var(--muted);margin:0}
@@ -163,35 +243,54 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;m
 .ph{
   aspect-ratio:4/3;display:grid;place-items:center;text-align:center;padding:1rem;
   color:var(--muted);font-weight:600;
-  background:repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 12px,rgba(255,255,255,.07) 12px 24px);
+  background:repeating-linear-gradient(135deg,rgba(190,230,255,.04) 0 12px,rgba(190,230,255,.08) 12px 24px);
 }
 .reviews{display:grid;gap:1rem;margin-top:1.5rem}
 @media (min-width:760px){.reviews{grid-template-columns:repeat(3,1fr)}}
-.review{padding:1.35rem}
-.stars{color:var(--red-bright);letter-spacing:.15em;font-size:1.1rem;margin-bottom:.5rem}
+.review{padding:1.35rem;margin:0}
+.review blockquote{margin:0}
+.stars{color:var(--ice);letter-spacing:.15em;font-size:1.1rem;margin-bottom:.5rem}
 .review p{color:var(--muted);font-style:italic}
 .review cite{font-style:normal;font-weight:700}
 
 /* ---------- Towns ---------- */
-.towns{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem}
+.towns{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem;list-style:none;padding:0}
 .town{padding:.85rem 1.35rem;border-radius:999px;font-weight:700;font-size:1.1rem}
 .town.more{color:var(--muted);font-weight:600}
 .town.more a{display:inline-block;padding:.6rem .2rem;margin:-.6rem 0;color:#fff}
 
 /* ---------- Form ---------- */
-.book{padding:1.6rem 1.35rem;margin-top:2rem;max-width:40rem}
-@media (min-width:760px){.book{padding:2.25rem}}
+.book{padding:3rem 1.35rem 1.6rem;margin-top:2.5rem;max-width:40rem}
+@media (min-width:760px){.book{padding:3.25rem 2.25rem 2.25rem}}
+
+/* Icicles hanging from the top-right of the form box */
+.icicles{position:absolute;top:0;right:22px;width:150px;height:56px;pointer-events:none;overflow:visible}
+.icicle{transform-origin:top center;transform-box:fill-box;animation:sway 5s ease-in-out infinite}
+.icicle:nth-of-type(2n){animation-duration:6.5s;animation-delay:-2s}
+.icicle:nth-of-type(3n){animation-duration:7.5s;animation-delay:-4s}
+@keyframes sway{0%,100%{transform:rotate(0deg) scaleY(1)}50%{transform:rotate(1.2deg) scaleY(1.04)}}
+.drip{opacity:0;animation:drip 4.5s ease-in infinite}
+.drip.d2{animation-delay:1.6s;animation-duration:5.5s}
+.drip.d3{animation-delay:3.1s;animation-duration:6.2s}
+@keyframes drip{
+  0%,55%{transform:translateY(0);opacity:0}
+  60%{opacity:.95}
+  100%{transform:translateY(46px);opacity:0}
+}
+.glint{animation:glint 4s ease-in-out infinite}
+@keyframes glint{0%,100%{opacity:.25}50%{opacity:.9}}
+
 .field{margin-bottom:1.35rem}
 .field > label,.field legend{display:block;font-weight:700;margin-bottom:.45rem;font-size:1.05rem}
 .hint{display:block;color:var(--muted);font-size:.95rem;font-weight:400;margin-top:-.2rem;margin-bottom:.5rem}
 input[type=text],input[type=tel]{
   width:100%;min-height:54px;padding:.8rem 1rem;font:inherit;font-size:1.0625rem;
-  color:#fff;background:rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.22);border-radius:14px;
-  transition:border-color .2s ease;
+  color:#fff;background:rgba(0,10,25,.5);border:2px solid rgba(190,230,255,.28);border-radius:14px;
+  transition:border-color .2s ease,box-shadow .2s ease;
 }
-input::placeholder{color:#8e8e93}
-input:focus{outline:none;border-color:#fff}
-input[aria-invalid=true]{border-color:var(--red-bright)}
+input::placeholder{color:#8ea3bb}
+input:focus{outline:none;border-color:#fff;box-shadow:0 0 0 4px rgba(120,200,255,.25)}
+input[aria-invalid=true]{border-color:#ffb86b}
 fieldset{border:0;padding:0;margin:0}
 .choices{display:grid;gap:.6rem}
 .choices.three{grid-template-columns:repeat(3,1fr)}
@@ -201,23 +300,24 @@ fieldset{border:0;padding:0;margin:0}
 .choice span{
   display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
   min-height:64px;padding:.6rem .4rem;border-radius:14px;font-weight:700;
-  background:rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.22);
+  background:rgba(0,10,25,.5);border:2px solid rgba(190,230,255,.28);
   transition:background-color .2s ease,border-color .2s ease,transform .2s ease;
 }
 .choice span small{font-weight:600;color:var(--muted);font-size:.9rem}
-.choice input:checked + span{background:var(--red);border-color:var(--red)}
+.choice input:checked + span{background:var(--blue);border-color:#7cc8ff}
 .choice input:checked + span small{color:#fff}
 .choice input:focus-visible + span{outline:3px solid #fff;outline-offset:3px}
 .choice input:active + span{transform:scale(.97)}
-fieldset[aria-invalid=true] .choice span{border-color:var(--red-bright)}
-.error{display:none;color:#ffb3b5;font-weight:600;font-size:.98rem;margin-top:.45rem}
+fieldset[aria-invalid=true] .choice span{border-color:#ffb86b}
+/* Errors in warm amber so they stand out against all the blue (9:1 contrast) */
+.error{display:none;color:#ffd08a;font-weight:600;font-size:.98rem;margin-top:.45rem}
 .error.show{display:block}
 .error::before{content:"⚠ ";}
-.summary{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.1rem;border-radius:14px;background:rgba(0,0,0,.45);border:1px solid var(--line);margin-bottom:1.25rem;font-weight:600}
+.summary{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.1rem;border-radius:14px;background:rgba(0,10,25,.5);border:1px solid var(--line);margin-bottom:1.25rem;font-weight:600}
 .summary b{font-size:1.4rem}
 .book .btn{width:100%}
 .form-note{color:var(--muted);font-size:.95rem;margin-top:1rem;text-align:center}
-.sent{display:none;margin-top:1rem;padding:1rem;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.sent{display:none;margin-top:1rem;padding:1rem;border-radius:14px;background:rgba(190,230,255,.08);border:1px solid var(--line)}
 .sent.show{display:block}
 
 /* ---------- Footer ---------- */
@@ -230,10 +330,9 @@ footer p{color:var(--muted);margin:0}
 .callbar{
   position:fixed;left:0;right:0;bottom:0;z-index:50;
   padding:.65rem max(1rem,env(safe-area-inset-left)) calc(.65rem + env(safe-area-inset-bottom));
-  background:rgba(10,10,11,.8);
+  background:rgba(6,16,31,.8);
   -webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);
   border-top:1px solid var(--line);
-  transform:translateY(0);transition:transform .35s ease;
 }
 .callbar .inner{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:.5rem;max-width:640px;margin:0 auto}
 .callbar .btn{min-height:54px;padding:.5rem .6rem;font-size:1rem}
@@ -246,13 +345,12 @@ footer p{color:var(--muted);margin:0}
 /* ---------- Less motion for people who ask for it ---------- */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .snow{display:none}
-  .badge i{animation:none}
-  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+  .snow,.snow-page,.drip{display:none}
+  *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
   .js .reveal{opacity:1;transform:none}
   .price-card:hover,.price-card:focus-within{transform:none}
 }
-/* Browsers without frosted-glass support: use solid dark panels so text stays readable */
+/* Browsers without frosted-glass support: solid dark panels so text stays readable */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .glass,.callbar,header.top{background:var(--glass-strong)}
 }
@@ -261,6 +359,7 @@ footer p{color:var(--muted);margin:0}
 <body>
 <script>document.documentElement.classList.add('js')</script>
 <a class="skip" href="#book">Skip to booking form</a>
+<div class="snow-page" aria-hidden="true"></div>
 
 <header class="top">
   <div class="wrap">
@@ -268,7 +367,7 @@ footer p{color:var(--muted);margin:0}
       <span class="logo-mark" aria-hidden="true">S</span>
       <span>Snow Removal <small>CT</small></span>
     </a>
-    <a class="btn btn-red top-call" href="tel:+12036067553">Call 203-606-7553</a>
+    <a class="btn btn-blue top-call" href="tel:+12036067553">Call 203-606-7553</a>
   </div>
 </header>
 
@@ -278,12 +377,15 @@ footer p{color:var(--muted);margin:0}
 <section class="hero" aria-labelledby="hero-title">
   <div class="snow" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="badge reveal"><i aria-hidden="true"></i> Booking now for this winter</div>
+    <div class="chips reveal">
+      <span class="badge"><i aria-hidden="true"></i> Booking now for this winter</span>
+      <a class="badge" href="#weather" id="wxChip" hidden></a>
+    </div>
     <h1 id="hero-title" class="reveal d1">Cleared before <em>Shabbat.</em> Guaranteed.</h1>
     <p class="lead reveal d2">Residential snow removal for Hamden, North Haven and New Haven. Reserve your driveway in under a minute.</p>
     <div class="hero-ctas reveal d2">
-      <a class="btn btn-red" href="#book">Reserve my driveway</a>
-      <a class="btn btn-ghost" href="#prices">See prices</a>
+      <a class="btn btn-blue" href="#book">Reserve my driveway</a>
+      <a class="btn btn-ghost" href="#weather">Check the forecast</a>
     </div>
     <div class="guarantee glass reveal d3">
       <div class="guarantee-row">
@@ -298,6 +400,40 @@ footer p{color:var(--muted);margin:0}
   </div>
 </section>
 
+<!-- WEATHER: helps customers decide if they need salting -->
+<section id="weather" aria-labelledby="wx-title" style="padding-top:2rem">
+  <div class="wrap">
+    <span class="eyebrow reveal">Storm watch</span>
+    <h2 id="wx-title" class="reveal">Your local forecast</h2>
+    <p class="lead reveal">See what's coming and whether you'll want salting.</p>
+
+    <div class="wx glass snowcap reveal">
+      <div class="wx-top">
+        <div class="wx-place">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <span id="wxPlaceName" aria-live="polite">Hamden, CT</span>
+        </div>
+        <button class="btn btn-ghost btn-sm" type="button" id="wxLocate">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>
+          Use my location
+        </button>
+      </div>
+      <div class="wx-towns" role="group" aria-label="Choose a town">
+        <button type="button" data-town="Hamden" data-lat="41.40" data-lon="-72.90" aria-pressed="true">Hamden</button>
+        <button type="button" data-town="North Haven" data-lat="41.39" data-lon="-72.86" aria-pressed="false">North Haven</button>
+        <button type="button" data-town="New Haven" data-lat="41.31" data-lon="-72.92" aria-pressed="false">New Haven</button>
+      </div>
+
+      <div id="wxBody" aria-live="polite" aria-busy="true">
+        <div class="wx-now"><div class="skel" style="width:64px;height:64px"></div><div style="flex:1"><div class="skel" style="height:40px;width:120px;margin-bottom:.5rem"></div><div class="skel" style="height:18px;width:180px"></div></div></div>
+        <div class="wx-days"><div class="skel" style="height:110px"></div><div class="skel" style="height:110px"></div><div class="skel" style="height:110px"></div></div>
+      </div>
+
+      <p class="wx-note">Forecast by Open-Meteo. Your location is only used to look up the weather and stays on your phone.</p>
+    </div>
+  </div>
+</section>
+
 <!-- 2. PRICES -->
 <section id="prices" aria-labelledby="prices-title">
   <div class="wrap">
@@ -306,20 +442,20 @@ footer p{color:var(--muted);margin:0}
     <p class="lead reveal">Pick your driveway size. No contracts, no surprises.</p>
 
     <div class="price-grid">
-      <article class="price-card glass reveal">
+      <article class="price-card glass snowcap reveal">
         <h3>Small</h3>
         <div class="price">$120 <small>/ snow event</small></div>
         <p>Small driveway, walkway and entrance.</p>
         <button class="btn btn-ghost" type="button" data-pick="Small">Choose Small</button>
       </article>
-      <article class="price-card glass popular reveal d1">
+      <article class="price-card glass snowcap popular reveal d1">
         <span class="tag">Most popular</span>
         <h3>Medium</h3>
         <div class="price">$160 <small>/ snow event</small></div>
         <p>Medium driveway, walkway and entrance.</p>
-        <button class="btn btn-red" type="button" data-pick="Medium">Choose Medium</button>
+        <button class="btn btn-blue" type="button" data-pick="Medium">Choose Medium</button>
       </article>
-      <article class="price-card glass reveal d2">
+      <article class="price-card glass snowcap reveal d2">
         <h3>Large</h3>
         <div class="price">$200 <small>/ snow event</small></div>
         <p>Large driveway, walkway and entrance.</p>
@@ -384,19 +520,19 @@ footer p{color:var(--muted);margin:0}
     <h3 class="reveal" style="margin-top:2.5rem">What customers say</h3>
     <!-- PLACEHOLDER REVIEWS: replace with real customer reviews (with their permission). -->
     <div class="reviews">
-      <figure class="review glass reveal" style="margin:0">
+      <figure class="review glass reveal">
         <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-        <blockquote style="margin:0"><p>Customer review goes here.</p></blockquote>
+        <blockquote><p>Customer review goes here.</p></blockquote>
         <figcaption><cite>Customer name, Town</cite></figcaption>
       </figure>
-      <figure class="review glass reveal d1" style="margin:0">
+      <figure class="review glass reveal d1">
         <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-        <blockquote style="margin:0"><p>Customer review goes here.</p></blockquote>
+        <blockquote><p>Customer review goes here.</p></blockquote>
         <figcaption><cite>Customer name, Town</cite></figcaption>
       </figure>
-      <figure class="review glass reveal d2" style="margin:0">
+      <figure class="review glass reveal d2">
         <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-        <blockquote style="margin:0"><p>Customer review goes here.</p></blockquote>
+        <blockquote><p>Customer review goes here.</p></blockquote>
         <figcaption><cite>Customer name, Town</cite></figcaption>
       </figure>
     </div>
@@ -408,7 +544,7 @@ footer p{color:var(--muted);margin:0}
   <div class="wrap">
     <span class="eyebrow reveal">Where we plow</span>
     <h2 id="towns-title" class="reveal">Towns we serve</h2>
-    <ul class="towns" role="list" style="list-style:none;padding:0">
+    <ul class="towns" role="list">
       <li class="town glass reveal">Hamden</li>
       <li class="town glass reveal d1">North Haven</li>
       <li class="town glass reveal d2">New Haven</li>
@@ -424,7 +560,35 @@ footer p{color:var(--muted);margin:0}
     <h2 id="book-title" class="reveal">Reserve your driveway</h2>
     <p class="lead reveal">Fill this in and we'll confirm by text.</p>
 
-    <form class="book glass reveal" id="bookForm" novalidate>
+    <form class="book glass snowcap reveal" id="bookForm" novalidate>
+      <!-- Animated icicles hanging from the top-right of the box -->
+      <svg class="icicles" viewBox="0 0 150 56" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="ice" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+            <stop offset=".55" stop-color="#bfe6ff" stop-opacity=".85"/>
+            <stop offset="1" stop-color="#7cc8ff" stop-opacity=".55"/>
+          </linearGradient>
+        </defs>
+        <path class="icicle" d="M8 0 L20 0 L14 30 Z" fill="url(#ice)"/>
+        <path class="icicle" d="M22 0 L30 0 L26 18 Z" fill="url(#ice)"/>
+        <path class="icicle" d="M33 0 L49 0 L41 48 Z" fill="url(#ice)"/>
+        <path class="icicle" d="M52 0 L60 0 L56 22 Z" fill="url(#ice)"/>
+        <path class="icicle" d="M63 0 L77 0 L70 38 Z" fill="url(#ice)"/>
+        <path class="icicle" d="M80 0 L88 0 L84 15 Z" fill="url(#ice)"/>
+        <path class="icicle" d="M91 0 L105 0 L98 42 Z" fill="url(#ice)"/>
+        <path class="icicle" d="M108 0 L116 0 L112 24 Z" fill="url(#ice)"/>
+        <path class="icicle" d="M119 0 L131 0 L125 33 Z" fill="url(#ice)"/>
+        <path class="icicle" d="M134 0 L142 0 L138 16 Z" fill="url(#ice)"/>
+        <!-- shine streaks -->
+        <path class="glint" d="M38 3 L40 30" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+        <path class="glint" d="M95 3 L97 26" stroke="#fff" stroke-width="1.5" stroke-linecap="round" style="animation-delay:-2s"/>
+        <!-- water drops falling off the tips -->
+        <circle class="drip" cx="41" cy="50" r="2" fill="#dff3ff"/>
+        <circle class="drip d2" cx="98" cy="44" r="1.8" fill="#dff3ff"/>
+        <circle class="drip d3" cx="70" cy="40" r="1.6" fill="#dff3ff"/>
+      </svg>
+
       <div class="field">
         <label for="name">Your name</label>
         <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-err">
@@ -465,9 +629,9 @@ footer p{color:var(--muted);margin:0}
         <p class="error" id="salt-err" role="alert"></p>
       </fieldset>
 
-      <div class="summary" aria-live="polite"><span id="sumLabel">Per snow event</span><b id="sumPrice">Choose a size</b></div>
+      <div class="summary" aria-live="polite"><span>Per snow event</span><b id="sumPrice">Choose a size</b></div>
 
-      <button class="btn btn-red" type="submit">Send my reservation</button>
+      <button class="btn btn-blue" type="submit">Send my reservation</button>
       <p class="form-note">This opens a text message to us with your details filled in. Just press send.</p>
       <div class="sent" id="sent" role="status" tabindex="-1"></div>
     </form>
@@ -494,7 +658,7 @@ footer p{color:var(--muted);margin:0}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call</a>
     <a class="btn btn-ghost" href="sms:+12036067553" aria-label="Text 203-606-7553">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Text</a>
-    <a class="btn btn-red" href="#book">Reserve</a>
+    <a class="btn btn-blue" href="#book">Reserve</a>
   </div>
 </nav>
 
@@ -504,24 +668,27 @@ footer p{color:var(--muted);margin:0}
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.getElementById('yr').textContent = new Date().getFullYear();
 
-  /* Snowfall (skipped for reduced motion) */
-  if(!reduce){
-    var snow = document.querySelector('.snow');
-    var n = window.innerWidth < 600 ? 28 : 50;
-    for(var i=0;i<n;i++){
+  /* ---------- Snowfall (skipped for reduced motion) ---------- */
+  function makeSnow(box, count, maxSize, maxOpacity){
+    for(var i=0;i<count;i++){
       var s = document.createElement('span');
-      var size = (Math.random()*4+2).toFixed(1);
+      var size = (Math.random()*maxSize+1.5).toFixed(1);
       s.style.width = s.style.height = size+'px';
       s.style.left = (Math.random()*100)+'%';
-      s.style.animationDuration = (Math.random()*8+7).toFixed(1)+'s';
-      s.style.animationDelay = (-Math.random()*15).toFixed(1)+'s';
-      s.style.setProperty('--drift', (Math.random()*80-40).toFixed(0)+'px');
-      s.style.setProperty('--o', (Math.random()*.5+.35).toFixed(2));
-      snow.appendChild(s);
+      s.style.animationDuration = (Math.random()*9+8).toFixed(1)+'s';
+      s.style.animationDelay = (-Math.random()*17).toFixed(1)+'s';
+      s.style.setProperty('--drift', (Math.random()*90-45).toFixed(0)+'px');
+      s.style.setProperty('--o', (Math.random()*maxOpacity+.25).toFixed(2));
+      box.appendChild(s);
     }
   }
+  if(!reduce){
+    var small = window.innerWidth < 600;
+    makeSnow(document.querySelector('.snow'), small?30:55, 4, .55);       /* busier in the hero */
+    makeSnow(document.querySelector('.snow-page'), small?18:32, 3, .35);  /* light snow everywhere */
+  }
 
-  /* Fade/slide sections in on scroll, and count up fleet numbers */
+  /* ---------- Fade/slide in on scroll + count up fleet numbers ---------- */
   function countUp(el){
     var end = +el.dataset.count, t0 = null;
     function step(t){ if(!t0) t0=t; var p=Math.min((t-t0)/900,1); el.textContent=Math.round(end*p); if(p<1) requestAnimationFrame(step); }
@@ -542,8 +709,154 @@ footer p{color:var(--muted);margin:0}
     document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
   }
 
-  /* Price card buttons pre-pick the size and jump to the form */
+  /* ---------- Booking form helpers (used by the weather too) ---------- */
   var form = document.getElementById('bookForm');
+  function setErr(id,msg){
+    var el = document.getElementById(id+'-err'); el.textContent = msg; el.classList.add('show');
+    var target = document.getElementById(id) || document.getElementById(id+'-set');
+    target.setAttribute('aria-invalid','true');
+  }
+  function clearErr(id){
+    var el = document.getElementById(id+'-err'); el.textContent=''; el.classList.remove('show');
+    var target = document.getElementById(id) || document.getElementById(id+'-set');
+    target.removeAttribute('aria-invalid');
+  }
+
+  /* ---------- Weather (Open-Meteo: free, no account needed) ---------- */
+  var wxBody = document.getElementById('wxBody');
+  var wxPlaceName = document.getElementById('wxPlaceName');
+  var wxChip = document.getElementById('wxChip');
+  var townBtns = document.querySelectorAll('[data-town]');
+  var current = null;
+
+  var CODES = {
+    0:['Clear','☀️'],1:['Mostly clear','🌤️'],2:['Partly cloudy','⛅'],3:['Cloudy','☁️'],
+    45:['Fog','🌫️'],48:['Freezing fog','🌫️'],
+    51:['Light drizzle','🌦️'],53:['Drizzle','🌦️'],55:['Heavy drizzle','🌧️'],
+    56:['Freezing drizzle','🧊'],57:['Freezing drizzle','🧊'],
+    61:['Light rain','🌧️'],63:['Rain','🌧️'],65:['Heavy rain','🌧️'],
+    66:['Freezing rain','🧊'],67:['Freezing rain','🧊'],
+    71:['Light snow','🌨️'],73:['Snow','🌨️'],75:['Heavy snow','❄️'],77:['Snow grains','🌨️'],
+    80:['Rain showers','🌦️'],81:['Rain showers','🌧️'],82:['Heavy showers','🌧️'],
+    85:['Snow showers','🌨️'],86:['Heavy snow showers','❄️'],
+    95:['Thunderstorm','⛈️'],96:['Thunderstorm with hail','⛈️'],99:['Thunderstorm with hail','⛈️']
+  };
+  function code(c){ return CODES[c] || ['Unknown','🌡️']; }
+  function inch(n){ return n < 0.1 ? (n>0?'a trace':'0"') : (Math.round(n*10)/10)+'"'; }
+
+  /* Decide whether salting is worth it from the next 24 to 48 hours */
+  function advice(d){
+    var h = d.hourly, snow48 = 0, rain48 = 0, ice = false, min24 = 999;
+    for(var i=0;i<h.time.length;i++){
+      snow48 += h.snowfall[i] || 0;
+      rain48 += h.precipitation[i] || 0;
+      if([56,57,66,67].indexOf(h.weather_code[i]) > -1) ice = true;
+      if(i < 24) min24 = Math.min(min24, h.temperature_2m[i]);
+    }
+    min24 = Math.round(min24);
+    if(ice) return {need:true, icon:'🧊', title:'Ice expected: salting strongly recommended', text:'Freezing rain or drizzle is in the forecast. Salting keeps your driveway and steps from turning into a skating rink.'};
+    if(snow48 >= 2) return {need:true, icon:'❄️', title:'Plowable snow on the way', text:'About '+inch(snow48)+' of snow in the next 48 hours. Reserve now, and add salting so it doesn\'t refreeze after we plow.'};
+    if(snow48 > 0) return {need:true, icon:'🌨️', title:'Light snow: salting recommended', text:'Light snow ('+inch(snow48)+') is expected. Even a little can get slippery, so salting is a good idea.'};
+    if(min24 <= 32 && rain48 > 0.01) return {need:true, icon:'🧊', title:'Refreeze risk: salting recommended', text:'Wet weather and temps dropping to '+min24+'°F can freeze into black ice overnight.'};
+    if(min24 <= 32) return {need:false, icon:'🥶', title:'Cold but dry', text:'Down to '+min24+'°F with no precipitation expected. Salting is usually only needed if there\'s leftover snow or melt.'};
+    return {need:false, icon:'✅', title:'No salting needed right now', text:'Above freezing with no snow or ice expected in the next two days.'};
+  }
+
+  function render(d, place){
+    var c = code(d.current.weather_code), a = advice(d), days = d.daily;
+    var t = Math.round(d.current.temperature_2m);
+    var html =
+      '<div class="wx-now">'+
+        '<span class="wx-icon" aria-hidden="true">'+c[1]+'</span>'+
+        '<div><div class="wx-temp">'+t+'°F</div>'+
+        '<div class="wx-cond">'+c[0]+'</div>'+
+        '<div class="wx-meta">Feels like '+Math.round(d.current.apparent_temperature)+'° · Wind '+Math.round(d.current.wind_speed_10m)+' mph</div></div>'+
+      '</div>'+
+      '<div class="wx-days">'+ days.time.map(function(day,i){
+        var dc = code(days.weather_code[i]);
+        var name = i===0 ? 'Today' : new Date(day+'T12:00').toLocaleDateString('en-US',{weekday:'short'});
+        var extra = days.snowfall_sum[i] > 0 ? '❄ '+inch(days.snowfall_sum[i])+' snow' : (days.precipitation_probability_max[i]||0)+'% precip';
+        return '<div class="wx-day"><b>'+name+'</b>'+
+          '<span class="ic" aria-hidden="true">'+dc[1]+'</span>'+
+          '<span class="sr">'+dc[0]+'. High </span><span class="hl">'+Math.round(days.temperature_2m_max[i])+'°<span aria-hidden="true"> / </span><span class="sr">, low </span>'+Math.round(days.temperature_2m_min[i])+'°</span><br>'+
+          '<span class="sn">'+extra+'</span></div>';
+      }).join('') +'</div>'+
+      '<div class="wx-advice'+(a.need?' need':'')+'">'+
+        '<span class="ai" aria-hidden="true">'+a.icon+'</span>'+
+        '<div><strong>'+a.title+'</strong><p>'+a.text+'</p>'+
+        (a.need ? '<button type="button" class="btn btn-blue btn-sm" id="addSalt">Add salting to my reservation</button>' : '')+
+        '</div></div>';
+    wxBody.innerHTML = html;
+    wxBody.setAttribute('aria-busy','false');
+    wxPlaceName.textContent = place;
+    /* Little weather chip at the top of the page */
+    wxChip.textContent = c[1]+' '+t+'°F in '+place.replace(', CT','')+(a.need?' · salting advised':'');
+    wxChip.hidden = false;
+    var add = document.getElementById('addSalt');
+    if(add) add.addEventListener('click', function(){
+      form.querySelector('input[name=salt][value=Yes]').checked = true; clearErr('salt');
+      document.getElementById('book').scrollIntoView({behavior: reduce?'auto':'smooth'});
+    });
+  }
+
+  function load(lat, lon, place){
+    current = {lat:lat, lon:lon, place:place};
+    wxBody.setAttribute('aria-busy','true');
+    var url = 'https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+
+      '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m'+
+      '&hourly=temperature_2m,snowfall,precipitation,weather_code&forecast_hours=48'+
+      '&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,precipitation_probability_max&forecast_days=3'+
+      '&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FNew_York';
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 12000);
+    fetch(url, ctrl ? {signal:ctrl.signal} : {})
+      .then(function(r){ if(!r.ok) throw new Error('bad response'); return r.json(); })
+      .then(function(d){ clearTimeout(timer); render(d, place); })
+      .catch(function(){
+        clearTimeout(timer);
+        wxBody.setAttribute('aria-busy','false');
+        wxBody.innerHTML = '<p class="wx-msg">We couldn\'t load the weather right now. This can happen with a weak signal.</p>'+
+          '<button type="button" class="btn btn-ghost btn-sm" id="wxRetry">Try again</button>';
+        document.getElementById('wxRetry').addEventListener('click', function(){ load(current.lat, current.lon, current.place); });
+      });
+  }
+
+  function pressTown(name){
+    townBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.town===name ? 'true':'false'); });
+  }
+  townBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      pressTown(b.dataset.town);
+      try{ localStorage.removeItem('wxSpot'); }catch(e){}
+      load(b.dataset.lat, b.dataset.lon, b.dataset.town+', CT');
+    });
+  });
+
+  /* Location is only asked for when the customer taps the button */
+  var locBtn = document.getElementById('wxLocate');
+  locBtn.addEventListener('click', function(){
+    if(!navigator.geolocation){ wxPlaceName.textContent = 'Location isn\'t available here. Pick your town.'; return; }
+    locBtn.disabled = true; wxPlaceName.textContent = 'Finding you…';
+    navigator.geolocation.getCurrentPosition(function(pos){
+      locBtn.disabled = false;
+      /* Rounded to about 1 km: plenty for weather, better for privacy */
+      var lat = pos.coords.latitude.toFixed(2), lon = pos.coords.longitude.toFixed(2);
+      try{ localStorage.setItem('wxSpot', JSON.stringify({lat:lat, lon:lon})); }catch(e){}
+      pressTown(null);
+      load(lat, lon, 'Your location');
+    }, function(){
+      locBtn.disabled = false;
+      wxPlaceName.textContent = 'Location is off. Pick your town below.';
+    }, {enableHighAccuracy:false, timeout:10000, maximumAge:600000});
+  });
+
+  /* Start with the spot from a past visit, otherwise Hamden */
+  var saved = null;
+  try{ saved = JSON.parse(localStorage.getItem('wxSpot')); }catch(e){}
+  if(saved && saved.lat){ pressTown(null); load(saved.lat, saved.lon, 'Your location'); }
+  else load('41.40','-72.90','Hamden, CT');
+
+  /* ---------- Booking form ---------- */
   var sumPrice = document.getElementById('sumPrice');
   function updateSummary(){
     var r = form.querySelector('input[name=size]:checked');
@@ -561,38 +874,27 @@ footer p{color:var(--muted);margin:0}
     if(e.target.name==='size') { updateSummary(); clearErr('size'); }
     if(e.target.name==='salt') clearErr('salt');
   });
-
-  /* Validation with plain-language messages */
-  function setErr(id,msg){
-    var el = document.getElementById(id+'-err'); el.textContent = msg; el.classList.add('show');
-    var target = document.getElementById(id) || document.getElementById(id+'-set');
-    target.setAttribute('aria-invalid','true');
-  }
-  function clearErr(id){
-    var el = document.getElementById(id+'-err'); el.textContent=''; el.classList.remove('show');
-    var target = document.getElementById(id) || document.getElementById(id+'-set');
-    target.removeAttribute('aria-invalid');
-  }
   ['name','address','phone'].forEach(function(id){
     document.getElementById(id).addEventListener('input', function(){ clearErr(id); });
   });
 
   form.addEventListener('submit', function(e){
     e.preventDefault();
-    var name = form.elements.name.value.trim(), address = form.elements.address.value.trim(), phone = form.elements.phone.value.trim();
+    var f = form.elements;
+    var name = f.name.value.trim(), address = f.address.value.trim(), phone = f.phone.value.trim();
     var size = form.querySelector('input[name=size]:checked');
     var salt = form.querySelector('input[name=salt]:checked');
     var first = null, digits = phone.replace(/\D/g,'');
     ['name','address','phone','size','salt'].forEach(clearErr);
 
-    if(!name){ setErr('name','Please type your name.'); first = first || form.elements.name; }
-    if(address.length < 5){ setErr('address','Please type your street address and town so we know where to plow.'); first = first || form.elements.address; }
-    if(digits.length < 10 || digits.length > 11){ setErr('phone','Please type a 10-digit phone number, like 203-555-0123.'); first = first || form.elements.phone; }
+    if(!name){ setErr('name','Please type your name.'); first = first || f.name; }
+    if(address.length < 5){ setErr('address','Please type your street address and town so we know where to plow.'); first = first || f.address; }
+    if(digits.length < 10 || digits.length > 11){ setErr('phone','Please type a 10-digit phone number, like 203-555-0123.'); first = first || f.phone; }
     if(!size){ setErr('size','Please pick Small, Medium or Large.'); first = first || form.querySelector('input[name=size]'); }
     if(!salt){ setErr('salt','Please choose Yes or No for salting.'); first = first || form.querySelector('input[name=salt]'); }
     if(first){ first.focus(); return; }
 
-    /* Step 1 (for now): open a pre-filled text to Simri. Step 2 will send this straight to Simri instead. */
+    /* For now: open a pre-filled text to Simri. Step 2 will send this straight to Simri instead. */
     var msg = 'New snow removal reservation\n' +
       'Name: '+name+'\nAddress: '+address+'\nPhone: '+phone+
       '\nSize: '+size.value+' ($'+size.dataset.price+' per snow event)'+
