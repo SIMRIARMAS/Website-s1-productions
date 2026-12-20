@@ -170,34 +170,71 @@ a.badge:hover{background:rgba(190,230,255,.16)}
   100%{transform:translate3d(var(--drift,20px),110vh,0);opacity:0}
 }
 
-/* ---------- Weather ---------- */
-.wx{padding:1.4rem 1.35rem;margin-top:2rem}
-@media (min-width:760px){.wx{padding:2rem}}
-.wx-top{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-bottom:.75rem}
-.wx-place{font-weight:700;font-size:1.05rem;display:flex;align-items:center;gap:.4rem}
-.wx-place svg{width:18px;height:18px;flex:none}
-.wx-area{color:var(--muted);margin:-.4rem 0 1.25rem}
+/* ---------- Weather: styled like a phone weather app ---------- */
+.wx{
+  position:relative;margin-top:2rem;border-radius:28px;color:#fff;
+  border:1px solid rgba(190,230,255,.25);
+  background:linear-gradient(180deg,#0a1c52 0%,#16399a 36%,#0d2a72 62%,#081a4a 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 30px 60px -30px rgba(0,0,0,.9);
+}
+.wx.day{background:linear-gradient(180deg,#2466cf 0%,#4c95ea 36%,#1f5bc2 62%,#123f94 100%)}
+.wx-hero{position:relative;padding:1.5rem 1.35rem 4.6rem;border-radius:28px 28px 0 0;overflow:hidden;min-height:340px}
+@media (min-width:760px){.wx-hero{padding:2rem 2rem 4.8rem}}
+.wx-stars{position:absolute;inset:0;pointer-events:none;opacity:.8;
+  background-image:
+    radial-gradient(1.2px 1.2px at 12% 18%,#fff 98%,transparent),radial-gradient(1px 1px at 28% 8%,#fff 98%,transparent),
+    radial-gradient(1.4px 1.4px at 47% 22%,#fff 98%,transparent),radial-gradient(1px 1px at 63% 12%,#fff 98%,transparent),
+    radial-gradient(1.2px 1.2px at 78% 26%,#fff 98%,transparent),radial-gradient(1px 1px at 90% 9%,#fff 98%,transparent),
+    radial-gradient(1px 1px at 35% 34%,#fff 98%,transparent),radial-gradient(1.3px 1.3px at 85% 40%,#fff 98%,transparent),
+    radial-gradient(1px 1px at 55% 44%,#fff 98%,transparent),radial-gradient(1px 1px at 6% 46%,#fff 98%,transparent);
+  animation:twinkle 4s ease-in-out infinite}
+.wx.day .wx-stars{display:none}
+@keyframes twinkle{0%,100%{opacity:.45}50%{opacity:.95}}
+.wx-hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:80px;pointer-events:none}
+.wx-hero > .fg{position:relative;z-index:1}
+.wx-city{display:flex;align-items:center;gap:.45rem;font-size:1.9rem;font-weight:600;letter-spacing:-.01em}
+.wx-city svg{width:24px;height:24px;flex:none}
+.wx-area{color:rgba(255,255,255,.88);font-size:.98rem;margin:.2rem 0 0}
 .wx-area a{display:inline-block;padding:.6rem 0;margin:-.6rem 0;color:#fff;font-weight:700}
-.wx-now{display:flex;align-items:center;gap:1rem;margin-bottom:1.25rem}
-.wx-icon{font-size:3.4rem;line-height:1;filter:drop-shadow(0 4px 10px rgba(120,200,255,.35))}
-.wx-temp{font-size:3.6rem;font-weight:900;letter-spacing:-.04em;line-height:1}
-.wx-cond{font-weight:700;font-size:1.1rem}
-.wx-meta{color:var(--muted);font-size:.98rem}
-.wx-days{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-bottom:1.25rem}
-.wx-day{padding:.85rem .4rem;text-align:center;border-radius:16px;background:rgba(0,10,25,.35);border:1px solid var(--line);min-width:0}
-.wx-day b{display:block}
-.wx-day .ic{font-size:1.7rem;display:block;margin:.2rem 0}
-.wx-day .hl{font-weight:700}
-.wx-day .sn{color:var(--ice);font-size:.88rem;font-weight:600}
-.wx-advice{display:flex;gap:.85rem;align-items:flex-start;padding:1rem 1.1rem;border-radius:16px;border:1px solid var(--line);background:rgba(0,10,25,.4)}
+.wx-big{display:flex;align-items:flex-start;justify-content:space-between;gap:.5rem}
+.wx-temp{font-size:clamp(5rem,24vw,7.2rem);font-weight:300;letter-spacing:-.05em;line-height:1;margin:.9rem 0 .25rem}
+.wx-icon{font-size:clamp(3.8rem,16vw,5rem);line-height:1;margin-top:1.4rem;filter:drop-shadow(0 6px 16px rgba(0,0,0,.35))}
+.wx-cond{font-size:1.6rem;font-weight:500}
+.wx-hilo{margin-top:1.8rem;font-weight:600;font-size:1.08rem;line-height:1.45;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.wx-summary{margin-top:1rem;font-weight:600;font-size:1.08rem;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.wx-panel{margin:0 .7rem .7rem;padding:1rem .9rem;border-radius:22px;background:rgba(3,12,38,.42);border:1px solid rgba(190,230,255,.14)}
+.wx-panel h3{font-size:.95rem;font-weight:600;color:rgba(255,255,255,.85);margin:0 0 .6rem .2rem}
+/* hour-by-hour strip: swipe sideways */
+.wx-hours{position:relative;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 -.3rem;padding:0 .3rem;border-radius:12px}
+.wx-hours::-webkit-scrollbar{display:none}
+.wx-track{display:flex;flex-direction:column;width:max-content}
+.wx-row{display:flex}
+.wx-col{width:66px;flex:none;text-align:center}
+.wx-col.ev{width:86px}
+.wx-col .tm{display:block;font-size:.88rem;color:rgba(255,255,255,.85);white-space:nowrap}
+.wx-col .ic{display:block;font-size:1.65rem;line-height:1.3;margin:.35rem 0}
+.wx-col .tp{display:block;font-size:1.15rem;font-weight:600;white-space:nowrap}
+.wx-col .pop{display:inline-flex;align-items:center;gap:.2rem;font-size:.85rem;color:rgba(255,255,255,.85)}
+.wx-col .pop svg,.wx-drop{width:11px;height:11px;color:#8fd0ff}
+.wx-graph{display:block;height:46px;margin:.5rem 0 .25rem}
+/* 7-day list */
+.wx-dayrow{display:grid;grid-template-columns:minmax(0,1fr) 3.6rem 2.1rem 2.1rem 5.6rem;align-items:center;gap:.35rem;min-height:54px;font-size:1.05rem;border-top:1px solid rgba(190,230,255,.1)}
+.wx-dayrow:first-of-type{border-top:0}
+.wx-dayrow .dn{font-weight:600}
+.wx-dayrow .dn small{display:block;font-weight:600;font-size:.82rem;color:#9fdcff}
+.wx-dayrow .pp{display:inline-flex;align-items:center;gap:.2rem;font-size:.88rem;color:rgba(255,255,255,.85)}
+.wx-dayrow .ic{font-size:1.45rem;text-align:center}
+.wx-dayrow .hl{text-align:right;font-weight:600;white-space:nowrap}
+.wx-dayrow .hl span{color:rgba(255,255,255,.7);margin-left:.4rem}
+.wx-advice{display:flex;gap:.85rem;align-items:flex-start;padding:1rem 1.1rem}
 .wx-advice .ai{flex:none;font-size:1.6rem;line-height:1.2}
 .wx-advice strong{display:block;font-size:1.08rem}
-.wx-advice p{margin:.2rem 0 0;color:var(--muted)}
-.wx-advice.need{border-color:rgba(159,220,255,.7);background:linear-gradient(135deg,rgba(21,101,216,.35),rgba(0,10,25,.4))}
+.wx-advice p{margin:.2rem 0 0;color:rgba(255,255,255,.85)}
+.wx-advice.need{border-color:rgba(159,220,255,.6);background:linear-gradient(135deg,rgba(21,101,216,.55),rgba(3,12,38,.45))}
 .wx-advice .btn{margin-top:.8rem}
-.wx-note{color:var(--muted);font-size:.88rem;margin:1rem 0 0}
-.wx-msg{color:var(--muted);padding:.5rem 0}
-.skel{border-radius:12px;background:linear-gradient(90deg,rgba(190,230,255,.06),rgba(190,230,255,.14),rgba(190,230,255,.06));background-size:200% 100%;animation:skel 1.4s linear infinite}
+.wx-note{color:rgba(255,255,255,.75);font-size:.85rem;margin:0;padding:.2rem 1.35rem 1.2rem}
+.wx-msg{color:rgba(255,255,255,.88);padding:.5rem 0}
+.skel{border-radius:12px;background:linear-gradient(90deg,rgba(190,230,255,.08),rgba(190,230,255,.18),rgba(190,230,255,.08));background-size:200% 100%;animation:skel 1.4s linear infinite}
 @keyframes skel{to{background-position:-200% 0}}
 
 /* ---------- Prices ---------- */
@@ -406,20 +443,27 @@ footer p{color:var(--muted);margin:0}
     <h2 id="wx-title" class="reveal">Your local forecast</h2>
     <p class="lead reveal">See what's coming and whether you'll want salting.</p>
 
-    <div class="wx glass snowcap reveal">
-      <div class="wx-top">
-        <div class="wx-place">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
-          <span><span style="white-space:nowrap">Hamden &middot;</span> <span style="white-space:nowrap">North Haven &middot;</span> <span style="white-space:nowrap">New Haven</span></span>
+    <div class="wx snowcap reveal" id="wxCard">
+      <div class="wx-hero">
+        <div class="wx-stars" aria-hidden="true"></div>
+        <svg class="wx-hills" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 70 C60 40 110 55 160 62 C220 70 260 38 320 44 C360 48 385 58 400 62 L400 120 L0 120 Z" fill="#cfe8ff" fill-opacity=".18"/>
+          <path d="M0 92 C70 70 130 84 200 86 C270 88 320 70 400 78 L400 120 L0 120 Z" fill="#e8f6ff" fill-opacity=".28"/>
+        </svg>
+        <div class="fg">
+          <div class="wx-city">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            Hamden
+          </div>
+          <p class="wx-area">Also serving <span style="white-space:nowrap">North Haven</span> &amp; <span style="white-space:nowrap">New Haven</span>. Nearby? <a href="tel:+12036067553">Give us a call</a>.</p>
+          <div id="wxNow" aria-live="polite" aria-busy="true">
+            <div class="skel" style="height:96px;width:170px;margin:1rem 0 .6rem"></div>
+            <div class="skel" style="height:26px;width:110px;margin-bottom:2rem"></div>
+            <div class="skel" style="height:20px;width:200px"></div>
+          </div>
         </div>
       </div>
-      <p class="wx-area">Nearby? <a href="tel:+12036067553">Give us a call</a> and ask.</p>
-
-      <div id="wxBody" aria-live="polite" aria-busy="true">
-        <div class="wx-now"><div class="skel" style="width:64px;height:64px"></div><div style="flex:1"><div class="skel" style="height:40px;width:120px;margin-bottom:.5rem"></div><div class="skel" style="height:18px;width:180px"></div></div></div>
-        <div class="wx-days"><div class="skel" style="height:110px"></div><div class="skel" style="height:110px"></div><div class="skel" style="height:110px"></div></div>
-      </div>
-
+      <div id="wxBody"></div>
       <p class="wx-note">Live forecast for the Hamden and New Haven area, by Open-Meteo.</p>
     </div>
   </div>
@@ -714,9 +758,11 @@ footer p{color:var(--muted);margin:0}
   }
 
   /* ---------- Weather (Open-Meteo: free, no account needed) ---------- */
+  var wxCard = document.getElementById('wxCard');
+  var wxNow = document.getElementById('wxNow');
   var wxBody = document.getElementById('wxBody');
   var wxChip = document.getElementById('wxChip');
-  var current = null;
+  var DROP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2s7 8 7 13a7 7 0 0 1-14 0c0-5 7-13 7-13z" fill="currentColor"/></svg>';
 
   var CODES = {
     0:['Clear','☀️'],1:['Mostly clear','🌤️'],2:['Partly cloudy','⛅'],3:['Cloudy','☁️'],
@@ -731,7 +777,25 @@ footer p{color:var(--muted);margin:0}
     95:['Thunderstorm','⛈️'],96:['Thunderstorm with hail','⛈️'],99:['Thunderstorm with hail','⛈️']
   };
   function code(c){ return CODES[c] || ['Unknown','🌡️']; }
+  /* Night versions: moon instead of sun */
+  function icon(c, isDay){
+    if(!isDay){ if(c<=1) return '🌙'; if(c===2||c===3) return '☁️'; }
+    return code(c)[1];
+  }
   function inch(n){ return n < 0.1 ? (n>0?'a trace':'0"') : (Math.round(n*10)/10)+'"'; }
+  function hourLabel(iso){
+    var h = +iso.slice(11,13), m = iso.slice(14,16);
+    return (h%12||12)+(m!=='00'?':'+m:'')+' '+(h<12?'AM':'PM');
+  }
+  function dayName(iso,i){ return i===0 ? 'Today' : new Date(iso+'T12:00').toLocaleDateString('en-US',{weekday:'short'}); }
+  /* "in the mid 20s" style wording, like a weather app */
+  function band(n){
+    n = Math.round(n);
+    if(n < 0) return 'below zero';
+    if(n < 10) return 'in the single digits';
+    var r = n % 10, tens = n - r;
+    return 'in the '+(r<4?'low':r<7?'mid':'upper')+' '+tens+'s';
+  }
 
   /* Decide whether salting is worth it from the next 24 to 48 hours */
   function advice(d){
@@ -751,34 +815,85 @@ footer p{color:var(--muted);margin:0}
     return {need:false, icon:'✅', title:'No salting needed right now', text:'Above freezing with no snow or ice expected in the next two days.'};
   }
 
-  function render(d, place){
-    var c = code(d.current.weather_code), a = advice(d), days = d.daily;
-    var t = Math.round(d.current.temperature_2m);
-    var html =
-      '<div class="wx-now">'+
-        '<span class="wx-icon" aria-hidden="true">'+c[1]+'</span>'+
-        '<div><div class="wx-temp">'+t+'°F</div>'+
-        '<div class="wx-cond">'+c[0]+'</div>'+
-        '<div class="wx-meta">Feels like '+Math.round(d.current.apparent_temperature)+'° · Wind '+Math.round(d.current.wind_speed_10m)+' mph</div></div>'+
-      '</div>'+
-      '<div class="wx-days">'+ days.time.map(function(day,i){
-        var dc = code(days.weather_code[i]);
-        var name = i===0 ? 'Today' : new Date(day+'T12:00').toLocaleDateString('en-US',{weekday:'short'});
-        var extra = days.snowfall_sum[i] > 0 ? '❄ '+inch(days.snowfall_sum[i])+' snow' : (days.precipitation_probability_max[i]||0)+'% precip';
-        return '<div class="wx-day"><b>'+name+'</b>'+
-          '<span class="ic" aria-hidden="true">'+dc[1]+'</span>'+
-          '<span class="sr">'+dc[0]+'. High </span><span class="hl">'+Math.round(days.temperature_2m_max[i])+'°<span aria-hidden="true"> / </span><span class="sr">, low </span>'+Math.round(days.temperature_2m_min[i])+'°</span><br>'+
-          '<span class="sn">'+extra+'</span></div>';
-      }).join('') +'</div>'+
-      '<div class="wx-advice'+(a.need?' need':'')+'">'+
+  function render(d){
+    var cur = d.current, h = d.hourly, dy = d.daily;
+    var isDay = !!cur.is_day, c = code(cur.weather_code), a = advice(d);
+    var t = Math.round(cur.temperature_2m);
+    wxCard.classList.toggle('day', isDay);
+
+    /* Summary line, e.g. "Clear. Lows overnight in the mid 20s." */
+    var lo12 = 999, hi12 = -999, snow24 = 0;
+    for(var i=0;i<24 && i<h.time.length;i++){
+      if(i<12){ lo12 = Math.min(lo12,h.temperature_2m[i]); hi12 = Math.max(hi12,h.temperature_2m[i]); }
+      snow24 += h.snowfall[i]||0;
+    }
+    var summary = c[0]+'. '+(isDay ? 'Highs '+band(hi12) : 'Lows overnight '+band(lo12))+'.'+
+      (snow24>0 ? ' About '+inch(snow24)+' of snow in the next 24 hours.' : '');
+
+    wxNow.innerHTML =
+      '<div class="wx-big"><div class="wx-temp">'+t+'°</div><span class="wx-icon" aria-hidden="true">'+icon(cur.weather_code,isDay)+'</span></div>'+
+      '<div class="wx-cond">'+c[0]+'</div>'+
+      '<div class="wx-hilo"><span aria-hidden="true">↑</span><span class="sr">High </span>'+Math.round(dy.temperature_2m_max[0])+'° <span aria-hidden="true">/ ↓</span><span class="sr">, low </span>'+Math.round(dy.temperature_2m_min[0])+'°<br>Feels like '+Math.round(cur.apparent_temperature)+'°</div>'+
+      '<div class="wx-summary">'+summary+'</div>';
+    wxNow.setAttribute('aria-busy','false');
+
+    /* Hour-by-hour: next 24 hours, with sunrise and sunset dropped in */
+    var cols = [];
+    for(i=0;i<24 && i<h.time.length;i++){
+      cols.push({k:'h', t:h.time[i], temp:h.temperature_2m[i], ic:icon(h.weather_code[i], !!h.is_day[i]), pop:h.precipitation_probability[i]||0, now:i===0});
+    }
+    var first = h.time[0], last = h.time[Math.min(23,h.time.length-1)];
+    for(i=0;i<dy.time.length;i++){
+      [['sunrise','Sunrise','🌅'],['sunset','Sunset','🌇']].forEach(function(ev){
+        var et = dy[ev[0]][i];
+        if(et > first && et.slice(0,13) <= last.slice(0,13)) cols.push({k:'e', t:et, label:ev[1], ic:ev[2]});
+      });
+    }
+    cols.sort(function(x,y){ return x.t < y.t ? -1 : x.t > y.t ? 1 : (x.k==='h'?-1:1); });
+
+    var W = 66, EW = 86, x = 0, pts = [], temps = cols.filter(function(o){return o.k==='h';}).map(function(o){return o.temp;});
+    var tmin = Math.min.apply(null,temps), tmax = Math.max.apply(null,temps), span = Math.max(tmax-tmin,1);
+    var top = '', bottom = '';
+    cols.forEach(function(o){
+      var w = o.k==='h' ? W : EW;
+      if(o.k==='h'){
+        pts.push([x+w/2, 36 - (o.temp-tmin)/span*26]);
+        top += '<div class="wx-col"><span class="tm">'+(o.now?'Now':hourLabel(o.t))+'</span><span class="ic" aria-hidden="true">'+o.ic+'</span><span class="tp">'+Math.round(o.temp)+'°</span></div>';
+        bottom += '<div class="wx-col"><span class="pop">'+DROP+'<span class="sr">Chance of precipitation </span>'+o.pop+'%</span></div>';
+      } else {
+        top += '<div class="wx-col ev"><span class="tm">'+hourLabel(o.t)+'</span><span class="ic" aria-hidden="true">'+o.ic+'</span><span class="tp" style="font-size:1rem">'+o.label+'</span></div>';
+        bottom += '<div class="wx-col ev"></div>';
+      }
+      x += w;
+    });
+    var line = pts.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1);}).join(' ');
+    var dots = pts.map(function(p){return '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3.5" fill="#fff"/>';}).join('');
+    var graph = '<svg class="wx-graph" width="'+x+'" height="46" viewBox="0 0 '+x+' 46" aria-hidden="true"><polyline points="'+line+'" fill="none" stroke="#8fd0ff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>'+dots+'</svg>';
+
+    /* 7-day list */
+    var days = dy.time.map(function(day,i){
+      var sn = dy.snowfall_sum[i];
+      return '<div class="wx-dayrow"><span class="dn">'+dayName(day,i)+(sn>0?'<small>❄ '+inch(sn)+'<span class="sr"> of snow</span></small>':'')+'</span>'+
+        '<span class="pp">'+DROP.replace('<svg','<svg class="wx-drop"')+'<span class="sr">Chance of precipitation </span>'+(dy.precipitation_probability_max[i]||0)+'%</span>'+
+        '<span class="ic" aria-hidden="true">'+icon(dy.weather_code[i],true)+'</span>'+
+        '<span class="ic" aria-hidden="true">'+icon(dy.weather_code[i],false)+'</span>'+
+        '<span class="hl"><span class="sr">'+code(dy.weather_code[i])[0]+'. High </span>'+Math.round(dy.temperature_2m_max[i])+'°<span><span class="sr">, low </span>'+Math.round(dy.temperature_2m_min[i])+'°</span></span></div>';
+    }).join('');
+
+    wxBody.innerHTML =
+      '<div class="wx-panel"><h3>Hourly forecast</h3>'+
+        '<div class="wx-hours" tabindex="0" role="region" aria-label="Hourly forecast, scroll sideways for more">'+
+          '<div class="wx-track"><div class="wx-row">'+top+'</div>'+graph+'<div class="wx-row">'+bottom+'</div></div>'+
+        '</div></div>'+
+      '<div class="wx-panel wx-advice'+(a.need?' need':'')+'">'+
         '<span class="ai" aria-hidden="true">'+a.icon+'</span>'+
         '<div><strong>'+a.title+'</strong><p>'+a.text+'</p>'+
         (a.need ? '<button type="button" class="btn btn-blue btn-sm" id="addSalt">Add salting to my reservation</button>' : '')+
-        '</div></div>';
-    wxBody.innerHTML = html;
-    wxBody.setAttribute('aria-busy','false');
+        '</div></div>'+
+      '<div class="wx-panel"><h3>7-day forecast</h3>'+days+'</div>';
+
     /* Little weather chip at the top of the page */
-    wxChip.textContent = c[1]+' '+t+'°F in '+place.replace(', CT','')+(a.need?' · salting advised':'');
+    wxChip.textContent = icon(cur.weather_code,isDay)+' '+t+'°F in Hamden'+(a.need?' · salting advised':'');
     wxChip.hidden = false;
     var add = document.getElementById('addSalt');
     if(add) add.addEventListener('click', function(){
@@ -787,34 +902,32 @@ footer p{color:var(--muted);margin:0}
     });
   }
 
-  function load(lat, lon, place){
-    current = {lat:lat, lon:lon, place:place};
-    wxBody.setAttribute('aria-busy','true');
-    var url = 'https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+
-      '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m'+
-      '&hourly=temperature_2m,snowfall,precipitation,weather_code&forecast_hours=48'+
-      '&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,precipitation_probability_max&forecast_days=3'+
+  var LAT = '41.40', LON = '-72.90'; /* Hamden: one forecast covers the service area */
+  function load(){
+    wxNow.setAttribute('aria-busy','true');
+    var url = 'https://api.open-meteo.com/v1/forecast?latitude='+LAT+'&longitude='+LON+
+      '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,is_day'+
+      '&hourly=temperature_2m,snowfall,precipitation,precipitation_probability,weather_code,is_day&forecast_hours=48'+
+      '&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,precipitation_probability_max,sunrise,sunset&forecast_days=7'+
       '&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FNew_York';
     var ctrl = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 12000);
     fetch(url, ctrl ? {signal:ctrl.signal} : {})
       .then(function(r){ if(!r.ok) throw new Error('bad response'); return r.json(); })
-      .then(function(d){ clearTimeout(timer); render(d, place); })
+      .then(function(d){ clearTimeout(timer); render(d); })
       .catch(function(){
         clearTimeout(timer);
-        wxBody.setAttribute('aria-busy','false');
+        wxNow.setAttribute('aria-busy','false');
         /* Backup: the National Weather Service page for the same spot opens in the browser */
-        var nws = 'https://forecast.weather.gov/MapClick.php?lat='+encodeURIComponent(lat)+'&lon='+encodeURIComponent(lon);
-        wxBody.innerHTML = '<p class="wx-msg">We couldn\'t load the weather right now. This can happen with a weak signal.</p>'+
+        var nws = 'https://forecast.weather.gov/MapClick.php?lat='+LAT+'&lon='+LON;
+        wxNow.innerHTML = '<p class="wx-msg" style="margin-top:1.5rem">We couldn\'t load the weather right now. This can happen with a weak signal.</p>'+
           '<div style="display:flex;flex-wrap:wrap;gap:.6rem">'+
           '<button type="button" class="btn btn-ghost btn-sm" id="wxRetry">Try again</button>'+
           '<a class="btn btn-ghost btn-sm" href="'+nws+'" target="_blank" rel="noopener">Open forecast on weather.gov</a></div>';
-        document.getElementById('wxRetry').addEventListener('click', function(){ load(current.lat, current.lon, current.place); });
+        document.getElementById('wxRetry').addEventListener('click', load);
       });
   }
-
-  /* Shows the service area's weather right away, nothing to tap */
-  load('41.40','-72.90','Hamden, CT');
+  load(); /* Shows the service area's weather right away, nothing to tap */
 
   /* ---------- Booking form ---------- */
   var sumPrice = document.getElementById('sumPrice');
