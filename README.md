@@ -15,5 +15,5 @@ To personalize it, edit the `CONFIG` block near the bottom of `index.html` (name
 
 `snow/index.html` is a separate one-page site for the snow removal brand. It's one file with no build step: open it in a browser to see it.
 
-Placeholders to replace (search the file for `PLACEHOLDER`): salting price, fleet/crew photos, customer reviews.
-The booking form currently opens a pre-filled text message to 203-606-7553; a version that sends requests directly comes next.
+Placeholders to replace (search the file for `PLACEHOLDER`): fleet/crew photos, customer reviews.
+There are no set prices on the page. The quote form takes 4 steps: tap what needs clearing, add photos or videos, enter contact details, then send. On phones that support it, the photos and details go out through the share sheet. Other phones get a pre-filled text to 203-606-7553 and the customer attaches the photos. Uploading straight to the business needs a small server, which is the next step.

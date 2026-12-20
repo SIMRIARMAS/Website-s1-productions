@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>S Snow Removal CT | Driveways cleared before Shabbat</title>
-<meta name="description" content="Residential snow removal in Hamden, North Haven and New Haven, CT. Driveway and walkway cleared before Friday evening, early plowing Sunday. Call or text 203-606-7553.">
+<meta name="description" content="Residential snow removal in Hamden, North Haven, New Haven and Cheshire, CT. Driveway and walkway cleared before Friday evening, early plowing Sunday. Call or text 203-606-7553.">
 <meta name="theme-color" content="#06101f">
 <link rel="preconnect" href="https://api.open-meteo.com" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231565d8'/%3E%3Ctext x='32' y='45' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='40' text-anchor='middle' fill='white'%3ES%3C/text%3E%3C/svg%3E">
@@ -80,16 +80,6 @@ section{padding:4.5rem 0}
   backdrop-filter:blur(18px) saturate(140%);
 }
 
-/* Snow piled on top of a box */
-.snowcap::before{
-  content:"";position:absolute;left:16px;right:16px;top:-9px;height:16px;pointer-events:none;
-  background:
-    radial-gradient(13px 9px at 50% 100%,var(--frost) 97%,transparent) 0 100%/26px 16px repeat-x,
-    radial-gradient(9px 6px at 50% 100%,var(--frost) 97%,transparent) 13px 100%/26px 13px repeat-x;
-  border-radius:10px 10px 4px 4px;
-  filter:drop-shadow(0 2px 2px rgba(120,190,255,.35));
-}
-
 /* ---------- Buttons ---------- */
 .btn{
   position:relative;overflow:hidden;
@@ -148,6 +138,7 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;m
 .guarantee-row strong{display:block}
 .guarantee-row span{color:var(--muted);font-size:.98rem}
 .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem}
+[hidden]{display:none!important}
 .badge{display:inline-flex;align-items:center;gap:.5rem;min-height:36px;padding:.35rem .85rem;border-radius:999px;font-size:.9rem;font-weight:600;background:rgba(190,230,255,.08);border:1px solid var(--line);text-decoration:none}
 .badge i{width:8px;height:8px;border-radius:50%;background:var(--ice);box-shadow:0 0 0 0 rgba(159,220,255,.7);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(159,220,255,0)}100%{box-shadow:0 0 0 0 rgba(159,220,255,0)}}
@@ -237,27 +228,6 @@ a.badge:hover{background:rgba(190,230,255,.16)}
 .skel{border-radius:12px;background:linear-gradient(90deg,rgba(190,230,255,.08),rgba(190,230,255,.18),rgba(190,230,255,.08));background-size:200% 100%;animation:skel 1.4s linear infinite}
 @keyframes skel{to{background-position:-200% 0}}
 
-/* ---------- Prices ---------- */
-.price-grid{display:grid;gap:1.6rem 1rem;margin-top:2rem}
-@media (min-width:760px){.price-grid{grid-template-columns:repeat(3,1fr)}}
-.price-card{
-  padding:1.6rem 1.5rem;display:flex;flex-direction:column;gap:.4rem;
-  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
-}
-.price-card:hover,.price-card:focus-within{transform:translateY(-6px);border-color:rgba(159,220,255,.7);box-shadow:0 24px 50px -24px rgba(60,160,255,.7)}
-.price-card:active{transform:translateY(-3px) scale(.99)}
-.price-card.popular{border-color:rgba(159,220,255,.6);background:linear-gradient(180deg,rgba(21,101,216,.30),rgba(170,215,255,.05))}
-.price-card .tag{align-self:flex-start;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;background:var(--frost);color:#0a2a55;padding:.25rem .6rem;border-radius:999px}
-.price-card h3{margin:.25rem 0 0}
-.price{font-size:3.2rem;font-weight:900;letter-spacing:-.04em;line-height:1}
-.price small{font-size:1rem;font-weight:600;color:var(--muted);letter-spacing:0}
-.price-card p{color:var(--muted);margin:.25rem 0 1rem}
-.price-card .btn{margin-top:auto;width:100%}
-.addon{margin-top:1rem;padding:1.1rem 1.35rem;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;justify-content:space-between}
-.addon strong{font-size:1.1rem}
-.addon .tbd{color:var(--ice);font-weight:700}
-.size-help{color:var(--muted);margin-top:1rem}
-
 /* ---------- Included ---------- */
 .included{display:grid;gap:1rem;margin-top:2rem}
 @media (min-width:760px){.included{grid-template-columns:repeat(2,1fr)}}
@@ -288,12 +258,6 @@ a.badge:hover{background:rgba(190,230,255,.16)}
 .stars{color:var(--ice);letter-spacing:.15em;font-size:1.1rem;margin-bottom:.5rem}
 .review p{color:var(--muted);font-style:italic}
 .review cite{font-style:normal;font-weight:700}
-
-/* ---------- Towns ---------- */
-.towns{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem;list-style:none;padding:0}
-.town{padding:.85rem 1.35rem;border-radius:999px;font-weight:700;font-size:1.1rem}
-.town.more{color:var(--muted);font-weight:600}
-.town.more a{display:inline-block;padding:.6rem .2rem;margin:-.6rem 0;color:#fff}
 
 /* ---------- Form ---------- */
 .book{padding:3rem 1.35rem 1.6rem;margin-top:2.5rem;max-width:40rem}
@@ -329,7 +293,6 @@ input:focus{outline:none;border-color:#fff;box-shadow:0 0 0 4px rgba(120,200,255
 input[aria-invalid=true]{border-color:#ffb86b}
 fieldset{border:0;padding:0;margin:0}
 .choices{display:grid;gap:.6rem}
-.choices.three{grid-template-columns:repeat(3,1fr)}
 .choices.two{grid-template-columns:repeat(2,1fr)}
 .choice{position:relative}
 .choice input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
@@ -349,12 +312,95 @@ fieldset[aria-invalid=true] .choice span{border-color:#ffb86b}
 .error{display:none;color:#ffd08a;font-weight:600;font-size:.98rem;margin-top:.45rem}
 .error.show{display:block}
 .error::before{content:"⚠ ";}
-.summary{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.1rem;border-radius:14px;background:rgba(0,10,25,.5);border:1px solid var(--line);margin-bottom:1.25rem;font-weight:600}
-.summary b{font-size:1.4rem}
 .book .btn{width:100%}
 .form-note{color:var(--muted);font-size:.95rem;margin-top:1rem;text-align:center}
-.sent{display:none;margin-top:1rem;padding:1rem;border-radius:14px;background:rgba(190,230,255,.08);border:1px solid var(--line)}
-.sent.show{display:block}
+
+/* ---------- Photo quote (step by step) ---------- */
+.q-progress{display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem}
+.q-bar{flex:1;height:6px;border-radius:999px;background:rgba(190,230,255,.14);overflow:hidden}
+.q-bar i{display:block;height:100%;width:100%;border-radius:inherit;background:linear-gradient(90deg,#5fb4ff,#dff3ff);transform-origin:left;transform:scaleX(.25);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.q-count{color:var(--muted);font-size:.95rem;font-weight:600;white-space:nowrap}
+.q-step[hidden],.q-progress[hidden]{display:none}
+.q-step{animation:stepIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes stepIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.q-step h3{font-size:1.45rem;margin:0 0 .35rem;outline:none}
+.q-step > p.hint{margin-bottom:1rem}
+.q-nav{display:grid;grid-template-columns:auto 1fr;gap:.6rem;margin-top:1.5rem}
+.q-nav.single{grid-template-columns:1fr}
+.book .q-nav .btn-ghost{width:auto;padding-inline:1.25rem}
+
+/* Tap tiles */
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem}
+@media (min-width:560px){.tiles{grid-template-columns:repeat(3,1fr)}}
+.tile{position:relative}
+.tile input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
+.tile span{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.45rem;
+  min-height:96px;padding:.8rem .5rem;border-radius:16px;text-align:center;font-weight:700;
+  background:rgba(0,10,25,.5);border:2px solid rgba(190,230,255,.22);
+  transition:background-color .25s ease,border-color .25s ease,transform .2s ease,box-shadow .25s ease;
+}
+.tile svg{width:30px;height:30px;stroke:var(--ice);transition:stroke .2s ease}
+.tile span::after{
+  content:"";position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231565d8' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/14px no-repeat;
+  transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1);
+}
+.tile input:checked + span{background:linear-gradient(160deg,#2f7ff0,var(--blue));border-color:#9fdcff;box-shadow:0 14px 30px -16px rgba(80,170,255,.9)}
+.tile input:checked + span svg{stroke:#fff}
+.tile input:checked + span::after{transform:scale(1)}
+.tile input:focus-visible + span{outline:3px solid #fff;outline-offset:3px}
+.tile input:active + span{transform:scale(.96)}
+fieldset[aria-invalid=true] .tile span{border-color:#ffb86b}
+
+/* Photo picker */
+.drop{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;text-align:center;
+  min-height:170px;padding:1.5rem 1rem;border-radius:18px;cursor:pointer;
+  background:radial-gradient(120% 90% at 50% 0%,rgba(95,180,255,.18),rgba(0,10,25,.5));
+  border:2px dashed rgba(190,230,255,.4);transition:border-color .2s ease,transform .2s ease,background-color .2s ease;
+}
+.drop:hover{border-color:#dff3ff}
+.drop:active{transform:scale(.98)}
+.drop .cam{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,#3d8bff,var(--blue));box-shadow:0 10px 26px -10px rgba(80,170,255,.9),inset 0 1px 0 rgba(255,255,255,.35)}
+.drop .cam svg{width:30px;height:30px}
+.drop strong{font-size:1.15rem}
+.drop small{color:var(--muted);font-size:.95rem}
+.drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.drop:focus-within{outline:3px solid #fff;outline-offset:3px}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;margin-top:1rem;list-style:none;padding:0}
+@media (min-width:560px){.thumbs{grid-template-columns:repeat(4,1fr)}}
+.thumbs li{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:rgba(0,10,25,.5);border:1px solid var(--line);animation:pop .35s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+.thumbs img,.thumbs video{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs .vid{position:absolute;left:6px;bottom:6px;font-size:.75rem;font-weight:800;padding:.15rem .45rem;border-radius:999px;background:rgba(0,0,0,.6)}
+.thumbs button{
+  position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;background:none;cursor:pointer;padding:0;
+  display:grid;place-items:center;
+}
+.thumbs button span{width:26px;height:26px;border-radius:50%;background:rgba(6,16,31,.85);border:1px solid rgba(255,255,255,.4);color:#fff;display:grid;place-items:center;font-size:1rem;line-height:1}
+.thumbs button:focus-visible span{outline:3px solid #fff;outline-offset:2px}
+.added{margin:.85rem 0 0;font-weight:700;color:var(--ice);min-height:1.5em}
+.tip{display:flex;gap:.6rem;align-items:flex-start;margin-top:1rem;padding:.85rem 1rem;border-radius:14px;background:rgba(190,230,255,.06);border:1px solid var(--line);color:var(--muted);font-size:.98rem}
+.tip svg{flex:none;width:20px;height:20px;margin-top:.15rem;stroke:var(--ice)}
+
+/* Review */
+.review-list{list-style:none;padding:0;margin:1rem 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.review-list li{display:flex;justify-content:space-between;gap:1rem;padding:.85rem 1rem;background:rgba(0,10,25,.45)}
+.review-list li + li{border-top:1px solid var(--line)}
+.review-list span{color:var(--muted)}
+.review-list b{text-align:right;overflow-wrap:anywhere}
+.edit-link{background:none;border:0;color:#fff;text-decoration:underline;font:inherit;font-weight:600;cursor:pointer;min-height:44px;padding:0 .25rem}
+
+/* Done */
+.done{text-align:center;padding:1rem 0 .5rem}
+.done .ring{width:86px;height:86px;margin:0 auto 1rem;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,#3d8bff,var(--blue));box-shadow:0 0 0 10px rgba(95,180,255,.12),0 18px 40px -14px rgba(80,170,255,.9);animation:pop .5s cubic-bezier(.3,1.5,.5,1)}
+.done .ring svg{width:42px;height:42px}
+.done .ring path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .5s .25s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.done p{color:var(--muted)}
+.alt-send{margin-top:1rem;text-align:center;color:var(--muted);font-size:.98rem}
+.alt-send a{display:inline-block;padding:.7rem .2rem;margin:-.7rem 0;color:#fff;font-weight:700}
 
 /* ---------- Footer ---------- */
 footer{padding:3rem 0 2rem;border-top:1px solid var(--line);margin-top:2rem}
@@ -384,7 +430,6 @@ footer p{color:var(--muted);margin:0}
   .snow,.snow-page,.drip{display:none}
   *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
   .js .reveal{opacity:1;transform:none}
-  .price-card:hover,.price-card:focus-within{transform:none}
 }
 /* Browsers without frosted-glass support: solid dark panels so text stays readable */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
@@ -394,7 +439,7 @@ footer p{color:var(--muted);margin:0}
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
-<a class="skip" href="#book">Skip to booking form</a>
+<a class="skip" href="#book">Skip to the quote form</a>
 <div class="snow-page" aria-hidden="true"></div>
 
 <header class="top">
@@ -418,9 +463,9 @@ footer p{color:var(--muted);margin:0}
       <a class="badge" href="#weather" id="wxChip" hidden></a>
     </div>
     <h1 id="hero-title" class="reveal d1">Cleared before <em>Shabbat.</em> Guaranteed.</h1>
-    <p class="lead reveal d2">Residential snow removal for Hamden, North Haven and New Haven. Reserve your driveway in under a minute.</p>
+    <p class="lead reveal d2">Residential snow removal for Hamden, North Haven, New Haven and Cheshire. Snap a photo, get your price.</p>
     <div class="hero-ctas reveal d2">
-      <a class="btn btn-blue" href="#book">Reserve my driveway</a>
+      <a class="btn btn-blue" href="#book">Get my price</a>
       <a class="btn btn-ghost" href="#weather">Check the forecast</a>
     </div>
     <div class="guarantee glass reveal d3">
@@ -443,7 +488,7 @@ footer p{color:var(--muted);margin:0}
     <h2 id="wx-title" class="reveal">Your local forecast</h2>
     <p class="lead reveal">See what's coming and whether you'll want salting.</p>
 
-    <div class="wx snowcap reveal" id="wxCard">
+    <div class="wx reveal" id="wxCard">
       <div class="wx-hero">
         <div class="wx-stars" aria-hidden="true"></div>
         <svg class="wx-hills" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
@@ -455,7 +500,7 @@ footer p{color:var(--muted);margin:0}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
             Hamden
           </div>
-          <p class="wx-area">Also serving <span style="white-space:nowrap">North Haven</span> &amp; <span style="white-space:nowrap">New Haven</span>. Nearby? <a href="tel:+12036067553">Give us a call</a>.</p>
+          <p class="wx-area">Also serving <span style="white-space:nowrap">North Haven</span>, <span style="white-space:nowrap">New Haven</span> &amp; Cheshire. Nearby? <a href="tel:+12036067553">Give us a call</a>.</p>
           <div id="wxNow" aria-live="polite" aria-busy="true">
             <div class="skel" style="height:96px;width:170px;margin:1rem 0 .6rem"></div>
             <div class="skel" style="height:26px;width:110px;margin-bottom:2rem"></div>
@@ -469,45 +514,7 @@ footer p{color:var(--muted);margin:0}
   </div>
 </section>
 
-<!-- 2. PRICES -->
-<section id="prices" aria-labelledby="prices-title">
-  <div class="wrap">
-    <span class="eyebrow reveal">Simple pricing</span>
-    <h2 id="prices-title" class="reveal">One flat price per storm.</h2>
-    <p class="lead reveal">Pick your driveway size. No contracts, no surprises.</p>
-
-    <div class="price-grid">
-      <article class="price-card glass snowcap reveal">
-        <h3>Small</h3>
-        <div class="price">$120 <small>/ snow event</small></div>
-        <p>Small driveway, walkway and entrance.</p>
-        <button class="btn btn-ghost" type="button" data-pick="Small">Choose Small</button>
-      </article>
-      <article class="price-card glass snowcap popular reveal d1">
-        <span class="tag">Most popular</span>
-        <h3>Medium</h3>
-        <div class="price">$160 <small>/ snow event</small></div>
-        <p>Medium driveway, walkway and entrance.</p>
-        <button class="btn btn-blue" type="button" data-pick="Medium">Choose Medium</button>
-      </article>
-      <article class="price-card glass snowcap reveal d2">
-        <h3>Large</h3>
-        <div class="price">$200 <small>/ snow event</small></div>
-        <p>Large driveway, walkway and entrance.</p>
-        <button class="btn btn-ghost" type="button" data-pick="Large">Choose Large</button>
-      </article>
-    </div>
-
-    <div class="addon glass reveal">
-      <div><strong>Salting / de-icing add-on</strong><br><span style="color:var(--muted)">Keeps driveways and steps safe from ice.</span></div>
-      <!-- PLACEHOLDER: salting price not decided yet. Replace "Price TBD" with the real price. -->
-      <span class="tbd">Price TBD</span>
-    </div>
-    <p class="size-help reveal">Not sure of your size? <a href="sms:+12036067553">Text us a photo</a> and we'll tell you.</p>
-  </div>
-</section>
-
-<!-- 3. WHAT'S INCLUDED -->
+<!-- 2. WHAT'S INCLUDED -->
 <section aria-labelledby="inc-title">
   <div class="wrap">
     <span class="eyebrow reveal">What you get</span>
@@ -523,7 +530,7 @@ footer p{color:var(--muted);margin:0}
       </div>
       <div class="inc glass reveal">
         <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.9 4.9l14.2 14.2M2 12h20M4.9 19.1 19.1 4.9"/></svg></span>
-        <div><h3>Salting and de-icing</h3><p>Added as needed when you choose the salting add-on.</p></div>
+        <div><h3>Salting and de-icing</h3><p>Added as needed when you ask for salting.</p></div>
       </div>
       <div class="inc glass reveal d1">
         <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
@@ -533,7 +540,7 @@ footer p{color:var(--muted);margin:0}
   </div>
 </section>
 
-<!-- 4. PROOF: FLEET, CREW, REVIEWS -->
+<!-- 3. PROOF: FLEET, CREW, REVIEWS -->
 <section aria-labelledby="proof-title">
   <div class="wrap">
     <span class="eyebrow reveal">Ready for the big ones</span>
@@ -574,28 +581,14 @@ footer p{color:var(--muted);margin:0}
   </div>
 </section>
 
-<!-- 5. TOWNS -->
-<section aria-labelledby="towns-title">
-  <div class="wrap">
-    <span class="eyebrow reveal">Where we plow</span>
-    <h2 id="towns-title" class="reveal">Towns we serve</h2>
-    <ul class="towns" role="list">
-      <li class="town glass reveal">Hamden</li>
-      <li class="town glass reveal d1">North Haven</li>
-      <li class="town glass reveal d2">New Haven</li>
-      <li class="town glass more reveal d3">Nearby? <a href="tel:+12036067553">Call to ask</a></li>
-    </ul>
-  </div>
-</section>
-
-<!-- 6. BOOKING FORM -->
+<!-- 4. PHOTO QUOTE (step by step) -->
 <section id="book" aria-labelledby="book-title">
   <div class="wrap">
-    <span class="eyebrow reveal">Reserve in under a minute</span>
-    <h2 id="book-title" class="reveal">Reserve your driveway</h2>
-    <p class="lead reveal">Fill this in and we'll confirm by text.</p>
+    <span class="eyebrow reveal">Free quote &middot; about a minute</span>
+    <h2 id="book-title" class="reveal">Show us. We'll price it.</h2>
+    <p class="lead reveal">Tap what needs clearing, snap a few photos, and we'll text you your price.</p>
 
-    <form class="book glass snowcap reveal" id="bookForm" novalidate>
+    <form class="book glass reveal" id="bookForm" novalidate>
       <!-- Animated icicles hanging from the top-right of the box -->
       <svg class="icicles" viewBox="0 0 150 56" aria-hidden="true" focusable="false">
         <defs>
@@ -624,58 +617,104 @@ footer p{color:var(--muted);margin:0}
         <circle class="drip d3" cx="70" cy="40" r="1.6" fill="#dff3ff"/>
       </svg>
 
-      <div class="field">
-        <label for="name">Your name</label>
-        <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-err">
-        <p class="error" id="name-err" role="alert"></p>
+      <div class="q-progress" aria-hidden="true">
+        <div class="q-bar"><i id="qBar"></i></div>
+        <span class="q-count" id="qCount">Step 1 of 4</span>
       </div>
 
-      <div class="field">
-        <label for="address">Home address</label>
-        <span class="hint" id="address-hint">Street, town. Example: 12 Maple St, Hamden</span>
-        <input type="text" id="address" name="address" autocomplete="street-address" aria-describedby="address-hint address-err">
-        <p class="error" id="address-err" role="alert"></p>
+      <!-- STEP 1: what needs clearing -->
+      <div class="q-step" id="step1" data-step="1">
+        <fieldset id="areas-set" aria-describedby="areas-hint areas-err">
+          <legend class="sr">What needs clearing?</legend>
+          <h3 aria-hidden="true">What needs clearing?</h3>
+          <p class="hint" id="areas-hint">Tap everything you want done.<span class="sr"> Step 1 of 4.</span></p>
+          <div class="tiles">
+            <label class="tile"><input type="checkbox" name="areas" value="Driveway"><span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3 5 21M15 3l4 18M12 5v2M12 11v2M12 17v2"/></svg>Driveway</span></label>
+            <label class="tile"><input type="checkbox" name="areas" value="Parking spot"><span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3"/></svg>Parking spot</span></label>
+            <label class="tile"><input type="checkbox" name="areas" value="Sidewalk"><span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18M3 16h18M8 8v8M16 8v8"/></svg>Sidewalk</span></label>
+            <label class="tile"><input type="checkbox" name="areas" value="Walkway"><span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V11l9-7 9 7v10"/><path d="M11 21c0-3 2-4 2-7"/></svg>Walkway</span></label>
+            <label class="tile"><input type="checkbox" name="areas" value="Steps"><span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h5v-5h5v-5h5V5h3"/></svg>Steps</span></label>
+            <label class="tile"><input type="checkbox" name="areas" value="Porch / deck"><span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10 12 4l10 6M4 10v10M20 10v10M4 14h16M8 14v6M12 14v6M16 14v6"/></svg>Porch / deck</span></label>
+            <label class="tile"><input type="checkbox" name="areas" value="Something else"><span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Something else</span></label>
+          </div>
+          <p class="error" id="areas-err" role="alert"></p>
+        </fieldset>
+        <div class="q-nav single"><button class="btn btn-blue" type="button" data-next>Next</button></div>
       </div>
 
-      <div class="field">
-        <label for="phone">Mobile phone</label>
-        <span class="hint" id="phone-hint">We'll text you to confirm.</span>
-        <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="203-555-0123" aria-describedby="phone-hint phone-err">
-        <p class="error" id="phone-err" role="alert"></p>
+      <!-- STEP 2: photos / videos -->
+      <div class="q-step" id="step2" data-step="2" hidden>
+        <h3 tabindex="-1">Snap a few photos</h3>
+        <p class="hint" id="photo-hint">Photos or a short video of each spot.<span class="sr"> Step 2 of 4.</span></p>
+        <label class="drop" for="media">
+          <span class="cam" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></svg></span>
+          <strong>Take or choose photos</strong>
+          <small>Videos work too</small>
+          <input type="file" id="media" accept="image/*,video/*" multiple aria-describedby="photo-hint">
+        </label>
+        <ul class="thumbs" id="thumbs" aria-label="Photos you added"></ul>
+        <p class="added" id="added" aria-live="polite"></p>
+        <div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Tip: stand at the end of the driveway so we can see the whole thing.</span></div>
+        <div class="q-nav"><button class="btn btn-ghost" type="button" data-back>Back</button><button class="btn btn-blue" type="button" data-next id="photoNext">Skip for now</button></div>
       </div>
 
-      <fieldset class="field" id="size-set" aria-describedby="size-err">
-        <legend>Driveway size</legend>
-        <div class="choices three">
-          <label class="choice"><input type="radio" name="size" value="Small" data-price="120"><span>Small<small>$120</small></span></label>
-          <label class="choice"><input type="radio" name="size" value="Medium" data-price="160"><span>Medium<small>$160</small></span></label>
-          <label class="choice"><input type="radio" name="size" value="Large" data-price="200"><span>Large<small>$200</small></span></label>
+      <!-- STEP 3: contact details -->
+      <div class="q-step" id="step3" data-step="3" hidden>
+        <h3 tabindex="-1">Where should we come?</h3>
+        <p class="hint">So we can text you your price.<span class="sr"> Step 3 of 4.</span></p>
+        <div class="field">
+          <label for="name">Your name</label>
+          <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-err">
+          <p class="error" id="name-err" role="alert"></p>
         </div>
-        <p class="error" id="size-err" role="alert"></p>
-      </fieldset>
-
-      <fieldset class="field" id="salt-set" aria-describedby="salt-err">
-        <legend>Add salting / de-icing?</legend>
-        <span class="hint">Price TBD. We'll tell you the price before adding it.</span>
-        <div class="choices two">
-          <label class="choice"><input type="radio" name="salt" value="Yes"><span>Yes, add it</span></label>
-          <label class="choice"><input type="radio" name="salt" value="No"><span>No thanks</span></label>
+        <div class="field">
+          <label for="address">Home address</label>
+          <span class="hint" id="address-hint">Street, town. Example: 12 Maple St, Hamden</span>
+          <input type="text" id="address" name="address" autocomplete="street-address" aria-describedby="address-hint address-err">
+          <p class="error" id="address-err" role="alert"></p>
         </div>
-        <p class="error" id="salt-err" role="alert"></p>
-      </fieldset>
+        <div class="field">
+          <label for="phone">Mobile phone</label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="203-555-0123" aria-describedby="phone-err">
+          <p class="error" id="phone-err" role="alert"></p>
+        </div>
+        <fieldset class="field" id="salt-set" aria-describedby="salt-hint salt-err">
+          <legend>Salting / de-icing too?</legend>
+          <span class="hint" id="salt-hint">We'll include it in your quote.</span>
+          <div class="choices two">
+            <label class="choice"><input type="radio" name="salt" value="Yes"><span>Yes please</span></label>
+            <label class="choice"><input type="radio" name="salt" value="No"><span>No thanks</span></label>
+          </div>
+          <p class="error" id="salt-err" role="alert"></p>
+        </fieldset>
+        <div class="q-nav"><button class="btn btn-ghost" type="button" data-back>Back</button><button class="btn btn-blue" type="button" data-next>Next</button></div>
+      </div>
 
-      <div class="summary" aria-live="polite"><span>Per snow event</span><b id="sumPrice">Choose a size</b></div>
+      <!-- STEP 4: review and send -->
+      <div class="q-step" id="step4" data-step="4" hidden>
+        <h3 tabindex="-1">Look good?</h3>
+        <p class="hint"><span class="sr">Step 4 of 4. </span><button type="button" class="edit-link" data-goto="1">Change something</button></p>
+        <ul class="review-list" id="reviewList"></ul>
+        <div class="q-nav"><button class="btn btn-ghost" type="button" data-back>Back</button><button class="btn btn-blue" type="submit" id="sendBtn">Send for my price</button></div>
+        <p class="form-note" id="sendNote"></p>
+      </div>
 
-      <button class="btn btn-blue" type="submit">Send my reservation</button>
-      <p class="form-note">This opens a text message to us with your details filled in. Just press send.</p>
-      <div class="sent" id="sent" role="status" tabindex="-1"></div>
+      <!-- DONE -->
+      <div class="q-step done" id="step5" hidden>
+        <div class="ring" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <h3 tabindex="-1" id="doneTitle">Almost done!</h3>
+        <p id="doneText"></p>
+        <button class="btn btn-ghost" type="button" id="startOver">Start a new quote</button>
+      </div>
+
+      <p class="alt-send">Easier to text? Send photos straight to <a href="sms:+12036067553">203-606-7553</a></p>
     </form>
   </div>
 </section>
 
 </main>
 
-<!-- 7. FOOTER -->
+<!-- 5. FOOTER -->
 <footer>
   <div class="wrap">
     <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true">S</span><span>S Snow Removal <small>CT</small></span></a>
@@ -686,14 +725,14 @@ footer p{color:var(--muted);margin:0}
   </div>
 </footer>
 
-<!-- Sticky Call / Text / Reserve: one tap away on every screen -->
+<!-- Sticky Call / Text / Get price: one tap away on every screen -->
 <nav class="callbar" aria-label="Contact">
   <div class="inner">
     <a class="btn btn-ghost" href="tel:+12036067553" aria-label="Call 203-606-7553">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call</a>
     <a class="btn btn-ghost" href="sms:+12036067553" aria-label="Text 203-606-7553">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Text</a>
-    <a class="btn btn-blue" href="#book">Reserve</a>
+    <a class="btn btn-blue" href="#book">Get price</a>
   </div>
 </nav>
 
@@ -888,7 +927,7 @@ footer p{color:var(--muted);margin:0}
       '<div class="wx-panel wx-advice'+(a.need?' need':'')+'">'+
         '<span class="ai" aria-hidden="true">'+a.icon+'</span>'+
         '<div><strong>'+a.title+'</strong><p>'+a.text+'</p>'+
-        (a.need ? '<button type="button" class="btn btn-blue btn-sm" id="addSalt">Add salting to my reservation</button>' : '')+
+        (a.need ? '<button type="button" class="btn btn-blue btn-sm" id="addSalt">Add salting to my quote</button>' : '')+
         '</div></div>'+
       '<div class="wx-panel"><h3>7-day forecast</h3>'+days+'</div>';
 
@@ -929,54 +968,153 @@ footer p{color:var(--muted);margin:0}
   }
   load(); /* Shows the service area's weather right away, nothing to tap */
 
-  /* ---------- Booking form ---------- */
-  var sumPrice = document.getElementById('sumPrice');
-  function updateSummary(){
-    var r = form.querySelector('input[name=size]:checked');
-    sumPrice.textContent = r ? '$'+r.dataset.price : 'Choose a size';
+  /* ---------- Photo quote: 4 easy steps ----------
+     For now the photos are sent from the customer's phone (share sheet or a text).
+     Step 2 of the plan will upload them straight to Simri instead. */
+  var steps = [1,2,3,4,5].map(function(n){ return document.getElementById('step'+n); });
+  var bar = document.getElementById('qBar'), count = document.getElementById('qCount');
+  var progress = document.querySelector('.q-progress');
+  var media = document.getElementById('media'), thumbs = document.getElementById('thumbs');
+  var added = document.getElementById('added'), photoNext = document.getElementById('photoNext');
+  var files = [], current = 1;
+
+  function show(n, focus){
+    current = n;
+    steps.forEach(function(el,i){ el.hidden = (i+1 !== n); });
+    progress.hidden = n > 4;
+    bar.style.transform = 'scaleX('+(Math.min(n,4)/4)+')';
+    count.textContent = 'Step '+Math.min(n,4)+' of 4';
+    if(n === 4) buildReview();
+    if(focus !== false){
+      var h = steps[n-1].querySelector('h3');
+      if(n === 1) h = steps[0].querySelector('input');
+      h.focus({preventScroll:true});
+      var top = form.getBoundingClientRect().top;
+      if(top < 0 || top > window.innerHeight*0.4) form.scrollIntoView({behavior: reduce?'auto':'smooth', block:'start'});
+    }
   }
-  document.querySelectorAll('[data-pick]').forEach(function(b){
-    b.addEventListener('click', function(){
-      var r = form.querySelector('input[name=size][value="'+b.dataset.pick+'"]');
-      r.checked = true; updateSummary(); clearErr('size');
-      document.getElementById('book').scrollIntoView({behavior: reduce?'auto':'smooth'});
-      setTimeout(function(){ document.getElementById('name').focus({preventScroll:true}); }, reduce?0:600);
-    });
+
+  function checkStep(n){
+    var f = form.elements;
+    if(n === 1){
+      clearErr('areas');
+      if(!form.querySelector('input[name=areas]:checked')){
+        setErr('areas','Please tap at least one thing you want cleared.');
+        form.querySelector('input[name=areas]').focus(); return false;
+      }
+    }
+    if(n === 3){
+      var name = f.name.value.trim(), address = f.address.value.trim(), digits = f.phone.value.replace(/\D/g,'');
+      var first = null;
+      ['name','address','phone','salt'].forEach(clearErr);
+      if(!name){ setErr('name','Please type your name.'); first = first || f.name; }
+      if(address.length < 5){ setErr('address','Please type your street address and town so we know where to come.'); first = first || f.address; }
+      if(digits.length < 10 || digits.length > 11){ setErr('phone','Please type a 10-digit phone number, like 203-555-0123.'); first = first || f.phone; }
+      if(!form.querySelector('input[name=salt]:checked')){ setErr('salt','Please choose Yes or No for salting.'); first = first || form.querySelector('input[name=salt]'); }
+      if(first){ first.focus(); return false; }
+    }
+    return true;
+  }
+
+  form.addEventListener('click', function(e){
+    var t = e.target.closest('button'); if(!t) return;
+    if(t.hasAttribute('data-next')){ if(checkStep(current)) show(current+1); }
+    else if(t.hasAttribute('data-back')){ show(current-1); }
+    else if(t.hasAttribute('data-goto')){ show(+t.getAttribute('data-goto')); }
   });
   form.addEventListener('change', function(e){
-    if(e.target.name==='size') { updateSummary(); clearErr('size'); }
-    if(e.target.name==='salt') clearErr('salt');
+    if(e.target.name === 'areas') clearErr('areas');
+    if(e.target.name === 'salt') clearErr('salt');
   });
   ['name','address','phone'].forEach(function(id){
     document.getElementById(id).addEventListener('input', function(){ clearErr(id); });
   });
+  /* Enter in a text box moves on instead of sending the whole form */
+  form.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' && e.target.tagName === 'INPUT' && current < 4){
+      e.preventDefault(); if(checkStep(current)) show(current+1);
+    }
+  });
 
+  /* Photos and videos */
+  function drawThumbs(){
+    thumbs.innerHTML = '';
+    files.forEach(function(file,i){
+      var li = document.createElement('li'), url = URL.createObjectURL(file), isVid = /^video\//.test(file.type);
+      var el = document.createElement(isVid ? 'video' : 'img');
+      el.src = url;
+      if(isVid){ el.muted = true; el.playsInline = true; el.preload = 'metadata'; el.setAttribute('aria-hidden','true'); }
+      else { el.alt = 'Photo '+(i+1); }
+      el.onload = el.onloadeddata = function(){ URL.revokeObjectURL(url); };
+      li.appendChild(el);
+      if(isVid){ var v = document.createElement('span'); v.className = 'vid'; v.textContent = '▶ Video'; li.appendChild(v); }
+      var rm = document.createElement('button');
+      rm.type = 'button'; rm.setAttribute('aria-label','Remove '+(isVid?'video ':'photo ')+(i+1));
+      rm.innerHTML = '<span aria-hidden="true">×</span>';
+      rm.addEventListener('click', function(){ files.splice(i,1); drawThumbs(); media.focus(); });
+      li.appendChild(rm);
+      thumbs.appendChild(li);
+    });
+    var n = files.length;
+    added.textContent = n ? '✓ '+n+(n===1?' item':' items')+' added. Add more any time.' : '';
+    photoNext.textContent = n ? 'Next' : 'Skip for now';
+  }
+  media.addEventListener('change', function(){
+    Array.prototype.forEach.call(media.files, function(f){ if(files.length < 12) files.push(f); });
+    media.value = '';
+    drawThumbs();
+  });
+
+  function details(){
+    var f = form.elements;
+    var areas = Array.prototype.map.call(form.querySelectorAll('input[name=areas]:checked'), function(c){ return c.value; });
+    var salt = form.querySelector('input[name=salt]:checked');
+    return {areas:areas.join(', '), name:f.name.value.trim(), address:f.address.value.trim(), phone:f.phone.value.trim(), salt:salt?salt.value:''};
+  }
+  function esc(t){ var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function buildReview(){
+    var d = details(), n = files.length;
+    var rows = [['Clear',d.areas],['Photos',n ? n+(n===1?' item':' items') : 'None yet'],['Name',d.name],['Address',d.address],['Phone',d.phone],['Salting',d.salt]];
+    document.getElementById('reviewList').innerHTML = rows.map(function(r){ return '<li><span>'+r[0]+'</span><b>'+esc(r[1])+'</b></li>'; }).join('');
+    var canShareFiles = n && navigator.canShare && navigator.canShare({files:files});
+    document.getElementById('sendBtn').textContent = canShareFiles ? 'Send photos for my price' : 'Text it to us';
+    document.getElementById('sendNote').textContent = canShareFiles
+      ? 'Your phone will ask how to send it. Pick Messages and send it to 203-606-7553.'
+      : (n ? 'This opens a text to us with your details. Add the photos you took, then press send.'
+           : 'This opens a text to us with your details filled in. Just press send.');
+  }
+  function message(){
+    var d = details();
+    return 'New snow removal quote request\n'+
+      'Clear: '+d.areas+'\nName: '+d.name+'\nAddress: '+d.address+'\nPhone: '+d.phone+'\nSalting: '+d.salt+
+      (files.length ? '\nPhotos/videos: '+files.length : '');
+  }
+  function finish(shared){
+    document.getElementById('doneTitle').textContent = shared ? 'Got it. Thank you!' : 'Almost done!';
+    document.getElementById('doneText').innerHTML = shared
+      ? 'We\'ll look at your photos and text you your price.'
+      : 'Your text app should be open with your details. '+(files.length ? 'Add your photos, then ' : '')+'press send and we\'ll text you your price. Nothing opened? Call or text <a href="tel:'+PHONE+'">203-606-7553</a>.';
+    show(5);
+  }
   form.addEventListener('submit', function(e){
     e.preventDefault();
-    var f = form.elements;
-    var name = f.name.value.trim(), address = f.address.value.trim(), phone = f.phone.value.trim();
-    var size = form.querySelector('input[name=size]:checked');
-    var salt = form.querySelector('input[name=salt]:checked');
-    var first = null, digits = phone.replace(/\D/g,'');
-    ['name','address','phone','size','salt'].forEach(clearErr);
-
-    if(!name){ setErr('name','Please type your name.'); first = first || f.name; }
-    if(address.length < 5){ setErr('address','Please type your street address and town so we know where to plow.'); first = first || f.address; }
-    if(digits.length < 10 || digits.length > 11){ setErr('phone','Please type a 10-digit phone number, like 203-555-0123.'); first = first || f.phone; }
-    if(!size){ setErr('size','Please pick Small, Medium or Large.'); first = first || form.querySelector('input[name=size]'); }
-    if(!salt){ setErr('salt','Please choose Yes or No for salting.'); first = first || form.querySelector('input[name=salt]'); }
-    if(first){ first.focus(); return; }
-
-    /* For now: open a pre-filled text to Simri. Step 2 will send this straight to Simri instead. */
-    var msg = 'New snow removal reservation\n' +
-      'Name: '+name+'\nAddress: '+address+'\nPhone: '+phone+
-      '\nSize: '+size.value+' ($'+size.dataset.price+' per snow event)'+
-      '\nSalting add-on: '+salt.value;
-    var sent = document.getElementById('sent');
-    sent.innerHTML = '<strong>Almost done!</strong> Your text app should open with your details. Press send and we\'ll confirm. ' +
-      'If nothing opened, call or text <a href="tel:'+PHONE+'">203-606-7553</a>.';
-    sent.classList.add('show'); sent.focus();
+    if(current !== 4) return;
+    var msg = message();
+    if(files.length && navigator.canShare && navigator.canShare({files:files})){
+      if(navigator.clipboard) navigator.clipboard.writeText('203-606-7553').catch(function(){});
+      navigator.share({files:files, title:'Snow removal quote', text:msg+'\n\nSend to: 203-606-7553'})
+        .then(function(){ finish(true); })
+        .catch(function(err){
+          if(err && err.name === 'AbortError') return; /* they closed the share sheet: stay put */
+          finish(false); window.location.href = 'sms:'+PHONE+'?&body='+encodeURIComponent(msg);
+        });
+      return;
+    }
+    finish(false);
     window.location.href = 'sms:'+PHONE+'?&body='+encodeURIComponent(msg);
+  });
+  document.getElementById('startOver').addEventListener('click', function(){
+    form.reset(); files = []; drawThumbs(); show(1);
   });
 })();
 </script>
