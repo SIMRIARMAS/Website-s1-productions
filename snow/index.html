@@ -301,7 +301,7 @@ a.badge:hover{background:rgba(190,230,255,.16)}
 .fp img{display:block;width:100%;height:100%;aspect-ratio:4/3;object-fit:cover}
 .fp.big{grid-column:1/-1}
 .fp.big img{aspect-ratio:16/10}
-@media (min-width:760px){.fleet{grid-template-columns:repeat(6,1fr);gap:1rem}.fp{grid-column:span 2}.fp.big{grid-column:span 4;grid-row:span 2}.fp.big img{aspect-ratio:auto}.fleet .fp:nth-last-child(-n+2){grid-column:span 3}}
+@media (min-width:760px){.fleet{grid-template-columns:repeat(6,1fr);gap:1rem}.fp{grid-column:span 2}.fp.big{grid-column:span 4;grid-row:span 2}.fp.big img{aspect-ratio:auto}.fleet .fp:nth-last-child(-n+4){grid-column:span 3}}
 @media (max-width:759px){.fleet .fp:last-child:nth-child(even){grid-column:1/-1}.fleet .fp:last-child:nth-child(even) img{aspect-ratio:16/10}}
 .photos{display:grid;gap:1rem;grid-template-columns:1fr}
 @media (min-width:600px){.photos{grid-template-columns:repeat(3,1fr)}}
@@ -746,7 +746,9 @@ footer p{color:var(--muted);margin:0}
     <!-- FLEET PHOTOS: add more by copying one <figure>; keep photos ~960px wide .webp in media/ -->
     <h3 class="reveal" style="margin-top:2rem">Meet the fleet and the crew</h3>
     <div class="fleet">
-      <figure class="fp big reveal"><img src="media/fleet-plow-front.webp" width="960" height="714" loading="lazy" decoding="async" alt="Plow truck at night with a red Western plow and glowing plow markers"></figure>
+      <figure class="fp big reveal"><img src="media/crew-plows-snow.webp" width="1000" height="750" loading="lazy" decoding="async" alt="Three trucks with red plows in a snowy lot, two crew members leaning on the middle plow"></figure>
+      <figure class="fp reveal d1"><img src="media/brothers-plow.webp" width="800" height="603" loading="lazy" decoding="async" alt="Two crew members standing on a red plow blade in a freshly plowed lot in Hamden, trucks beside them"></figure>
+      <figure class="fp reveal d1"><img src="media/fleet-plow-front.webp" width="960" height="714" loading="lazy" decoding="async" alt="Plow truck at night with a red Western plow and glowing plow markers"></figure>
       <figure class="fp reveal"><img src="media/crew-night.webp" width="960" height="720" loading="lazy" decoding="async" alt="Crew member sitting on the plow blade of a pickup truck at night, headlights on"></figure>
       <figure class="fp reveal d1"><img src="media/fleet-plow-night.webp" width="960" height="714" loading="lazy" decoding="async" alt="Red plow truck with amber cab lights parked on a street at night"></figure>
       <figure class="fp reveal d2"><img src="media/fleet-plow-day.webp" width="960" height="714" loading="lazy" decoding="async" alt="Silver pickup with a red plow blade attached"></figure>
