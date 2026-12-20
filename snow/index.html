@@ -712,6 +712,9 @@ footer p{color:var(--muted);margin:0}
     <a class="big-phone" href="tel:+12036067553">203-606-7553</a>
     <p>Serving Connecticut. Residential snow removal only.</p>
     <p>Call or text any time during a storm.</p>
+    <p>Pay by card with a secure link we text you.</p>
+    <!-- PLACEHOLDER: once Square is set up, paste a Square payment link into href and delete the word hidden. -->
+    <a class="btn btn-ghost btn-sm" id="payLink" href="#" hidden style="justify-self:start;margin-top:.5rem">Pay my bill</a>
     <p style="margin-top:1rem;font-size:.9rem">&copy; <span id="yr">2026</span> S Snow Removal CT</p>
   </div>
 </footer>
@@ -1056,8 +1059,8 @@ footer p{color:var(--muted);margin:0}
   function finish(shared){
     document.getElementById('doneTitle').textContent = shared ? 'Got it. Thank you!' : 'Almost done!';
     document.getElementById('doneText').innerHTML = shared
-      ? 'We\'ll look at your photos and text you your price.'
-      : 'Your text app should be open with your details. '+(files.length ? 'Add your photos, then ' : '')+'press send and we\'ll text you your price. Nothing opened? Call or text <a href="tel:'+PHONE+'">203-606-7553</a>.';
+      ? 'We\'ll look at your photos and text you your price, with a secure link to pay by card.'
+      : 'Your text app should be open with your details. '+(files.length ? 'Add your photos, then ' : '')+'press send and we\'ll text you your price, with a secure link to pay by card. Nothing opened? Call or text <a href="tel:'+PHONE+'">203-606-7553</a>.';
     show(5);
   }
   form.addEventListener('submit', function(e){
