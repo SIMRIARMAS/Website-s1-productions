@@ -815,8 +815,12 @@ footer p{color:var(--muted);margin:0}
       .catch(function(){
         clearTimeout(timer);
         wxBody.setAttribute('aria-busy','false');
+        /* Backup: the National Weather Service page for the same spot opens in the browser */
+        var nws = 'https://forecast.weather.gov/MapClick.php?lat='+encodeURIComponent(lat)+'&lon='+encodeURIComponent(lon);
         wxBody.innerHTML = '<p class="wx-msg">We couldn\'t load the weather right now. This can happen with a weak signal.</p>'+
-          '<button type="button" class="btn btn-ghost btn-sm" id="wxRetry">Try again</button>';
+          '<div style="display:flex;flex-wrap:wrap;gap:.6rem">'+
+          '<button type="button" class="btn btn-ghost btn-sm" id="wxRetry">Try again</button>'+
+          '<a class="btn btn-ghost btn-sm" href="'+nws+'" target="_blank" rel="noopener">Open forecast on weather.gov</a></div>';
         document.getElementById('wxRetry').addEventListener('click', function(){ load(current.lat, current.lon, current.place); });
       });
   }
