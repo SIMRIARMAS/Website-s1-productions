@@ -173,12 +173,11 @@ a.badge:hover{background:rgba(190,230,255,.16)}
 /* ---------- Weather ---------- */
 .wx{padding:1.4rem 1.35rem;margin-top:2rem}
 @media (min-width:760px){.wx{padding:2rem}}
-.wx-top{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.wx-top{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-bottom:.75rem}
 .wx-place{font-weight:700;font-size:1.05rem;display:flex;align-items:center;gap:.4rem}
 .wx-place svg{width:18px;height:18px;flex:none}
-.wx-towns{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem}
-.wx-towns button{min-height:44px;padding:.4rem .95rem;border-radius:999px;font:inherit;font-weight:600;font-size:.95rem;color:#fff;background:rgba(190,230,255,.08);border:1px solid var(--line);cursor:pointer}
-.wx-towns button[aria-pressed=true]{background:var(--blue);border-color:#7cc8ff}
+.wx-area{color:var(--muted);margin:-.4rem 0 1.25rem}
+.wx-area a{display:inline-block;padding:.6rem 0;margin:-.6rem 0;color:#fff;font-weight:700}
 .wx-now{display:flex;align-items:center;gap:1rem;margin-bottom:1.25rem}
 .wx-icon{font-size:3.4rem;line-height:1;filter:drop-shadow(0 4px 10px rgba(120,200,255,.35))}
 .wx-temp{font-size:3.6rem;font-weight:900;letter-spacing:-.04em;line-height:1}
@@ -411,25 +410,17 @@ footer p{color:var(--muted);margin:0}
       <div class="wx-top">
         <div class="wx-place">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
-          <span id="wxPlaceName" aria-live="polite">Hamden, CT</span>
+          <span><span style="white-space:nowrap">Hamden &middot;</span> <span style="white-space:nowrap">North Haven &middot;</span> <span style="white-space:nowrap">New Haven</span></span>
         </div>
-        <button class="btn btn-ghost btn-sm" type="button" id="wxLocate">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>
-          Use my location
-        </button>
       </div>
-      <div class="wx-towns" role="group" aria-label="Choose a town">
-        <button type="button" data-town="Hamden" data-lat="41.40" data-lon="-72.90" aria-pressed="true">Hamden</button>
-        <button type="button" data-town="North Haven" data-lat="41.39" data-lon="-72.86" aria-pressed="false">North Haven</button>
-        <button type="button" data-town="New Haven" data-lat="41.31" data-lon="-72.92" aria-pressed="false">New Haven</button>
-      </div>
+      <p class="wx-area">Nearby? <a href="tel:+12036067553">Give us a call</a> and ask.</p>
 
       <div id="wxBody" aria-live="polite" aria-busy="true">
         <div class="wx-now"><div class="skel" style="width:64px;height:64px"></div><div style="flex:1"><div class="skel" style="height:40px;width:120px;margin-bottom:.5rem"></div><div class="skel" style="height:18px;width:180px"></div></div></div>
         <div class="wx-days"><div class="skel" style="height:110px"></div><div class="skel" style="height:110px"></div><div class="skel" style="height:110px"></div></div>
       </div>
 
-      <p class="wx-note">Forecast by Open-Meteo. Your location is only used to look up the weather and stays on your phone.</p>
+      <p class="wx-note">Live forecast for the Hamden and New Haven area, by Open-Meteo.</p>
     </div>
   </div>
 </section>
@@ -724,9 +715,7 @@ footer p{color:var(--muted);margin:0}
 
   /* ---------- Weather (Open-Meteo: free, no account needed) ---------- */
   var wxBody = document.getElementById('wxBody');
-  var wxPlaceName = document.getElementById('wxPlaceName');
   var wxChip = document.getElementById('wxChip');
-  var townBtns = document.querySelectorAll('[data-town]');
   var current = null;
 
   var CODES = {
@@ -788,7 +777,6 @@ footer p{color:var(--muted);margin:0}
         '</div></div>';
     wxBody.innerHTML = html;
     wxBody.setAttribute('aria-busy','false');
-    wxPlaceName.textContent = place;
     /* Little weather chip at the top of the page */
     wxChip.textContent = c[1]+' '+t+'°F in '+place.replace(', CT','')+(a.need?' · salting advised':'');
     wxChip.hidden = false;
@@ -825,40 +813,8 @@ footer p{color:var(--muted);margin:0}
       });
   }
 
-  function pressTown(name){
-    townBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.town===name ? 'true':'false'); });
-  }
-  townBtns.forEach(function(b){
-    b.addEventListener('click', function(){
-      pressTown(b.dataset.town);
-      try{ localStorage.removeItem('wxSpot'); }catch(e){}
-      load(b.dataset.lat, b.dataset.lon, b.dataset.town+', CT');
-    });
-  });
-
-  /* Location is only asked for when the customer taps the button */
-  var locBtn = document.getElementById('wxLocate');
-  locBtn.addEventListener('click', function(){
-    if(!navigator.geolocation){ wxPlaceName.textContent = 'Location isn\'t available here. Pick your town.'; return; }
-    locBtn.disabled = true; wxPlaceName.textContent = 'Finding you…';
-    navigator.geolocation.getCurrentPosition(function(pos){
-      locBtn.disabled = false;
-      /* Rounded to about 1 km: plenty for weather, better for privacy */
-      var lat = pos.coords.latitude.toFixed(2), lon = pos.coords.longitude.toFixed(2);
-      try{ localStorage.setItem('wxSpot', JSON.stringify({lat:lat, lon:lon})); }catch(e){}
-      pressTown(null);
-      load(lat, lon, 'Your location');
-    }, function(){
-      locBtn.disabled = false;
-      wxPlaceName.textContent = 'Location is off. Pick your town below.';
-    }, {enableHighAccuracy:false, timeout:10000, maximumAge:600000});
-  });
-
-  /* Start with the spot from a past visit, otherwise Hamden */
-  var saved = null;
-  try{ saved = JSON.parse(localStorage.getItem('wxSpot')); }catch(e){}
-  if(saved && saved.lat){ pressTown(null); load(saved.lat, saved.lon, 'Your location'); }
-  else load('41.40','-72.90','Hamden, CT');
+  /* Shows the service area's weather right away, nothing to tap */
+  load('41.40','-72.90','Hamden, CT');
 
   /* ---------- Booking form ---------- */
   var sumPrice = document.getElementById('sumPrice');
