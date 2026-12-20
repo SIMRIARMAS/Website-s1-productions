@@ -195,19 +195,6 @@ a.badge:hover{background:rgba(190,230,255,.16)}
 .wx-summary{margin-top:1rem;font-weight:600;font-size:1.08rem;text-shadow:0 1px 8px rgba(0,0,0,.5)}
 .wx-panel{margin:0 .7rem .7rem;padding:1rem .9rem;border-radius:22px;background:rgba(3,12,38,.42);border:1px solid rgba(190,230,255,.14)}
 .wx-panel h3{font-size:.95rem;font-weight:600;color:rgba(255,255,255,.85);margin:0 0 .6rem .2rem}
-/* hour-by-hour strip: swipe sideways */
-.wx-hours{position:relative;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 -.3rem;padding:0 .3rem;border-radius:12px}
-.wx-hours::-webkit-scrollbar{display:none}
-.wx-track{display:flex;flex-direction:column;width:max-content}
-.wx-row{display:flex}
-.wx-col{width:66px;flex:none;text-align:center}
-.wx-col.ev{width:86px}
-.wx-col .tm{display:block;font-size:.88rem;color:rgba(255,255,255,.85);white-space:nowrap}
-.wx-col .ic{display:block;font-size:1.65rem;line-height:1.3;margin:.35rem 0}
-.wx-col .tp{display:block;font-size:1.15rem;font-weight:600;white-space:nowrap}
-.wx-col .pop{display:inline-flex;align-items:center;gap:.2rem;font-size:.85rem;color:rgba(255,255,255,.85)}
-.wx-col .pop svg,.wx-drop{width:11px;height:11px;color:#8fd0ff}
-.wx-graph{display:block;height:46px;margin:.5rem 0 .25rem}
 /* 7-day list */
 .wx-dayrow{display:grid;grid-template-columns:minmax(0,1fr) 3.6rem 2.1rem 2.1rem 5.6rem;align-items:center;gap:.35rem;min-height:54px;font-size:1.05rem;border-top:1px solid rgba(190,230,255,.1)}
 .wx-dayrow:first-of-type{border-top:0}
@@ -822,10 +809,6 @@ footer p{color:var(--muted);margin:0}
     return code(c)[1];
   }
   function inch(n){ return n < 0.1 ? (n>0?'a trace':'0"') : (Math.round(n*10)/10)+'"'; }
-  function hourLabel(iso){
-    var h = +iso.slice(11,13), m = iso.slice(14,16);
-    return (h%12||12)+(m!=='00'?':'+m:'')+' '+(h<12?'AM':'PM');
-  }
   function dayName(iso,i){ return i===0 ? 'Today' : new Date(iso+'T12:00').toLocaleDateString('en-US',{weekday:'short'}); }
   /* "in the mid 20s" style wording, like a weather app */
   function band(n){
@@ -876,39 +859,6 @@ footer p{color:var(--muted);margin:0}
       '<div class="wx-summary">'+summary+'</div>';
     wxNow.setAttribute('aria-busy','false');
 
-    /* Hour-by-hour: next 24 hours, with sunrise and sunset dropped in */
-    var cols = [];
-    for(i=0;i<24 && i<h.time.length;i++){
-      cols.push({k:'h', t:h.time[i], temp:h.temperature_2m[i], ic:icon(h.weather_code[i], !!h.is_day[i]), pop:h.precipitation_probability[i]||0, now:i===0});
-    }
-    var first = h.time[0], last = h.time[Math.min(23,h.time.length-1)];
-    for(i=0;i<dy.time.length;i++){
-      [['sunrise','Sunrise','🌅'],['sunset','Sunset','🌇']].forEach(function(ev){
-        var et = dy[ev[0]][i];
-        if(et > first && et.slice(0,13) <= last.slice(0,13)) cols.push({k:'e', t:et, label:ev[1], ic:ev[2]});
-      });
-    }
-    cols.sort(function(x,y){ return x.t < y.t ? -1 : x.t > y.t ? 1 : (x.k==='h'?-1:1); });
-
-    var W = 66, EW = 86, x = 0, pts = [], temps = cols.filter(function(o){return o.k==='h';}).map(function(o){return o.temp;});
-    var tmin = Math.min.apply(null,temps), tmax = Math.max.apply(null,temps), span = Math.max(tmax-tmin,1);
-    var top = '', bottom = '';
-    cols.forEach(function(o){
-      var w = o.k==='h' ? W : EW;
-      if(o.k==='h'){
-        pts.push([x+w/2, 36 - (o.temp-tmin)/span*26]);
-        top += '<div class="wx-col"><span class="tm">'+(o.now?'Now':hourLabel(o.t))+'</span><span class="ic" aria-hidden="true">'+o.ic+'</span><span class="tp">'+Math.round(o.temp)+'°</span></div>';
-        bottom += '<div class="wx-col"><span class="pop">'+DROP+'<span class="sr">Chance of precipitation </span>'+o.pop+'%</span></div>';
-      } else {
-        top += '<div class="wx-col ev"><span class="tm">'+hourLabel(o.t)+'</span><span class="ic" aria-hidden="true">'+o.ic+'</span><span class="tp" style="font-size:1rem">'+o.label+'</span></div>';
-        bottom += '<div class="wx-col ev"></div>';
-      }
-      x += w;
-    });
-    var line = pts.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1);}).join(' ');
-    var dots = pts.map(function(p){return '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3.5" fill="#fff"/>';}).join('');
-    var graph = '<svg class="wx-graph" width="'+x+'" height="46" viewBox="0 0 '+x+' 46" aria-hidden="true"><polyline points="'+line+'" fill="none" stroke="#8fd0ff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>'+dots+'</svg>';
-
     /* 7-day list */
     var days = dy.time.map(function(day,i){
       var sn = dy.snowfall_sum[i];
@@ -920,10 +870,6 @@ footer p{color:var(--muted);margin:0}
     }).join('');
 
     wxBody.innerHTML =
-      '<div class="wx-panel"><h3>Hourly forecast</h3>'+
-        '<div class="wx-hours" tabindex="0" role="region" aria-label="Hourly forecast, scroll sideways for more">'+
-          '<div class="wx-track"><div class="wx-row">'+top+'</div>'+graph+'<div class="wx-row">'+bottom+'</div></div>'+
-        '</div></div>'+
       '<div class="wx-panel wx-advice'+(a.need?' need':'')+'">'+
         '<span class="ai" aria-hidden="true">'+a.icon+'</span>'+
         '<div><strong>'+a.title+'</strong><p>'+a.text+'</p>'+
@@ -947,7 +893,7 @@ footer p{color:var(--muted);margin:0}
     var url = 'https://api.open-meteo.com/v1/forecast?latitude='+LAT+'&longitude='+LON+
       '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,is_day'+
       '&hourly=temperature_2m,snowfall,precipitation,precipitation_probability,weather_code,is_day&forecast_hours=48'+
-      '&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,precipitation_probability_max,sunrise,sunset&forecast_days=7'+
+      '&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,precipitation_probability_max&forecast_days=7'+
       '&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FNew_York';
     var ctrl = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 12000);
