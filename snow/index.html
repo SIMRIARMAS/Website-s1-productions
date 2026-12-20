@@ -204,12 +204,6 @@ a.badge:hover{background:rgba(190,230,255,.16)}
 .wx-dayrow .ic{font-size:1.45rem;text-align:center}
 .wx-dayrow .hl{text-align:right;font-weight:600;white-space:nowrap}
 .wx-dayrow .hl span{color:rgba(255,255,255,.7);margin-left:.4rem}
-.wx-advice{display:flex;gap:.85rem;align-items:flex-start;padding:1rem 1.1rem}
-.wx-advice .ai{flex:none;font-size:1.6rem;line-height:1.2}
-.wx-advice strong{display:block;font-size:1.08rem}
-.wx-advice p{margin:.2rem 0 0;color:rgba(255,255,255,.85)}
-.wx-advice.need{border-color:rgba(159,220,255,.6);background:linear-gradient(135deg,rgba(21,101,216,.55),rgba(3,12,38,.45))}
-.wx-advice .btn{margin-top:.8rem}
 .wx-note{color:rgba(255,255,255,.75);font-size:.85rem;margin:0;padding:.2rem 1.35rem 1.2rem}
 .wx-msg{color:rgba(255,255,255,.88);padding:.5rem 0}
 .skel{border-radius:12px;background:linear-gradient(90deg,rgba(190,230,255,.08),rgba(190,230,255,.18),rgba(190,230,255,.08));background-size:200% 100%;animation:skel 1.4s linear infinite}
@@ -386,6 +380,14 @@ fieldset[aria-invalid=true] .tile span{border-color:#ffb86b}
 .done .ring path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .5s .25s ease forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 .done p{color:var(--muted)}
+/* Weather-based salting tip, shown right where they choose salting */
+.salt-tip{display:flex;gap:.8rem;align-items:flex-start;margin:.2rem 0 .9rem;padding:.95rem 1rem;border-radius:16px;
+  background:linear-gradient(135deg,rgba(21,101,216,.5),rgba(3,12,38,.45));border:1px solid rgba(159,220,255,.55);animation:pop .4s cubic-bezier(.3,1.5,.5,1)}
+.salt-tip .ai{flex:none;font-size:1.5rem;line-height:1.2}
+.salt-tip strong{display:block;font-size:1.02rem}
+.salt-tip p{margin:.2rem 0 0;color:rgba(255,255,255,.85);font-size:.98rem}
+.salt-tip .btn{margin-top:.7rem;width:auto}
+#saltNudge{margin-top:1rem}
 .alt-send{margin-top:1rem;text-align:center;color:var(--muted);font-size:.98rem}
 .alt-send a{display:inline-block;padding:.7rem .2rem;margin:-.7rem 0;color:#fff;font-weight:700}
 
@@ -668,6 +670,7 @@ footer p{color:var(--muted);margin:0}
         <fieldset class="field" id="salt-set" aria-describedby="salt-hint salt-err">
           <legend>Salting / de-icing too?</legend>
           <span class="hint" id="salt-hint">We'll include it in your quote.</span>
+          <div class="salt-tip" id="saltTip" role="note" hidden></div>
           <div class="choices two">
             <label class="choice"><input type="radio" name="salt" value="Yes"><span>Yes please</span></label>
             <label class="choice"><input type="radio" name="salt" value="No"><span>No thanks</span></label>
@@ -682,6 +685,7 @@ footer p{color:var(--muted);margin:0}
         <h3 tabindex="-1">Look good?</h3>
         <p class="hint"><span class="sr">Step 4 of 4. </span><button type="button" class="edit-link" data-goto="1">Change something</button></p>
         <ul class="review-list" id="reviewList"></ul>
+        <div class="salt-tip" id="saltNudge" role="note" hidden></div>
         <div class="q-nav"><button class="btn btn-ghost" type="button" data-back>Back</button><button class="btn btn-blue" type="submit" id="sendBtn">Send for my price</button></div>
         <p class="form-note" id="sendNote"></p>
       </div>
@@ -772,6 +776,18 @@ footer p{color:var(--muted);margin:0}
 
   /* ---------- Booking form helpers (used by the weather too) ---------- */
   var form = document.getElementById('bookForm');
+  var saltAdvice = null; /* filled in by the weather when salting is recommended */
+  function tipHTML(a, btn){
+    return '<span class="ai" aria-hidden="true">'+a.icon+'</span><div><strong>'+a.title+'</strong><p>'+a.text+'</p>'+
+      '<button type="button" class="btn btn-blue btn-sm" data-add-salt>'+btn+'</button></div>';
+  }
+  /* Step 3: the forecast tip sits right next to the salting question */
+  function showSaltTip(){
+    var tip = document.getElementById('saltTip');
+    if(!saltAdvice){ tip.hidden = true; return; }
+    tip.innerHTML = tipHTML(saltAdvice, 'Yes, add salting');
+    tip.hidden = false;
+  }
   function setErr(id,msg){
     var el = document.getElementById(id+'-err'); el.textContent = msg; el.classList.add('show');
     var target = document.getElementById(id) || document.getElementById(id+'-set');
@@ -830,7 +846,7 @@ footer p{color:var(--muted);margin:0}
     }
     min24 = Math.round(min24);
     if(ice) return {need:true, icon:'🧊', title:'Ice expected: salting strongly recommended', text:'Freezing rain or drizzle is in the forecast. Salting keeps your driveway and steps from turning into a skating rink.'};
-    if(snow48 >= 2) return {need:true, icon:'❄️', title:'Plowable snow on the way', text:'About '+inch(snow48)+' of snow in the next 48 hours. Reserve now, and add salting so it doesn\'t refreeze after we plow.'};
+    if(snow48 >= 2) return {need:true, icon:'❄️', title:'Plowable snow on the way', text:'About '+inch(snow48)+' of snow in the next 48 hours. Salting keeps it from refreezing after we plow.'};
     if(snow48 > 0) return {need:true, icon:'🌨️', title:'Light snow: salting recommended', text:'Light snow ('+inch(snow48)+') is expected. Even a little can get slippery, so salting is a good idea.'};
     if(min24 <= 32 && rain48 > 0.01) return {need:true, icon:'🧊', title:'Refreeze risk: salting recommended', text:'Wet weather and temps dropping to '+min24+'°F can freeze into black ice overnight.'};
     if(min24 <= 32) return {need:false, icon:'🥶', title:'Cold but dry', text:'Down to '+min24+'°F with no precipitation expected. Salting is usually only needed if there\'s leftover snow or melt.'};
@@ -870,21 +886,13 @@ footer p{color:var(--muted);margin:0}
     }).join('');
 
     wxBody.innerHTML =
-      '<div class="wx-panel wx-advice'+(a.need?' need':'')+'">'+
-        '<span class="ai" aria-hidden="true">'+a.icon+'</span>'+
-        '<div><strong>'+a.title+'</strong><p>'+a.text+'</p>'+
-        (a.need ? '<button type="button" class="btn btn-blue btn-sm" id="addSalt">Add salting to my quote</button>' : '')+
-        '</div></div>'+
       '<div class="wx-panel"><h3>7-day forecast</h3>'+days+'</div>';
 
     /* Little weather chip at the top of the page */
     wxChip.textContent = icon(cur.weather_code,isDay)+' '+t+'°F in Hamden'+(a.need?' · salting advised':'');
     wxChip.hidden = false;
-    var add = document.getElementById('addSalt');
-    if(add) add.addEventListener('click', function(){
-      form.querySelector('input[name=salt][value=Yes]').checked = true; clearErr('salt');
-      document.getElementById('book').scrollIntoView({behavior: reduce?'auto':'smooth'});
-    });
+    saltAdvice = a.need ? a : null;
+    showSaltTip();
   }
 
   var LAT = '41.40', LON = '-72.90'; /* Hamden: one forecast covers the service area */
@@ -964,13 +972,19 @@ footer p{color:var(--muted);margin:0}
 
   form.addEventListener('click', function(e){
     var t = e.target.closest('button'); if(!t) return;
+    if(t.hasAttribute('data-add-salt')){
+      form.querySelector('input[name=salt][value=Yes]').checked = true; clearErr('salt');
+      if(current === 4){ buildReview(); document.getElementById('sendBtn').focus(); }
+      else { t.textContent = '✓ Salting added'; t.disabled = true; }
+      return;
+    }
     if(t.hasAttribute('data-next')){ if(checkStep(current)) show(current+1); }
     else if(t.hasAttribute('data-back')){ show(current-1); }
     else if(t.hasAttribute('data-goto')){ show(+t.getAttribute('data-goto')); }
   });
   form.addEventListener('change', function(e){
     if(e.target.name === 'areas') clearErr('areas');
-    if(e.target.name === 'salt') clearErr('salt');
+    if(e.target.name === 'salt'){ clearErr('salt'); if(e.target.value === 'No') showSaltTip(); }
   });
   ['name','address','phone'].forEach(function(id){
     document.getElementById(id).addEventListener('input', function(){ clearErr(id); });
@@ -1022,6 +1036,10 @@ footer p{color:var(--muted);margin:0}
     var d = details(), n = files.length;
     var rows = [['Clear',d.areas],['Photos',n ? n+(n===1?' item':' items') : 'None yet'],['Name',d.name],['Address',d.address],['Phone',d.phone],['Salting',d.salt]];
     document.getElementById('reviewList').innerHTML = rows.map(function(r){ return '<li><span>'+r[0]+'</span><b>'+esc(r[1])+'</b></li>'; }).join('');
+    /* Last chance: if the forecast calls for salting and they said no, offer it once more */
+    var nudge = document.getElementById('saltNudge');
+    nudge.hidden = !(saltAdvice && d.salt === 'No');
+    if(!nudge.hidden) nudge.innerHTML = tipHTML(saltAdvice, 'Add salting');
     var canShareFiles = n && navigator.canShare && navigator.canShare({files:files});
     document.getElementById('sendBtn').textContent = canShareFiles ? 'Send photos for my price' : 'Text it to us';
     document.getElementById('sendNote').textContent = canShareFiles
@@ -1060,7 +1078,7 @@ footer p{color:var(--muted);margin:0}
     window.location.href = 'sms:'+PHONE+'?&body='+encodeURIComponent(msg);
   });
   document.getElementById('startOver').addEventListener('click', function(){
-    form.reset(); files = []; drawThumbs(); show(1);
+    form.reset(); files = []; drawThumbs(); showSaltTip(); show(1);
   });
 })();
 </script>
