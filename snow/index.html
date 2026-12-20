@@ -295,6 +295,12 @@ a.badge:hover{background:rgba(190,230,255,.16)}
 .clip video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
 .clip figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.2rem 1rem .9rem;font-weight:700;font-size:1rem;background:linear-gradient(transparent,rgba(4,10,22,.85))}
 @media (min-width:760px){.clips{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);grid-auto-columns:auto;overflow:visible;margin:1rem 0 1.5rem;padding:0}}
+.fleet{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:1rem}
+.fp{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#0b1a30}
+.fp img{display:block;width:100%;height:100%;aspect-ratio:4/3;object-fit:cover}
+.fp.big{grid-column:1/-1}
+.fp.big img{aspect-ratio:16/10}
+@media (min-width:760px){.fleet{grid-template-columns:repeat(6,1fr);gap:1rem}.fp{grid-column:span 3}.fp.big{grid-column:span 4;grid-row:span 2}.fp.big img{aspect-ratio:auto}.fp.big~.fp:nth-child(2),.fp.big~.fp:nth-child(3){grid-column:span 2}}
 .photos{display:grid;gap:1rem;grid-template-columns:1fr}
 @media (min-width:600px){.photos{grid-template-columns:repeat(3,1fr)}}
 .ph{
@@ -737,11 +743,15 @@ footer p{color:var(--muted);margin:0}
       <figure class="clip reveal d2"><video muted loop playsinline preload="none" poster="media/storm3.webp" data-src="media/storm3.mp4" aria-label="Short clip: an ice-heavy branch down across a driveway"></video><figcaption>Branches down across the driveway</figcaption></figure>
     </div>
 
-    <!-- PLACEHOLDER PHOTOS: swap each box for a real <img src="..." alt="describe the photo"> -->
-    <div class="photos">
-      <div class="ph glass reveal" role="img" aria-label="Photo placeholder: plow trucks">Fleet photo<br>coming soon</div>
-      <div class="ph glass reveal d1" role="img" aria-label="Photo placeholder: Bobcat skid steer">Bobcat photo<br>coming soon</div>
-      <div class="ph glass reveal d2" role="img" aria-label="Photo placeholder: crew">Crew photo<br>coming soon</div>
+    <!-- FLEET PHOTOS: add more by copying one <figure>; keep photos ~960px wide .webp in media/ -->
+    <h3 class="reveal" style="margin-top:2rem">Meet the fleet</h3>
+    <div class="fleet">
+      <figure class="fp big reveal"><img src="media/fleet-plow-front.webp" width="960" height="714" loading="lazy" decoding="async" alt="Plow truck at night with a red Western plow and glowing plow markers"></figure>
+      <figure class="fp reveal d1"><img src="media/fleet-plow-night.webp" width="960" height="714" loading="lazy" decoding="async" alt="Red plow truck with amber cab lights parked on a street at night"></figure>
+      <figure class="fp reveal d2"><img src="media/fleet-plow-day.webp" width="960" height="714" loading="lazy" decoding="async" alt="Silver pickup with a red plow blade attached"></figure>
+      <figure class="fp reveal"><img src="media/fleet-trucks.webp" width="960" height="714" loading="lazy" decoding="async" alt="Two heavy-duty pickup trucks, a GMC and a Ford, parked side by side"></figure>
+      <figure class="fp reveal d1"><img src="media/fleet-ram-trailer.webp" width="960" height="714" loading="lazy" decoding="async" alt="Red Ram pickup towing a red utility trailer"></figure>
+    </div>
     </div>
 
     <h3 class="reveal" style="margin-top:2.5rem">What customers say</h3>
