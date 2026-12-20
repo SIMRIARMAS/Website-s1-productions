@@ -440,6 +440,18 @@ fieldset[aria-invalid=true] .tile span{border-color:#ffb86b}
 .salt-tip p{margin:.2rem 0 0;color:rgba(255,255,255,.85);font-size:.98rem}
 .salt-tip .btn{margin-top:.7rem;width:auto}
 #saltNudge{margin-top:1rem}
+/* Ways to pay */
+.pay-box{margin:1.5rem 0 1.25rem;text-align:left}
+.pay-note{font-weight:700;color:#fff!important;margin:0 0 .6rem}
+.pay-ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;max-width:30rem}
+.pay-btn{display:flex;align-items:center;gap:.7rem;min-height:60px;padding:.6rem .85rem;border-radius:16px;text-decoration:none;font-weight:700;
+  background:rgba(0,10,25,.5);border:1px solid rgba(190,230,255,.28);transition:border-color .2s ease,transform .2s ease,background-color .2s ease}
+.pay-btn:hover{border-color:#dff3ff;background:rgba(190,230,255,.08)}
+.pay-btn:active{transform:scale(.97)}
+.pay-btn .pm{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:1.05rem}
+.pay-btn > span:last-child{white-space:nowrap;min-width:0}
+.book .pay-btn{padding:.6rem .65rem;gap:.55rem}
+.pay-btn small{display:block;font-weight:500;color:var(--muted);font-size:.85rem}
 .alt-send{margin-top:1rem;text-align:center;color:var(--muted);font-size:.98rem}
 .alt-send a{display:inline-block;padding:.7rem .2rem;margin:-.7rem 0;color:#fff;font-weight:700}
 
@@ -849,6 +861,13 @@ footer p{color:var(--muted);margin:0}
         <div class="ring" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
         <h3 tabindex="-1" id="doneTitle">Almost done!</h3>
         <p id="doneText"></p>
+        <div class="pay-box">
+          <p class="pay-note">Once you get your price, pay your way:</p>
+          <div class="pay-ways">
+          <a class="pay-btn" href="https://cash.app/$S1MR1" target="_blank" rel="noopener"><span class="pm" style="background:#00c244" aria-hidden="true">$</span><span>Cash App<small>$S1MR1</small></span></a>
+          <a class="pay-btn" href="https://venmo.com/u/s1mri" target="_blank" rel="noopener"><span class="pm" style="background:#008cff" aria-hidden="true">V</span><span>Venmo<small>@s1mri</small></span></a>
+        </div>
+        </div>
         <button class="btn btn-ghost" type="button" id="startOver">Start a new quote</button>
       </div>
 
@@ -866,7 +885,11 @@ footer p{color:var(--muted);margin:0}
     <a class="big-phone" href="tel:+12036067553">203-606-7553</a>
     <p>Serving Connecticut. Residential snow removal only.</p>
     <p>Call or text any time during a storm.</p>
-    <p>Pay by card with a secure link we text you.</p>
+    <p style="margin-top:1rem">Pay your way:</p>
+    <div class="pay-ways">
+      <a class="pay-btn" href="https://cash.app/$S1MR1" target="_blank" rel="noopener"><span class="pm" style="background:#00c244" aria-hidden="true">$</span><span>Cash App<small>$S1MR1</small></span></a>
+      <a class="pay-btn" href="https://venmo.com/u/s1mri" target="_blank" rel="noopener"><span class="pm" style="background:#008cff" aria-hidden="true">V</span><span>Venmo<small>@s1mri</small></span></a>
+    </div>
     <!-- PLACEHOLDER: once Square is set up, paste a Square payment link into href and delete the word hidden. -->
     <a class="btn btn-ghost btn-sm" id="payLink" href="#" hidden style="justify-self:start;margin-top:.5rem">Pay my bill</a>
     <p style="margin-top:1rem;font-size:.9rem">&copy; <span id="yr">2026</span> S Snow Removal CT</p>
@@ -1227,8 +1250,8 @@ footer p{color:var(--muted);margin:0}
   function finish(shared){
     document.getElementById('doneTitle').textContent = shared ? 'Got it. Thank you!' : 'Almost done!';
     document.getElementById('doneText').innerHTML = shared
-      ? 'We\'ll look at your photos and text you your price, with a secure link to pay by card.'
-      : 'Your text app should be open with your details. '+(files.length ? 'Add your photos, then ' : '')+'press send and we\'ll text you your price, with a secure link to pay by card. Nothing opened? Call or text <a href="tel:'+PHONE+'">203-606-7553</a>.';
+      ? 'We\'ll look at your photos and text you your price. Pay with Cash App or Venmo below.'
+      : 'Your text app should be open with your details. '+(files.length ? 'Add your photos, then ' : '')+'press send and we\'ll text you your price. Pay with Cash App or Venmo below. Nothing opened? Call or text <a href="tel:'+PHONE+'">203-606-7553</a>.';
     show(5);
   }
   form.addEventListener('submit', function(e){
