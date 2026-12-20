@@ -269,8 +269,8 @@ a.badge:hover{background:rgba(190,230,255,.16)}
 .row:nth-child(even) .num{order:2}
 .num{font-family:Oswald,Impact,"Arial Narrow",sans-serif;font-weight:600;font-size:clamp(6.2rem,29vw,13rem);line-height:.82;letter-spacing:-.03em;color:#cfe9ff;user-select:none}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){
-  .num{color:transparent;-webkit-background-clip:text;background-clip:text;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%230a2b5c'/%3E%3Cstop offset='.6' stop-color='%233f8fe8'/%3E%3Cstop offset='1' stop-color='%23bfe3ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='300' fill='url%28%23s%29'/%3E%3Cpath d='M0 200 90 105 150 150 220 60 300 140 360 95 400 120V300H0z' fill='%23e6f4ff'/%3E%3Cpath d='M220 60 245 175 300 140zM90 105 110 190 150 150zM360 95 370 170 400 120z' fill='%238fbbe6'/%3E%3Cpath d='M0 235Q200 195 400 240V300H0z' fill='%23fff'/%3E%3Cg fill='%230c2747'%3E%3Cpath d='M30 240 45 195 60 240z'/%3E%3Cpath d='M55 238 72 180 89 238z'/%3E%3Cpath d='M300 245 316 200 332 245z'/%3E%3Cpath d='M330 248 350 185 370 248z'/%3E%3Cpath d='M150 232 162 202 174 232z'/%3E%3C/g%3E%3Cpath d='M0 272Q200 250 400 275V300H0z' fill='%23dff0ff'/%3E%3Cg fill='%23fff' opacity='.85'%3E%3Ccircle cx='40' cy='40' r='2'/%3E%3Ccircle cx='120' cy='80' r='1.5'/%3E%3Ccircle cx='200' cy='30' r='2'/%3E%3Ccircle cx='280' cy='60' r='1.5'/%3E%3Ccircle cx='350' cy='35' r='2'/%3E%3Ccircle cx='70' cy='130' r='1.5'/%3E%3Ccircle cx='250' cy='110' r='1.5'/%3E%3C/g%3E%3C/svg%3E");background-size:230% auto;background-repeat:no-repeat;filter:drop-shadow(0 10px 24px rgba(0,0,0,.35))}
-  .n1{background-position:2% 42%}.n2{background-position:36% 38%}.n3{background-position:66% 46%}.n4{background-position:98% 40%}
+  .num{color:transparent;-webkit-background-clip:text;background-clip:text;background-color:#cfe9ff;background-size:cover;background-position:center;background-repeat:no-repeat;filter:drop-shadow(0 10px 24px rgba(0,0,0,.35))}
+  .n1{background-image:linear-gradient(160deg,rgba(235,247,255,.32),rgba(150,205,255,.18)),url("media/ice1.webp")}.n2{background-image:linear-gradient(160deg,rgba(235,247,255,.32),rgba(150,205,255,.18)),url("media/ice2.webp")}.n3{background-image:linear-gradient(160deg,rgba(235,247,255,.32),rgba(150,205,255,.18)),url("media/ice3.webp")}.n4{background-image:linear-gradient(160deg,rgba(235,247,255,.32),rgba(150,205,255,.18)),url("media/ice4.webp")}
 }
 .row h3{font-size:clamp(1.3rem,4.6vw,1.7rem);margin-bottom:.7rem;padding-bottom:.55rem;position:relative}
 .row h3::after{content:"";position:absolute;left:0;bottom:0;width:3.2rem;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--ice),#3d8bff)}
@@ -289,6 +289,12 @@ a.badge:hover{background:rgba(190,230,255,.16)}
 .stat b{display:block;font-size:2.6rem;font-weight:900;letter-spacing:-.03em;line-height:1.05;color:#fff}
 .stat b.word{font-size:clamp(1.4rem,6vw,2rem);line-height:1.6;overflow-wrap:anywhere}
 .stat > span{color:var(--muted);font-size:.98rem}
+.clips{display:grid;grid-auto-flow:column;grid-auto-columns:78%;gap:.9rem;overflow-x:auto;scroll-snap-type:x mandatory;margin:1rem -1.25rem 1.5rem;padding:0 1.25rem .5rem;scrollbar-width:none}
+.clips::-webkit-scrollbar{display:none}
+.clip{margin:0;scroll-snap-align:start;border-radius:20px;overflow:hidden;position:relative;border:1px solid var(--line);background:#0b1a30}
+.clip video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.clip figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.2rem 1rem .9rem;font-weight:700;font-size:1rem;background:linear-gradient(transparent,rgba(4,10,22,.85))}
+@media (min-width:760px){.clips{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);grid-auto-columns:auto;overflow:visible;margin:1rem 0 1.5rem;padding:0}}
 .photos{display:grid;gap:1rem;grid-template-columns:1fr}
 @media (min-width:600px){.photos{grid-template-columns:repeat(3,1fr)}}
 .ph{
@@ -721,6 +727,14 @@ footer p{color:var(--muted);margin:0}
       <div class="stat glass reveal d1"><b class="word">Bobcat</b><span>Skid steer</span></div>
       <div class="stat glass reveal d2"><b class="word">Multiple</b><span>Plow trucks</span></div>
       <div class="stat glass reveal d3"><b><span data-count="15">15</span>+</b><span>Crew members</span></div>
+    </div>
+
+    <!-- REAL STORM CLIPS: add more by copying one <figure> and pointing it at the new files in media/ -->
+    <h3 class="reveal" style="margin-top:2.5rem">From the last ice storm</h3>
+    <div class="clips">
+      <figure class="clip reveal"><video muted loop playsinline preload="none" poster="media/storm1.webp" data-src="media/storm1.mp4" aria-label="Short clip: branches coated in ice"></video><figcaption>Every branch coated in ice</figcaption></figure>
+      <figure class="clip reveal d1"><video muted loop playsinline preload="none" poster="media/storm2.webp" data-src="media/storm2.mp4" aria-label="Short clip: looking up at icy treetops"></video><figcaption>Ice storm, Connecticut</figcaption></figure>
+      <figure class="clip reveal d2"><video muted loop playsinline preload="none" poster="media/storm3.webp" data-src="media/storm3.mp4" aria-label="Short clip: an ice-heavy branch down across a driveway"></video><figcaption>Branches down across the driveway</figcaption></figure>
     </div>
 
     <!-- PLACEHOLDER PHOTOS: swap each box for a real <img src="..." alt="describe the photo"> -->
@@ -1302,6 +1316,17 @@ footer p{color:var(--muted);margin:0}
     form.reset(); files = []; drawThumbs(); showSaltTip(); show(1);
   });
 })();
+
+  // Storm clips: load and play only while on screen; never under reduced motion or Data Saver
+  (function(){
+    var vids=document.querySelectorAll('.clip video'); if(!vids.length) return;
+    var still=(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||(navigator.connection&&navigator.connection.saveData);
+    if(still||!('IntersectionObserver' in window)) return;
+    var vo=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
+      if(e.isIntersecting){ if(!v.src) v.src=v.dataset.src; var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}); }
+      else v.pause();});},{threshold:.35});
+    vids.forEach(function(v){vo.observe(v);});
+  })();
 </script>
 </body>
 </html>
