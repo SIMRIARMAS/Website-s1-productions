@@ -451,6 +451,8 @@ fieldset[aria-invalid=true] .tile span{border-color:#ffb86b}
 .pay-btn .pm{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:1.05rem}
 .pay-btn > span:last-child{white-space:nowrap;min-width:0}
 .book .pay-btn{padding:.6rem .65rem;gap:.55rem}
+.pay-btn.zelle{grid-column:1/-1;font:inherit;font-weight:700;color:inherit;cursor:pointer;text-align:left;width:100%}
+.pay-btn .copied{margin-left:auto;font-style:normal;font-size:.85rem;font-weight:600;color:var(--ice)}
 .pay-btn small{display:block;font-weight:500;color:var(--muted);font-size:.85rem}
 .alt-send{margin-top:1rem;text-align:center;color:var(--muted);font-size:.98rem}
 .alt-send a{display:inline-block;padding:.7rem .2rem;margin:-.7rem 0;color:#fff;font-weight:700}
@@ -864,6 +866,7 @@ footer p{color:var(--muted);margin:0}
         <div class="pay-box">
           <p class="pay-note">Once you get your price, pay your way:</p>
           <div class="pay-ways">
+          <button type="button" class="pay-btn zelle" data-copy="203-606-7553" aria-label="Zelle: 203-606-7553. Tap to copy the number"><span class="pm" style="background:#6d1ed4" aria-hidden="true">Z</span><span>Zelle<small>203-606-7553</small></span><em class="copied" aria-hidden="true">Tap to copy</em></button>
           <a class="pay-btn" href="https://cash.app/$S1MR1" target="_blank" rel="noopener"><span class="pm" style="background:#00c244" aria-hidden="true">$</span><span>Cash App<small>$S1MR1</small></span></a>
           <a class="pay-btn" href="https://venmo.com/u/s1mri" target="_blank" rel="noopener"><span class="pm" style="background:#008cff" aria-hidden="true">V</span><span>Venmo<small>@s1mri</small></span></a>
         </div>
@@ -887,11 +890,10 @@ footer p{color:var(--muted);margin:0}
     <p>Call or text any time during a storm.</p>
     <p style="margin-top:1rem">Pay your way:</p>
     <div class="pay-ways">
+          <button type="button" class="pay-btn zelle" data-copy="203-606-7553" aria-label="Zelle: 203-606-7553. Tap to copy the number"><span class="pm" style="background:#6d1ed4" aria-hidden="true">Z</span><span>Zelle<small>203-606-7553</small></span><em class="copied" aria-hidden="true">Tap to copy</em></button>
       <a class="pay-btn" href="https://cash.app/$S1MR1" target="_blank" rel="noopener"><span class="pm" style="background:#00c244" aria-hidden="true">$</span><span>Cash App<small>$S1MR1</small></span></a>
       <a class="pay-btn" href="https://venmo.com/u/s1mri" target="_blank" rel="noopener"><span class="pm" style="background:#008cff" aria-hidden="true">V</span><span>Venmo<small>@s1mri</small></span></a>
     </div>
-    <!-- PLACEHOLDER: once Square is set up, paste a Square payment link into href and delete the word hidden. -->
-    <a class="btn btn-ghost btn-sm" id="payLink" href="#" hidden style="justify-self:start;margin-top:.5rem">Pay my bill</a>
     <p style="margin-top:1rem;font-size:.9rem">&copy; <span id="yr">2026</span> S Snow Removal CT</p>
   </div>
 </footer>
@@ -932,6 +934,16 @@ footer p{color:var(--muted);margin:0}
     makeSnow(document.querySelector('.snow'), small?30:55, 4, .55);       /* busier in the hero */
     makeSnow(document.querySelector('.snow-page'), small?18:32, 3, .35);  /* light snow everywhere */
   }
+
+  /* Zelle has no payment link, so tapping it copies the number */
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var label = btn.querySelector('.copied'), num = btn.getAttribute('data-copy');
+      var done = function(){ label.textContent = '✓ Copied'; setTimeout(function(){ label.textContent = 'Tap to copy'; }, 2500); };
+      if(navigator.clipboard){ navigator.clipboard.writeText(num).then(done, function(){ label.textContent = num; }); }
+      else { label.textContent = num; }
+    });
+  });
 
   /* ---------- Poster: gentle depth as you scroll (transform only) ---------- */
   if(!reduce){
@@ -1250,8 +1262,8 @@ footer p{color:var(--muted);margin:0}
   function finish(shared){
     document.getElementById('doneTitle').textContent = shared ? 'Got it. Thank you!' : 'Almost done!';
     document.getElementById('doneText').innerHTML = shared
-      ? 'We\'ll look at your photos and text you your price. Pay with Cash App or Venmo below.'
-      : 'Your text app should be open with your details. '+(files.length ? 'Add your photos, then ' : '')+'press send and we\'ll text you your price. Pay with Cash App or Venmo below. Nothing opened? Call or text <a href="tel:'+PHONE+'">203-606-7553</a>.';
+      ? 'We\'ll look at your photos and text you your price. Pay with Zelle, Cash App or Venmo below.'
+      : 'Your text app should be open with your details. '+(files.length ? 'Add your photos, then ' : '')+'press send and we\'ll text you your price. Pay with Zelle, Cash App or Venmo below. Nothing opened? Call or text <a href="tel:'+PHONE+'">203-606-7553</a>.';
     show(5);
   }
   form.addEventListener('submit', function(e){
