@@ -1,0 +1,1347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Only the 6 letters of the big title, so it stays tiny -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&text=CLEARD01234&display=swap">
+<title>S Snow Removal CT | Driveways cleared before Shabbat</title>
+<meta name="claude:search" content="A one-page website for a residential snow removal service in Connecticut. Visitors read what each visit includes, see the plow trucks and storm footage, check the forecast, and send photos of their driveway for a quote. Dark icy-blue design with a poster-style hero and big numbered sections.">
+<meta name="description" content="Family-owned residential snow removal in Hamden, North Haven, New Haven and Cheshire, CT. Driveway and walkway cleared before Friday evening, early plowing Sunday. Call or text 203-606-7553.">
+<meta name="theme-color" content="#06101f">
+<link rel="preconnect" href="https://api.open-meteo.com" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231565d8'/%3E%3Ctext x='32' y='45' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='40' text-anchor='middle' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+/* ---------- Base: icy blue and white ---------- */
+:root{
+  --blue:#1565d8;         /* buttons: white text on this = 5.3:1 contrast */
+  --blue-hover:#0f52b5;
+  --ice:#9fdcff;          /* accent text on navy = 12:1 contrast */
+  --frost:#e8f6ff;
+  --navy:#06101f;
+  --ink:#f2f8ff;
+  --muted:#bcd0e6;        /* still 11:1 on navy */
+  --glass:rgba(170,215,255,.08);
+  --glass-strong:rgba(12,28,52,.86);
+  --line:rgba(190,230,255,.22);
+  --radius:22px;
+  --bar-h:76px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--navy);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:1.0625rem; /* 17px, grows with phone text size */
+  line-height:1.55;
+  padding-bottom:calc(var(--bar-h) + env(safe-area-inset-bottom));
+  overflow-x:hidden;
+}
+body::before{ /* cold blue glow behind everything */
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(60rem 40rem at 85% -10%,rgba(80,170,255,.30),transparent 60%),
+    radial-gradient(50rem 40rem at -10% 55%,rgba(40,110,220,.22),transparent 60%),
+    radial-gradient(40rem 30rem at 100% 100%,rgba(160,220,255,.12),transparent 60%),
+    linear-gradient(180deg,#071427,#050c18);
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em;margin:0 0 .5em}
+h2{font-size:clamp(1.9rem,6vw,2.8rem);font-weight:800}
+h3{font-size:1.25rem;font-weight:700}
+/* Frosty text: white fading into ice blue */
+h1,h2{
+  color:#fff;
+  background:linear-gradient(180deg,#ffffff 35%,#c4e9ff 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 18px rgba(140,210,255,.25));
+}
+p{margin:0 0 1em}
+.wrap{width:min(1100px,100% - 2.5rem);margin-inline:auto}
+section{padding:4.5rem 0}
+.eyebrow{display:inline-flex;align-items:center;gap:.45rem;color:var(--ice);font-weight:700;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.75rem}
+.eyebrow::before{content:"❄";font-size:.95rem;letter-spacing:0}
+.lead{color:var(--muted);font-size:1.15rem;max-width:38rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:#000;padding:.75rem 1rem;z-index:100;border-radius:0 0 10px 0}
+.skip:focus{left:0}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:8px}
+
+/* ---------- Frosted glass ---------- */
+.glass{
+  position:relative;
+  background:
+    linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,0) 40%),
+    var(--glass);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 20px 40px -28px rgba(0,0,0,.8);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  backdrop-filter:blur(18px) saturate(140%);
+}
+
+/* ---------- Buttons ---------- */
+.btn{
+  position:relative;overflow:hidden;
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  min-height:52px;padding:.8rem 1.5rem;border-radius:999px;
+  font:inherit;font-weight:700;font-size:1.05rem;text-decoration:none;
+  border:2px solid transparent;cursor:pointer;
+  transition:transform .2s ease,background-color .2s ease,box-shadow .2s ease;
+}
+.btn:active{transform:scale(.97)}
+.btn-blue{background:var(--blue);color:#fff;box-shadow:0 10px 30px -10px rgba(40,140,255,.85),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn-blue:hover{background:var(--blue-hover)}
+.btn-blue::after{ /* icy shine that sweeps across */
+  content:"";position:absolute;top:0;left:0;width:40%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);
+  transform:translateX(-150%) skewX(-20deg);animation:shine 5s ease-in-out infinite;
+}
+@keyframes shine{0%,70%{transform:translateX(-150%) skewX(-20deg)}100%{transform:translateX(350%) skewX(-20deg)}}
+.btn-ghost{background:rgba(190,230,255,.08);color:#fff;border-color:var(--line)}
+.btn-ghost:hover{background:rgba(190,230,255,.16)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-sm{min-height:44px;padding:.5rem 1rem;font-size:.95rem}
+.btn:disabled{opacity:.6;cursor:wait}
+
+/* ---------- Header ---------- */
+header.top{
+  position:sticky;top:0;z-index:40;
+  background:rgba(6,16,31,.72);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:1rem}
+.logo{display:flex;align-items:center;gap:.6rem;min-height:44px;font-weight:800;text-decoration:none;font-size:1.05rem;letter-spacing:-.01em}
+.logo-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(160deg,#3d8bff,var(--blue));display:grid;place-items:center;font-weight:900;font-size:1.2rem;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.logo small{color:var(--ice);font-weight:800}
+.top-call{display:none}
+@media (min-width:760px){.top-call{display:inline-flex;min-height:44px;padding:.5rem 1.1rem;font-size:.95rem}}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;padding:0 0 4.5rem;overflow:hidden}
+.hero > .wrap{padding-top:1.25rem}
+.hero .snow{z-index:3}
+.hero h1{font-size:clamp(2.6rem,10vw,5.2rem);font-weight:900;letter-spacing:-.035em;margin-bottom:.35em}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(100deg,#7cc8ff 0%,#e9f7ff 25%,#7cc8ff 50%,#e9f7ff 75%,#7cc8ff 100%);
+  background-size:200% 100%;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  animation:frostshine 6s linear infinite;
+}
+@keyframes frostshine{to{background-position:-200% 0}}
+.hero .lead{font-size:clamp(1.1rem,3.5vw,1.3rem);margin-bottom:1.75rem}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:2rem}
+.guarantee{display:grid;gap:.9rem;padding:1.25rem 1.35rem;max-width:34rem}
+.guarantee-row{display:flex;gap:.85rem;align-items:flex-start}
+.guarantee-row .dot{flex:none;width:36px;height:36px;border-radius:50%;background:rgba(80,170,255,.2);border:1px solid rgba(159,220,255,.55);display:grid;place-items:center}
+.guarantee-row .dot svg{width:18px;height:18px}
+.guarantee-row strong{display:block}
+.guarantee-row span{color:var(--muted);font-size:.98rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem}
+[hidden]{display:none!important}
+.badge{display:inline-flex;align-items:center;gap:.5rem;min-height:36px;padding:.35rem .85rem;border-radius:999px;font-size:.9rem;font-weight:600;background:rgba(190,230,255,.08);border:1px solid var(--line);text-decoration:none}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--ice);box-shadow:0 0 0 0 rgba(159,220,255,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(159,220,255,0)}100%{box-shadow:0 0 0 0 rgba(159,220,255,0)}}
+a.badge{min-height:44px}
+a.badge:hover{background:rgba(190,230,255,.16)}
+.hero .wrap{position:relative;z-index:1}
+
+/* ---------- Poster-style opening ---------- */
+.poster{position:relative;height:clamp(520px,calc(100vh - 60px - var(--bar-h)),960px);height:clamp(520px,calc(100svh - 60px - var(--bar-h)),960px);overflow:hidden;isolation:isolate}
+.p-sky{position:absolute;inset:0;background:
+  radial-gradient(55% 32% at 50% 44%,rgba(255,200,138,.36),transparent 72%),
+  linear-gradient(180deg,#081325 0%,#17283f 34%,#344b6b 60%,#566f91 80%,#6a83a3 100%)}
+.p-word{position:absolute;top:22.5%;left:0;right:0;margin:0 auto;width:min(94%,980px,78vh);width:min(94%,980px,78svh);will-change:transform}
+.p-word svg{display:block;width:100%;height:auto;overflow:visible}
+.p-land{position:absolute;left:0;right:0;bottom:0;height:76%;will-change:transform}
+.p-land svg{display:block;width:100%;height:100%}
+.p-fade{position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(180deg,rgba(6,16,31,0),#06101f 92%)}
+.mist{animation:mist 28s ease-in-out infinite alternate}
+.mist.m2{animation-duration:36s;animation-direction:alternate-reverse}
+@keyframes mist{from{transform:translateX(-45px)}to{transform:translateX(45px)}}
+
+.p-lab{position:absolute;z-index:2;font-size:.66rem;font-weight:600;letter-spacing:.24em;line-height:1.75;text-transform:uppercase;
+  color:rgba(238,244,251,.9);text-shadow:0 1px 10px rgba(4,12,26,.7)}
+.p-lab b{display:block;font-weight:600;font-size:.58rem;color:rgba(238,244,251,.62)}
+.p-top{top:4.5%;left:0;right:0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.3rem}
+.p-rule{display:block;width:120px;height:1px;background:linear-gradient(90deg,transparent,rgba(238,244,251,.7),transparent);position:relative}
+.p-rule::after{content:"";position:absolute;left:50%;top:-2px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#eef4fb}
+.p-tl{left:5%;top:5%}.p-tr{right:5%;top:5%;text-align:right}
+.p-tl,.p-tr{display:none}
+.p-l1{left:5%;top:58%}.p-l2{left:5%;top:68%}
+.p-r1{right:5%;top:58%;text-align:right}.p-r2{right:5%;top:68%;text-align:right}
+.p-cross{display:none;margin:.5rem 0 0 auto;opacity:.75}
+.p-adv{display:none}
+.p-tag{bottom:10%;left:0;right:0;text-align:center}
+.p-bl{left:5%;bottom:3.5%}.p-br{right:5%;bottom:3.5%;text-align:right}
+.p-bl,.p-br{display:none}
+@media (min-width:760px){
+  .p-lab{font-size:.72rem}.p-lab b{font-size:.62rem}
+  .p-tl,.p-tr,.p-bl,.p-br,.p-cross{display:block}
+  .p-adv{display:inline}
+  .p-l2,.p-r2{top:67%}
+  .p-top{top:5%}
+}
+/* entrance */
+.js .p-word svg{animation:wordIn 1.9s cubic-bezier(.2,.7,.2,1) both}
+.js .p-land svg{animation:landIn 1.6s .15s cubic-bezier(.2,.7,.2,1) both}
+.js .p-lab{animation:labIn 1.1s 1s ease both}
+.js .p-l2,.js .p-r2,.js .p-tag{animation-delay:1.25s}
+.js .p-bl,.js .p-br{animation-delay:1.45s}
+@keyframes wordIn{from{opacity:0;transform:translateY(28px) scale(1.05)}to{opacity:1;transform:none}}
+@keyframes landIn{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes labIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- Snowfall: transform + opacity only, so it stays smooth on phones ---------- */
+.snow{position:absolute;inset:0;pointer-events:none;z-index:0}
+.snow-page{position:fixed;inset:0;pointer-events:none;z-index:-1} /* light snow behind the whole page */
+.snow span,.snow-page span{
+  position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:0;
+  box-shadow:0 0 6px rgba(200,235,255,.8);
+  animation:fall linear infinite;will-change:transform;
+}
+@keyframes fall{
+  0%{transform:translate3d(0,-10px,0);opacity:0}
+  10%{opacity:var(--o,.8)}
+  90%{opacity:var(--o,.8)}
+  100%{transform:translate3d(var(--drift,20px),110vh,0);opacity:0}
+}
+
+/* ---------- Weather: styled like a phone weather app ---------- */
+.wx{
+  position:relative;margin-top:2rem;border-radius:28px;color:#fff;
+  border:1px solid rgba(190,230,255,.25);
+  background:linear-gradient(180deg,#0a1c52 0%,#16399a 36%,#0d2a72 62%,#081a4a 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 30px 60px -30px rgba(0,0,0,.9);
+}
+.wx.day{background:linear-gradient(180deg,#2466cf 0%,#4c95ea 36%,#1f5bc2 62%,#123f94 100%)}
+.wx-hero{position:relative;padding:1.5rem 1.35rem 4.6rem;border-radius:28px 28px 0 0;overflow:hidden;min-height:340px}
+@media (min-width:760px){.wx-hero{padding:2rem 2rem 4.8rem}}
+.wx-stars{position:absolute;inset:0;pointer-events:none;opacity:.8;
+  background-image:
+    radial-gradient(1.2px 1.2px at 12% 18%,#fff 98%,transparent),radial-gradient(1px 1px at 28% 8%,#fff 98%,transparent),
+    radial-gradient(1.4px 1.4px at 47% 22%,#fff 98%,transparent),radial-gradient(1px 1px at 63% 12%,#fff 98%,transparent),
+    radial-gradient(1.2px 1.2px at 78% 26%,#fff 98%,transparent),radial-gradient(1px 1px at 90% 9%,#fff 98%,transparent),
+    radial-gradient(1px 1px at 35% 34%,#fff 98%,transparent),radial-gradient(1.3px 1.3px at 85% 40%,#fff 98%,transparent),
+    radial-gradient(1px 1px at 55% 44%,#fff 98%,transparent),radial-gradient(1px 1px at 6% 46%,#fff 98%,transparent);
+  animation:twinkle 4s ease-in-out infinite}
+.wx.day .wx-stars{display:none}
+@keyframes twinkle{0%,100%{opacity:.45}50%{opacity:.95}}
+.wx-hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:80px;pointer-events:none}
+.wx-hero > .fg{position:relative;z-index:1}
+.wx-city{display:flex;align-items:center;gap:.45rem;font-size:1.9rem;font-weight:600;letter-spacing:-.01em}
+.wx-city svg{width:24px;height:24px;flex:none}
+.wx-area{color:rgba(255,255,255,.88);font-size:.98rem;margin:.2rem 0 0}
+.wx-area a{display:inline-block;padding:.6rem 0;margin:-.6rem 0;color:#fff;font-weight:700}
+.wx-big{display:flex;align-items:flex-start;justify-content:space-between;gap:.5rem}
+.wx-temp{font-size:clamp(5rem,24vw,7.2rem);font-weight:300;letter-spacing:-.05em;line-height:1;margin:.9rem 0 .25rem}
+.wx-icon{font-size:clamp(3.8rem,16vw,5rem);line-height:1;margin-top:1.4rem;filter:drop-shadow(0 6px 16px rgba(0,0,0,.35))}
+.wx-cond{font-size:1.6rem;font-weight:500}
+.wx-hilo{margin-top:1.8rem;font-weight:600;font-size:1.08rem;line-height:1.45;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.wx-summary{margin-top:1rem;font-weight:600;font-size:1.08rem;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.wx-panel{margin:0 .7rem .7rem;padding:1rem .9rem;border-radius:22px;background:rgba(3,12,38,.42);border:1px solid rgba(190,230,255,.14)}
+.wx-panel h3{font-size:.95rem;font-weight:600;color:rgba(255,255,255,.85);margin:0 0 .6rem .2rem}
+/* 7-day list */
+.wx-dayrow{display:grid;grid-template-columns:minmax(0,1fr) 3.6rem 2.1rem 2.1rem 5.6rem;align-items:center;gap:.35rem;min-height:54px;font-size:1.05rem;border-top:1px solid rgba(190,230,255,.1)}
+.wx-dayrow:first-of-type{border-top:0}
+.wx-dayrow .dn{font-weight:600}
+.wx-dayrow .dn small{display:block;font-weight:600;font-size:.82rem;color:#9fdcff}
+.wx-dayrow .pp{display:inline-flex;align-items:center;gap:.2rem;font-size:.88rem;color:rgba(255,255,255,.85)}
+.wx-dayrow .ic{font-size:1.45rem;text-align:center}
+.wx-dayrow .hl{text-align:right;font-weight:600;white-space:nowrap}
+.wx-dayrow .hl span{color:rgba(255,255,255,.7);margin-left:.4rem}
+.wx-note{color:rgba(255,255,255,.75);font-size:.85rem;margin:0;padding:.2rem 1.35rem 1.2rem}
+.wx-msg{color:rgba(255,255,255,.88);padding:.5rem 0}
+.skel{border-radius:12px;background:linear-gradient(90deg,rgba(190,230,255,.08),rgba(190,230,255,.18),rgba(190,230,255,.08));background-size:200% 100%;animation:skel 1.4s linear infinite}
+@keyframes skel{to{background-position:-200% 0}}
+
+/* ---------- Included ---------- */
+.rows{list-style:none;margin:2.25rem 0 0;padding:0}
+.row{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1.1rem;padding:1.6rem 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row:nth-child(even){grid-template-columns:1fr auto}
+.row:nth-child(even) .num{order:2}
+.num{font-family:Oswald,Impact,"Arial Narrow",sans-serif;font-weight:600;font-size:clamp(6.2rem,29vw,13rem);line-height:.82;letter-spacing:-.03em;color:#cfe9ff;user-select:none}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .num{color:transparent;-webkit-background-clip:text;background-clip:text;background-color:#cfe9ff;background-size:cover;background-position:center;background-repeat:no-repeat;filter:drop-shadow(0 10px 24px rgba(0,0,0,.35))}
+  .n1{background-image:linear-gradient(160deg,rgba(235,247,255,.32),rgba(150,205,255,.18)),url("media/ice1.webp")}.n2{background-image:linear-gradient(160deg,rgba(235,247,255,.32),rgba(150,205,255,.18)),url("media/ice2.webp")}.n3{background-image:linear-gradient(160deg,rgba(235,247,255,.32),rgba(150,205,255,.18)),url("media/ice3.webp")}.n4{background-image:linear-gradient(160deg,rgba(235,247,255,.32),rgba(150,205,255,.18)),url("media/ice4.webp")}
+}
+.row h3{font-size:clamp(1.3rem,4.6vw,1.7rem);margin-bottom:.7rem;padding-bottom:.55rem;position:relative}
+.row h3::after{content:"";position:absolute;left:0;bottom:0;width:3.2rem;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--ice),#3d8bff)}
+.row p{color:var(--muted);margin:0}
+@media (min-width:760px){
+  .row{gap:3rem;padding:2.4rem 0}
+  .row .txt{max-width:32rem}
+  .row:nth-child(even) .txt{text-align:right;justify-self:end}
+  .row:nth-child(even) h3::after{left:auto;right:0}
+}
+
+/* ---------- Proof ---------- */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin:2rem 0}
+@media (min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{padding:1.25rem .75rem;text-align:center;min-width:0}
+.stat b{display:block;font-size:2.6rem;font-weight:900;letter-spacing:-.03em;line-height:1.05;color:#fff}
+.stat b.word{font-size:clamp(1.4rem,6vw,2rem);line-height:1.6;overflow-wrap:anywhere}
+.stat > span{color:var(--muted);font-size:.98rem}
+.clips{display:grid;grid-auto-flow:column;grid-auto-columns:min(100%,460px);gap:.9rem;overflow-x:auto;scroll-snap-type:x mandatory;margin:1rem -1.25rem 1.5rem;padding:0 1.25rem .5rem;scrollbar-width:none}
+.clips::-webkit-scrollbar{display:none}
+.clip{margin:0;scroll-snap-align:start;border-radius:20px;overflow:hidden;position:relative;border:1px solid var(--line);background:#0b1a30}
+.clip video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.clip figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.2rem 1rem .9rem;font-weight:700;font-size:1rem;background:linear-gradient(transparent,rgba(4,10,22,.85))}
+@media (min-width:760px){.clips{grid-auto-flow:row;grid-template-columns:minmax(0,460px);grid-auto-columns:auto;overflow:visible;margin:1rem 0 1.5rem;padding:0}}
+.fleet{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:1rem}
+.fp{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#0b1a30}
+.fp img{display:block;width:100%;height:100%;aspect-ratio:4/3;object-fit:cover}
+.fp.big{grid-column:1/-1}
+.fp.big img{aspect-ratio:16/10}
+@media (min-width:760px){.fleet{grid-template-columns:repeat(6,1fr);gap:1rem}.fp{grid-column:span 2}.fp.big{grid-column:span 4;grid-row:span 2}.fp.big img{aspect-ratio:auto}.fleet .fp:nth-last-child(-n+4){grid-column:span 3}}
+@media (max-width:759px){.fleet .fp:last-child:nth-child(even){grid-column:1/-1}.fleet .fp:last-child:nth-child(even) img{aspect-ratio:16/10}}
+.photos{display:grid;gap:1rem;grid-template-columns:1fr}
+@media (min-width:600px){.photos{grid-template-columns:repeat(3,1fr)}}
+.ph{
+  aspect-ratio:4/3;display:grid;place-items:center;text-align:center;padding:1rem;
+  color:var(--muted);font-weight:600;
+  background:repeating-linear-gradient(135deg,rgba(190,230,255,.04) 0 12px,rgba(190,230,255,.08) 12px 24px);
+}
+.reviews{display:grid;gap:1rem;margin-top:1.5rem}
+@media (min-width:760px){.reviews{grid-template-columns:repeat(3,1fr)}}
+.review{padding:1.35rem;margin:0}
+.review blockquote{margin:0}
+.stars{color:var(--ice);letter-spacing:.15em;font-size:1.1rem;margin-bottom:.5rem}
+.review p{color:var(--muted);font-style:italic}
+.review cite{font-style:normal;font-weight:700}
+
+/* ---------- Form ---------- */
+.book{padding:3rem 1.35rem 1.6rem;margin-top:2.5rem;max-width:40rem}
+@media (min-width:760px){.book{padding:3.25rem 2.25rem 2.25rem}}
+
+/* Icicles hanging from the top-right of the form box */
+.icicles{position:absolute;top:0;right:22px;width:150px;height:56px;pointer-events:none;overflow:visible}
+.icicle{transform-origin:top center;transform-box:fill-box;animation:sway 5s ease-in-out infinite}
+.icicle:nth-of-type(2n){animation-duration:6.5s;animation-delay:-2s}
+.icicle:nth-of-type(3n){animation-duration:7.5s;animation-delay:-4s}
+@keyframes sway{0%,100%{transform:rotate(0deg) scaleY(1)}50%{transform:rotate(1.2deg) scaleY(1.04)}}
+.drip{opacity:0;animation:drip 4.5s ease-in infinite}
+.drip.d2{animation-delay:1.6s;animation-duration:5.5s}
+.drip.d3{animation-delay:3.1s;animation-duration:6.2s}
+@keyframes drip{
+  0%,55%{transform:translateY(0);opacity:0}
+  60%{opacity:.95}
+  100%{transform:translateY(46px);opacity:0}
+}
+.glint{animation:glint 4s ease-in-out infinite}
+@keyframes glint{0%,100%{opacity:.25}50%{opacity:.9}}
+
+.field{margin-bottom:1.35rem}
+.field > label,.field legend{display:block;font-weight:700;margin-bottom:.45rem;font-size:1.05rem}
+.hint{display:block;color:var(--muted);font-size:.95rem;font-weight:400;margin-top:-.2rem;margin-bottom:.5rem}
+input[type=text],input[type=tel]{
+  width:100%;min-height:54px;padding:.8rem 1rem;font:inherit;font-size:1.0625rem;
+  color:#fff;background:rgba(0,10,25,.5);border:2px solid rgba(190,230,255,.28);border-radius:14px;
+  transition:border-color .2s ease,box-shadow .2s ease;
+}
+input::placeholder{color:#8ea3bb}
+input:focus{outline:none;border-color:#fff;box-shadow:0 0 0 4px rgba(120,200,255,.25)}
+input[aria-invalid=true]{border-color:#ffb86b}
+fieldset{border:0;padding:0;margin:0}
+.choices{display:grid;gap:.6rem}
+.choices.two{grid-template-columns:repeat(2,1fr)}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.choice span{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  min-height:64px;padding:.6rem .4rem;border-radius:14px;font-weight:700;
+  background:rgba(0,10,25,.5);border:2px solid rgba(190,230,255,.28);
+  transition:background-color .2s ease,border-color .2s ease,transform .2s ease;
+}
+.choice span small{font-weight:600;color:var(--muted);font-size:.9rem}
+.choice input:checked + span{background:var(--blue);border-color:#7cc8ff}
+.choice input:checked + span small{color:#fff}
+.choice input:focus-visible + span{outline:3px solid #fff;outline-offset:3px}
+.choice input:active + span{transform:scale(.97)}
+fieldset[aria-invalid=true] .choice span{border-color:#ffb86b}
+/* Errors in warm amber so they stand out against all the blue (9:1 contrast) */
+.error{display:none;color:#ffd08a;font-weight:600;font-size:.98rem;margin-top:.45rem}
+.error.show{display:block}
+.error::before{content:"⚠ ";}
+.book .btn{width:100%}
+.form-note{color:var(--muted);font-size:.95rem;margin-top:1rem;text-align:center}
+
+/* ---------- Photo quote (step by step) ---------- */
+.q-progress{display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem}
+.q-bar{flex:1;height:6px;border-radius:999px;background:rgba(190,230,255,.14);overflow:hidden}
+.q-bar i{display:block;height:100%;width:100%;border-radius:inherit;background:linear-gradient(90deg,#5fb4ff,#dff3ff);transform-origin:left;transform:scaleX(.25);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.q-count{color:var(--muted);font-size:.95rem;font-weight:600;white-space:nowrap}
+.q-step[hidden],.q-progress[hidden]{display:none}
+.q-step{animation:stepIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes stepIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.q-step h3{font-size:1.45rem;margin:0 0 .35rem;outline:none}
+.q-step > p.hint{margin-bottom:1rem}
+.q-nav{display:grid;grid-template-columns:auto 1fr;gap:.6rem;margin-top:1.5rem}
+.q-nav.single{grid-template-columns:1fr}
+.book .q-nav .btn-ghost{width:auto;padding-inline:1.25rem}
+
+/* Tap tiles */
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem}
+@media (min-width:560px){.tiles{grid-template-columns:repeat(3,1fr)}}
+.tile{position:relative}
+.tile input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
+.tile span{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.45rem;
+  min-height:96px;padding:.8rem .5rem;border-radius:16px;text-align:center;font-weight:700;
+  background:rgba(0,10,25,.5);border:2px solid rgba(190,230,255,.22);
+  transition:background-color .25s ease,border-color .25s ease,transform .2s ease,box-shadow .25s ease;
+}
+.tile svg{width:30px;height:30px;stroke:var(--ice);transition:stroke .2s ease}
+.tile span::after{
+  content:"";position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231565d8' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/14px no-repeat;
+  transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1);
+}
+.tile input:checked + span{background:linear-gradient(160deg,#2f7ff0,var(--blue));border-color:#9fdcff;box-shadow:0 14px 30px -16px rgba(80,170,255,.9)}
+.tile input:checked + span svg{stroke:#fff}
+.tile input:checked + span::after{transform:scale(1)}
+.tile input:focus-visible + span{outline:3px solid #fff;outline-offset:3px}
+.tile input:active + span{transform:scale(.96)}
+fieldset[aria-invalid=true] .tile span{border-color:#ffb86b}
+
+/* Photo picker */
+.drop{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;text-align:center;
+  min-height:170px;padding:1.5rem 1rem;border-radius:18px;cursor:pointer;
+  background:radial-gradient(120% 90% at 50% 0%,rgba(95,180,255,.18),rgba(0,10,25,.5));
+  border:2px dashed rgba(190,230,255,.4);transition:border-color .2s ease,transform .2s ease,background-color .2s ease;
+}
+.drop:hover{border-color:#dff3ff}
+.drop:active{transform:scale(.98)}
+.drop .cam{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,#3d8bff,var(--blue));box-shadow:0 10px 26px -10px rgba(80,170,255,.9),inset 0 1px 0 rgba(255,255,255,.35)}
+.drop .cam svg{width:30px;height:30px}
+.drop strong{font-size:1.15rem}
+.drop small{color:var(--muted);font-size:.95rem}
+.drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.drop:focus-within{outline:3px solid #fff;outline-offset:3px}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;margin-top:1rem;list-style:none;padding:0}
+@media (min-width:560px){.thumbs{grid-template-columns:repeat(4,1fr)}}
+.thumbs li{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:rgba(0,10,25,.5);border:1px solid var(--line);animation:pop .35s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+.thumbs img,.thumbs video{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs .vid{position:absolute;left:6px;bottom:6px;font-size:.75rem;font-weight:800;padding:.15rem .45rem;border-radius:999px;background:rgba(0,0,0,.6)}
+.thumbs button{
+  position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;background:none;cursor:pointer;padding:0;
+  display:grid;place-items:center;
+}
+.thumbs button span{width:26px;height:26px;border-radius:50%;background:rgba(6,16,31,.85);border:1px solid rgba(255,255,255,.4);color:#fff;display:grid;place-items:center;font-size:1rem;line-height:1}
+.thumbs button:focus-visible span{outline:3px solid #fff;outline-offset:2px}
+.added{margin:.85rem 0 0;font-weight:700;color:var(--ice);min-height:1.5em}
+.tip{display:flex;gap:.6rem;align-items:flex-start;margin-top:1rem;padding:.85rem 1rem;border-radius:14px;background:rgba(190,230,255,.06);border:1px solid var(--line);color:var(--muted);font-size:.98rem}
+.tip svg{flex:none;width:20px;height:20px;margin-top:.15rem;stroke:var(--ice)}
+
+/* Review */
+.review-list{list-style:none;padding:0;margin:1rem 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.review-list li{display:flex;justify-content:space-between;gap:1rem;padding:.85rem 1rem;background:rgba(0,10,25,.45)}
+.review-list li + li{border-top:1px solid var(--line)}
+.review-list span{color:var(--muted)}
+.review-list b{text-align:right;overflow-wrap:anywhere}
+.edit-link{background:none;border:0;color:#fff;text-decoration:underline;font:inherit;font-weight:600;cursor:pointer;min-height:44px;padding:0 .25rem}
+
+/* Done */
+.done{text-align:center;padding:1rem 0 .5rem}
+.done .ring{width:86px;height:86px;margin:0 auto 1rem;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,#3d8bff,var(--blue));box-shadow:0 0 0 10px rgba(95,180,255,.12),0 18px 40px -14px rgba(80,170,255,.9);animation:pop .5s cubic-bezier(.3,1.5,.5,1)}
+.done .ring svg{width:42px;height:42px}
+.done .ring path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .5s .25s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.done p{color:var(--muted)}
+/* Weather-based salting tip, shown right where they choose salting */
+.salt-tip{display:flex;gap:.8rem;align-items:flex-start;margin:.2rem 0 .9rem;padding:.95rem 1rem;border-radius:16px;
+  background:linear-gradient(135deg,rgba(21,101,216,.5),rgba(3,12,38,.45));border:1px solid rgba(159,220,255,.55);animation:pop .4s cubic-bezier(.3,1.5,.5,1)}
+.salt-tip .ai{flex:none;font-size:1.5rem;line-height:1.2}
+.salt-tip strong{display:block;font-size:1.02rem}
+.salt-tip p{margin:.2rem 0 0;color:rgba(255,255,255,.85);font-size:.98rem}
+.salt-tip .btn{margin-top:.7rem;width:auto}
+#saltNudge{margin-top:1rem}
+/* Ways to pay */
+.pay-box{margin:1.5rem 0 1.25rem;text-align:left}
+.pay-note{font-weight:700;color:#fff!important;margin:0 0 .6rem}
+.pay-ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;max-width:30rem}
+.pay-btn{display:flex;align-items:center;gap:.7rem;min-height:60px;padding:.6rem .85rem;border-radius:16px;text-decoration:none;font-weight:700;
+  background:rgba(0,10,25,.5);border:1px solid rgba(190,230,255,.28);transition:border-color .2s ease,transform .2s ease,background-color .2s ease}
+.pay-btn:hover{border-color:#dff3ff;background:rgba(190,230,255,.08)}
+.pay-btn:active{transform:scale(.97)}
+.pay-btn .pm{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:1.05rem}
+.pay-btn > span:last-child{white-space:nowrap;min-width:0}
+.book .pay-btn{padding:.6rem .65rem;gap:.55rem}
+.pay-btn.zelle{grid-column:1/-1;font:inherit;font-weight:700;color:inherit;cursor:pointer;text-align:left;width:100%}
+.pay-btn .copied{margin-left:auto;font-style:normal;font-size:.85rem;font-weight:600;color:var(--ice)}
+.pay-btn small{display:block;font-weight:500;color:var(--muted);font-size:.85rem}
+.alt-send{margin-top:1rem;text-align:center;color:var(--muted);font-size:.98rem}
+.alt-send a{display:inline-block;padding:.7rem .2rem;margin:-.7rem 0;color:#fff;font-weight:700}
+
+/* ---------- Footer ---------- */
+footer{padding:3rem 0 2rem;border-top:1px solid var(--line);margin-top:2rem}
+footer .wrap{display:grid;gap:.5rem}
+footer .big-phone{font-size:clamp(1.8rem,7vw,2.6rem);font-weight:900;text-decoration:none;letter-spacing:-.02em}
+footer p{color:var(--muted);margin:0}
+
+/* ---------- Sticky Call / Text bar (always one tap away) ---------- */
+.callbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  padding:.65rem max(1rem,env(safe-area-inset-left)) calc(.65rem + env(safe-area-inset-bottom));
+  background:rgba(6,16,31,.8);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);
+  border-top:1px solid var(--line);
+}
+.callbar .inner{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:.5rem;max-width:640px;margin:0 auto}
+.callbar .btn{min-height:54px;padding:.5rem .6rem;font-size:1rem}
+
+/* ---------- Scroll reveal (only when JS is on) ---------- */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal.d1{transition-delay:.08s}.js .reveal.d2{transition-delay:.16s}.js .reveal.d3{transition-delay:.24s}
+
+/* ---------- Less motion for people who ask for it ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .snow,.snow-page,.drip{display:none}
+  *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
+  .js .reveal{opacity:1;transform:none}
+}
+/* Browsers without frosted-glass support: solid dark panels so text stays readable */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .glass,.callbar,header.top{background:var(--glass-strong)}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#book">Skip to the quote form</a>
+<div class="snow-page" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="S Snow Removal CT, back to top">
+      <span class="logo-mark" aria-hidden="true">S</span>
+      <span>Snow Removal <small>CT</small></span>
+    </a>
+    <a class="btn btn-blue top-call" href="tel:+12036067553">Call 203-606-7553</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- 1. HERO + SHABBAT GUARANTEE -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="snow" aria-hidden="true"></div>
+  <!-- Poster-style opening: giant word behind a snowy scene, spec-sheet details in the corners (all art, no photos) -->
+  <div class="poster" aria-hidden="true">
+    <div class="p-sky"></div>
+    <div class="p-word" id="pWord">
+      <svg viewBox="0 0 1000 560" focusable="false">
+        <defs>
+          <linearGradient id="gWord" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#a4b8d1" stop-opacity=".5"/>
+            <stop offset=".55" stop-color="#e6d8bd" stop-opacity=".82"/>
+            <stop offset="1" stop-color="#fbf2df" stop-opacity=".95"/>
+          </linearGradient>
+        </defs>
+        <text x="0" y="540" textLength="1000" lengthAdjust="spacingAndGlyphs" fill="url(#gWord)"
+              font-family="Oswald,'Arial Narrow','Helvetica Neue',Impact,sans-serif" font-weight="600" font-size="740">CLEARED</text>
+      </svg>
+    </div>
+    <div class="p-land" id="pLand">
+      <svg viewBox="-300 0 1800 700" preserveAspectRatio="xMidYMax slice" focusable="false">
+        <defs>
+          <linearGradient id="gShade" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a6284"/><stop offset=".5" stop-color="#2f4462"/><stop offset="1" stop-color="#1f3048"/></linearGradient>
+          <linearGradient id="gLit" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#fff4de"/><stop offset=".35" stop-color="#e7c895"/><stop offset=".75" stop-color="#8e9db0"/><stop offset="1" stop-color="#5f7491"/></linearGradient>
+          <linearGradient id="gLit2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe7d8"/><stop offset=".5" stop-color="#b9c4d2"/><stop offset="1" stop-color="#7d90aa"/></linearGradient>
+          <linearGradient id="gHillB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f95b2"/><stop offset="1" stop-color="#4e6586"/></linearGradient>
+          <linearGradient id="gHillF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9bcd3"/><stop offset="1" stop-color="#5d7595"/></linearGradient>
+          <linearGradient id="gBank" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dbe6f2"/><stop offset="1" stop-color="#7f96b4"/></linearGradient>
+          <radialGradient id="gMist"><stop offset="0" stop-color="#e9f1fa" stop-opacity=".6"/><stop offset="1" stop-color="#e9f1fa" stop-opacity="0"/></radialGradient>
+          <radialGradient id="gMistW"><stop offset="0" stop-color="#fbe9cc" stop-opacity=".55"/><stop offset="1" stop-color="#fbe9cc" stop-opacity="0"/></radialGradient>
+          <radialGradient id="gWarm"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
+          <symbol id="pine" viewBox="0 0 40 100"><path d="M20 0 28 22h-4l9 23h-6l11 27H23v10h-6V72H2l11-27H7l9-23h-4z" fill="#14233a"/><path d="M20 0l3.5 9.5L20 8zM24 22l4 9-5-3zM27 45l5 10-6-4z" fill="#dfe9f4" opacity=".55"/></symbol>
+        </defs>
+
+        <!-- big peak: shadow side, then the sunlit face -->
+        <path d="M150 600 260 505 330 450 372 418 405 380 432 352 455 318 478 300 500 262 522 240 540 205 558 180 572 150 588 118 600 90 614 108 628 126 646 140 664 170 690 196 708 228 736 256 770 290 800 316 836 352 880 392 930 440 990 500 1060 560 1110 600z" fill="url(#gShade)"/>
+        <path d="M600 90 614 108 628 126 646 140 664 170 690 196 708 228 736 256 770 290 800 316 836 352 880 392 930 440 990 500 1060 560H760L700 520 672 470 650 430 640 380 622 340 630 300 612 262 618 222 604 186 610 150 598 120z" fill="url(#gLit)"/>
+        <path d="M664 170 650 230 668 290 660 240zM736 256 712 330 730 400 726 330zM836 352 800 420 820 480 818 420zM930 440 890 500 905 540 908 495z" fill="#8a7458" opacity=".22"/>
+        <path d="M588 118 566 190 548 232 572 180zM558 180 520 270 500 320 530 262zM522 240 470 350 460 390 492 330zM478 300 420 410 430 420 470 345zM640 380 590 470 600 480 630 420z" fill="#d6e2ef" opacity=".26"/>
+        <!-- front-left peak -->
+        <path d="M230 620 300 540 345 480 382 436 410 398 428 370 442 350 456 368 472 392 500 420 528 456 560 492 600 540 660 620z" fill="#33486a"/>
+        <path d="M442 350 456 368 472 392 500 420 528 456 560 492 600 540 660 620H540L500 560 480 500 466 440 456 400z" fill="url(#gLit2)"/>
+        <path d="M428 370 400 430 392 470 412 425zM382 436 350 500 356 510 376 470z" fill="#d6e2ef" opacity=".25"/>
+
+        <!-- clouds and mist drifting through -->
+        <g class="mist m1">
+          <ellipse cx="470" cy="300" rx="190" ry="40" fill="url(#gMistW)"/>
+          <ellipse cx="760" cy="330" rx="230" ry="45" fill="url(#gMistW)"/>
+          <ellipse cx="380" cy="470" rx="420" ry="70" fill="url(#gMist)"/>
+        </g>
+
+        <!-- back hills and tree line -->
+        <path d="M-300 540C-100 505 0 530 120 515 300 470 420 500 600 505 760 510 840 470 1000 480 1150 490 1300 470 1500 490V700H-300z" fill="url(#gHillB)"/>
+        <g>
+          <use href="#pine" x="40" y="440" width="30" height="75"/><use href="#pine" x="80" y="460" width="22" height="55"/>
+          <use href="#pine" x="130" y="450" width="28" height="68"/><use href="#pine" x="300" y="455" width="26" height="62"/>
+          <use href="#pine" x="335" y="470" width="20" height="48"/><use href="#pine" x="940" y="430" width="30" height="72"/>
+          <use href="#pine" x="975" y="450" width="22" height="54"/><use href="#pine" x="1010" y="438" width="28" height="66"/>
+          <use href="#pine" x="1090" y="430" width="30" height="72"/><use href="#pine" x="1130" y="448" width="22" height="55"/>
+          <use href="#pine" x="-250" y="455" width="28" height="68"/><use href="#pine" x="-205" y="470" width="20" height="50"/><use href="#pine" x="-120" y="460" width="26" height="62"/>
+          <use href="#pine" x="1250" y="440" width="28" height="70"/><use href="#pine" x="1320" y="452" width="22" height="56"/><use href="#pine" x="1410" y="445" width="28" height="66"/>
+        </g>
+        <g class="mist m2"><ellipse cx="820" cy="505" rx="420" ry="55" fill="url(#gMist)"/></g>
+
+        <!-- front hill with a house, lights on, driveway already plowed -->
+        <path d="M-300 610C-100 580 100 590 300 595 460 600 600 590 700 572 760 560 820 544 900 544 1050 546 1300 572 1500 580V700H-300z" fill="url(#gHillF)"/>
+        <g transform="translate(-40 0)">
+        <ellipse cx="806" cy="556" rx="95" ry="12" fill="#a3b7cf"/>
+        <circle cx="806" cy="525" r="90" fill="url(#gWarm)"/>
+        <use href="#pine" x="720" y="470" width="30" height="80"/><use href="#pine" x="868" y="478" width="26" height="70"/>
+        <rect x="826" y="474" width="9" height="22" fill="#1b2b41"/><rect x="824" y="471" width="13" height="5" rx="2" fill="#eef4fb"/>
+        <rect x="770" y="505" width="72" height="46" fill="#1c2c42"/>
+        <path d="M758 508l48-36 48 36z" fill="#243752"/>
+        <path d="M756 509l50-38 50 38-9 2-41-31-41 31z" fill="#eef4fb"/>
+        <rect x="779" y="517" width="13" height="13" rx="1.5" fill="#ffd27f"/><rect x="820" y="517" width="13" height="13" rx="1.5" fill="#ffd27f"/>
+        <rect x="800" y="528" width="12" height="23" fill="#122033"/>
+
+        <path d="M796 551h20c-20 50-110 95-170 149H470c90-60 250-100 326-149z" fill="#40556f"/>
+        <path d="M796 551c-76 49-236 89-326 149M816 551c-20 50-110 95-170 149" fill="none" stroke="#edf3fa" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+        <path d="M802 556c-60 45-190 90-280 144M810 556c-30 50-130 95-205 144" fill="none" stroke="#8ea3bd" stroke-width="2" opacity=".5"/>
+        </g>
+
+        <!-- snowbanks in front -->
+        <path d="M-300 640C-100 620 140 608 300 630 380 645 400 670 430 700H-300z" fill="url(#gBank)"/>
+        <path d="M606 700C726 630 926 615 1160 622 1300 626 1400 630 1500 636V700z" fill="url(#gBank)"/>
+      </svg>
+    </div>
+    <div class="p-fade"></div>
+
+    <div class="p-lab p-top">
+      <svg viewBox="0 0 12 10" width="12" height="10"><path d="M6 1l5 8H1z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+      <span>Residential snow removal</span>
+      <i class="p-rule"></i>
+      <span>Family owned &middot; Connecticut</span>
+    </div>
+    <div class="p-lab p-tl"><b>Friday</b>Cleared before<br>Shabbat</div>
+    <div class="p-lab p-tr"><b>Sunday</b>Early<br>plowing</div>
+    <div class="p-lab p-l1"><b>Fleet</b>Plow trucks<br>Bobcat &middot; 4 salters</div>
+    <div class="p-lab p-l2"><b>Crew</b>15+ strong</div>
+    <div class="p-lab p-r1">41.40&deg; N<br>72.90&deg; W
+      <svg viewBox="0 0 20 20" width="18" height="18" class="p-cross"><circle cx="10" cy="10" r="4" fill="none" stroke="currentColor"/><path d="M10 0v6M10 14v6M0 10h6M14 10h6" stroke="currentColor"/></svg></div>
+    <div class="p-lab p-r2" id="pNow" hidden><b>Now &middot; Hamden</b><span id="pTemp"></span></div>
+    <div class="p-lab p-tag">Plowed &middot; Shoveled &middot; Salted</div>
+    <div class="p-lab p-bl">Hamden &middot; North Haven</div>
+    <div class="p-lab p-br">New Haven &middot; Cheshire</div>
+  </div>
+  <div class="wrap">
+    <div class="chips reveal">
+      <span class="badge"><i aria-hidden="true"></i> Booking now for this winter</span>
+      <span class="badge">Family owned by two brothers</span>
+    </div>
+    <h1 id="hero-title" class="reveal d1">Cleared before <em>Shabbat.</em> Guaranteed.</h1>
+    <p class="lead reveal d2">Residential snow removal for Hamden, North Haven, New Haven and Cheshire. Snap a photo, get your price.</p>
+    <div class="hero-ctas reveal d2">
+      <a class="btn btn-blue" href="#book">Get my price</a>
+      <a class="btn btn-ghost" href="#weather">Check the forecast</a>
+    </div>
+    <div class="guarantee glass reveal d3">
+      <div class="guarantee-row">
+        <span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <div><strong>Friday: done before evening</strong><span>Driveway and walkway cleared before Shabbat begins.</span></div>
+      </div>
+      <div class="guarantee-row">
+        <span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <div><strong>Sunday: early plowing</strong><span>Snow that falls over Shabbat is cleared first thing Sunday.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WEATHER: helps customers decide if they need salting -->
+<section id="weather" aria-labelledby="wx-title" style="padding-top:2rem">
+  <div class="wrap">
+    <span class="eyebrow reveal">Storm watch</span>
+    <h2 id="wx-title" class="reveal">Your local forecast</h2>
+    <p class="lead reveal">See what's coming and whether you'll want salting.</p>
+
+    <div class="wx reveal" id="wxCard">
+      <div class="wx-hero">
+        <div class="wx-stars" aria-hidden="true"></div>
+        <svg class="wx-hills" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 70 C60 40 110 55 160 62 C220 70 260 38 320 44 C360 48 385 58 400 62 L400 120 L0 120 Z" fill="#cfe8ff" fill-opacity=".18"/>
+          <path d="M0 92 C70 70 130 84 200 86 C270 88 320 70 400 78 L400 120 L0 120 Z" fill="#e8f6ff" fill-opacity=".28"/>
+        </svg>
+        <div class="fg">
+          <div class="wx-city">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            Hamden
+          </div>
+          <p class="wx-area">Also serving <span style="white-space:nowrap">North Haven</span>, <span style="white-space:nowrap">New Haven</span> &amp; Cheshire. Nearby? <a href="tel:+12036067553">Give us a call</a>.</p>
+          <div id="wxNow" aria-live="polite" aria-busy="true">
+            <div class="skel" style="height:96px;width:170px;margin:1rem 0 .6rem"></div>
+            <div class="skel" style="height:26px;width:110px;margin-bottom:2rem"></div>
+            <div class="skel" style="height:20px;width:200px"></div>
+          </div>
+        </div>
+      </div>
+      <div id="wxBody"></div>
+      <p class="wx-note">Live forecast for the Hamden and New Haven area, by Open-Meteo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2. WHAT'S INCLUDED -->
+<section aria-labelledby="inc-title">
+  <div class="wrap">
+    <span class="eyebrow reveal">What you get</span>
+    <h2 id="inc-title" class="reveal">Every visit includes</h2>
+    <ol class="rows">
+      <li class="row reveal">
+        <span class="num n1" aria-hidden="true">01</span>
+        <div class="txt"><h3>Driveway plowing</h3><p>Your whole driveway plowed edge to edge, so you can get in and out. Cleared before Shabbat, with early plowing on Sunday.</p></div>
+      </li>
+      <li class="row reveal">
+        <span class="num n2" aria-hidden="true">02</span>
+        <div class="txt"><h3>Walkways and entrances</h3><p>Paths, steps and front doors shoveled clear, so nobody slips on the way in.</p></div>
+      </li>
+      <li class="row reveal">
+        <span class="num n3" aria-hidden="true">03</span>
+        <div class="txt"><h3>Salting and de-icing</h3><p>Added when you ask for salting. It keeps your driveway and steps from refreezing overnight.</p></div>
+      </li>
+      <li class="row reveal">
+        <span class="num n4" aria-hidden="true">04</span>
+        <div class="txt"><h3>Call or text to schedule</h3><p>A real person answers, even in the middle of a storm. Call or text 203-606-7553.</p></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 3. PROOF: FLEET, CREW, REVIEWS -->
+<section aria-labelledby="proof-title">
+  <div class="wrap">
+    <span class="eyebrow reveal">Ready for the big ones</span>
+    <h2 id="proof-title" class="reveal">A real fleet. A real crew.</h2>
+    <p class="lead reveal">Family owned and run by two brothers, with a crew of 15+ behind them.</p>
+    <div class="stats">
+      <div class="stat glass reveal"><b><span data-count="4">4</span></b><span>Salters</span></div>
+      <div class="stat glass reveal d1"><b class="word">Bobcat</b><span>Skid steer</span></div>
+      <div class="stat glass reveal d2"><b class="word">Multiple</b><span>Plow trucks</span></div>
+      <div class="stat glass reveal d3"><b><span data-count="15">15</span>+</b><span>Crew members</span></div>
+    </div>
+
+    <!-- REAL STORM CLIPS: add more by copying one <figure> and pointing it at the new files in media/ -->
+    <h3 class="reveal" style="margin-top:2.5rem">From the last ice storm</h3>
+    <div class="clips">
+      <figure class="clip reveal"><video muted loop playsinline preload="none" poster="media/storm1.webp" data-src="media/storm1.mp4" aria-label="Short clip: branches coated in ice"></video><figcaption>Every branch coated in ice</figcaption></figure>
+    </div>
+
+    <!-- FLEET PHOTOS: add more by copying one <figure>; keep photos ~960px wide .webp in media/ -->
+    <h3 class="reveal" style="margin-top:2rem">Meet the fleet and the crew</h3>
+    <div class="fleet">
+      <figure class="fp big reveal"><img src="media/crew-plows-snow.webp" width="1000" height="750" loading="lazy" decoding="async" alt="Three trucks with red plows in a snowy lot, two crew members leaning on the middle plow"></figure>
+      <figure class="fp reveal d1"><img src="media/brothers-plow.webp" width="800" height="603" loading="lazy" decoding="async" alt="Two crew members standing on a red plow blade in a freshly plowed lot in Hamden, trucks beside them"></figure>
+      <figure class="fp reveal d1"><img src="media/fleet-plow-front.webp" width="960" height="714" loading="lazy" decoding="async" alt="Plow truck at night with a red Western plow and glowing plow markers"></figure>
+      <figure class="fp reveal"><img src="media/crew-night.webp" width="960" height="720" loading="lazy" decoding="async" alt="Crew member sitting on the plow blade of a pickup truck at night, headlights on"></figure>
+      <figure class="fp reveal d1"><img src="media/fleet-plow-night.webp" width="960" height="714" loading="lazy" decoding="async" alt="Red plow truck with amber cab lights parked on a street at night"></figure>
+      <figure class="fp reveal d2"><img src="media/fleet-plow-day.webp" width="960" height="714" loading="lazy" decoding="async" alt="Silver pickup with a red plow blade attached"></figure>
+      <figure class="fp reveal"><img src="media/fleet-trucks.webp" width="960" height="714" loading="lazy" decoding="async" alt="Two heavy-duty pickup trucks, a GMC and a Ford, parked side by side"></figure>
+      <figure class="fp reveal d1"><img src="media/fleet-ram-trailer.webp" width="960" height="714" loading="lazy" decoding="async" alt="Red Ram pickup towing a red utility trailer"></figure>
+      <figure class="fp reveal d1"><img src="media/fleet-gmc-plow.webp" width="960" height="1260" loading="lazy" decoding="async" alt="Silver GMC pickup with a red plow blade mounted on the front"></figure>
+      <figure class="fp reveal d2"><img src="media/fleet-rams.webp" width="960" height="1280" loading="lazy" decoding="async" alt="Two red Ram pickup trucks parked side by side"></figure>
+    </div>
+    </div>
+
+    <h3 class="reveal" style="margin-top:2.5rem">What customers say</h3>
+    <!-- PLACEHOLDER REVIEWS: replace with real customer reviews (with their permission). -->
+    <div class="reviews">
+      <figure class="review glass reveal">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote><p>Customer review goes here.</p></blockquote>
+        <figcaption><cite>Customer name, Town</cite></figcaption>
+      </figure>
+      <figure class="review glass reveal d1">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote><p>Customer review goes here.</p></blockquote>
+        <figcaption><cite>Customer name, Town</cite></figcaption>
+      </figure>
+      <figure class="review glass reveal d2">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote><p>Customer review goes here.</p></blockquote>
+        <figcaption><cite>Customer name, Town</cite></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 4. PHOTO QUOTE (step by step) -->
+<section id="book" aria-labelledby="book-title">
+  <div class="wrap">
+    <span class="eyebrow reveal">Free quote &middot; about a minute</span>
+    <h2 id="book-title" class="reveal">Show us. We'll price it.</h2>
+    <p class="lead reveal">Tap what needs clearing, snap a few photos, and we'll text you your price.</p>
+
+    <form class="book glass reveal" id="bookForm" novalidate>
+      <!-- Animated icicles hanging from the top-right of the box -->
+      <svg class="icicles" viewBox="0 0 150 56" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="ice" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+            <stop offset=".55" stop-color="#bfe6ff" stop-opacity=".85"/>
+            <stop offset="1" stop-color="#7cc8ff" stop-opacity=".55"/>
+          </linearGradient>
+        </defs>
+        <path class="icicle" d="M8 0 L20 0 L14 30 Z" fill="url(#ice)"/>
+        <path class="icicle" d="M22 0 L30 0 L26 18 Z" fill="url(#ice)"/>
+        <path class="icicle" d="M33 0 L49 0 L41 48 Z" fill="url(#ice)"/>
+        <path class="icicle" d="M52 0 L60 0 L56 22 Z" fill="url(#ice)"/>
+        <path class="icicle" d="M63 0 L77 0 L70 38 Z" fill="url(#ice)"/>
+        <path class="icicle" d="M80 0 L88 0 L84 15 Z" fill="url(#ice)"/>
+        <path class="icicle" d="M91 0 L105 0 L98 42 Z" fill="url(#ice)"/>
+        <path class="icicle" d="M108 0 L116 0 L112 24 Z" fill="url(#ice)"/>
+        <path class="icicle" d="M119 0 L131 0 L125 33 Z" fill="url(#ice)"/>
+        <path class="icicle" d="M134 0 L142 0 L138 16 Z" fill="url(#ice)"/>
+        <!-- shine streaks -->
+        <path class="glint" d="M38 3 L40 30" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+        <path class="glint" d="M95 3 L97 26" stroke="#fff" stroke-width="1.5" stroke-linecap="round" style="animation-delay:-2s"/>
+        <!-- water drops falling off the tips -->
+        <circle class="drip" cx="41" cy="50" r="2" fill="#dff3ff"/>
+        <circle class="drip d2" cx="98" cy="44" r="1.8" fill="#dff3ff"/>
+        <circle class="drip d3" cx="70" cy="40" r="1.6" fill="#dff3ff"/>
+      </svg>
+
+      <div class="q-progress" aria-hidden="true">
+        <div class="q-bar"><i id="qBar"></i></div>
+        <span class="q-count" id="qCount">Step 1 of 4</span>
+      </div>
+
+      <!-- STEP 1: what needs clearing -->
+      <div class="q-step" id="step1" data-step="1">
+        <fieldset id="areas-set" aria-describedby="areas-hint areas-err">
+          <legend class="sr">What needs clearing?</legend>
+          <h3 aria-hidden="true">What needs clearing?</h3>
+          <p class="hint" id="areas-hint">Tap everything you want done.<span class="sr"> Step 1 of 4.</span></p>
+          <div class="tiles">
+            <label class="tile"><input type="checkbox" name="areas" value="Driveway"><span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3 5 21M15 3l4 18M12 5v2M12 11v2M12 17v2"/></svg>Driveway</span></label>
+            <label class="tile"><input type="checkbox" name="areas" value="Parking spot"><span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3"/></svg>Parking spot</span></label>
+            <label class="tile"><input type="checkbox" name="areas" value="Sidewalk"><span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18M3 16h18M8 8v8M16 8v8"/></svg>Sidewalk</span></label>
+            <label class="tile"><input type="checkbox" name="areas" value="Walkway"><span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V11l9-7 9 7v10"/><path d="M11 21c0-3 2-4 2-7"/></svg>Walkway</span></label>
+            <label class="tile"><input type="checkbox" name="areas" value="Steps"><span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h5v-5h5v-5h5V5h3"/></svg>Steps</span></label>
+            <label class="tile"><input type="checkbox" name="areas" value="Porch / deck"><span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10 12 4l10 6M4 10v10M20 10v10M4 14h16M8 14v6M12 14v6M16 14v6"/></svg>Porch / deck</span></label>
+            <label class="tile"><input type="checkbox" name="areas" value="Something else"><span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Something else</span></label>
+          </div>
+          <p class="error" id="areas-err" role="alert"></p>
+        </fieldset>
+        <div class="q-nav single"><button class="btn btn-blue" type="button" data-next>Next</button></div>
+      </div>
+
+      <!-- STEP 2: photos / videos -->
+      <div class="q-step" id="step2" data-step="2" hidden>
+        <h3 tabindex="-1">Snap a few photos</h3>
+        <p class="hint" id="photo-hint">Photos or a short video of each spot.<span class="sr"> Step 2 of 4.</span></p>
+        <label class="drop" for="media">
+          <span class="cam" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></svg></span>
+          <strong>Take or choose photos</strong>
+          <small>Videos work too</small>
+          <input type="file" id="media" accept="image/*,video/*" multiple aria-describedby="photo-hint">
+        </label>
+        <ul class="thumbs" id="thumbs" aria-label="Photos you added"></ul>
+        <p class="added" id="added" aria-live="polite"></p>
+        <div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Tip: stand at the end of the driveway so we can see the whole thing.</span></div>
+        <div class="q-nav"><button class="btn btn-ghost" type="button" data-back>Back</button><button class="btn btn-blue" type="button" data-next id="photoNext">Skip for now</button></div>
+      </div>
+
+      <!-- STEP 3: contact details -->
+      <div class="q-step" id="step3" data-step="3" hidden>
+        <h3 tabindex="-1">Where should we come?</h3>
+        <p class="hint">So we can text you your price.<span class="sr"> Step 3 of 4.</span></p>
+        <div class="field">
+          <label for="name">Your name</label>
+          <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-err">
+          <p class="error" id="name-err" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="address">Home address</label>
+          <span class="hint" id="address-hint">Street, town. Example: 12 Maple St, Hamden</span>
+          <input type="text" id="address" name="address" autocomplete="street-address" aria-describedby="address-hint address-err">
+          <p class="error" id="address-err" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="phone">Mobile phone</label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="203-555-0123" aria-describedby="phone-err">
+          <p class="error" id="phone-err" role="alert"></p>
+        </div>
+        <fieldset class="field" id="salt-set" aria-describedby="salt-hint salt-err">
+          <legend>Salting / de-icing too?</legend>
+          <span class="hint" id="salt-hint">We'll include it in your quote.</span>
+          <div class="salt-tip" id="saltTip" role="note" hidden></div>
+          <div class="choices two">
+            <label class="choice"><input type="radio" name="salt" value="Yes"><span>Yes please</span></label>
+            <label class="choice"><input type="radio" name="salt" value="No"><span>No thanks</span></label>
+          </div>
+          <p class="error" id="salt-err" role="alert"></p>
+        </fieldset>
+        <div class="q-nav"><button class="btn btn-ghost" type="button" data-back>Back</button><button class="btn btn-blue" type="button" data-next>Next</button></div>
+      </div>
+
+      <!-- STEP 4: review and send -->
+      <div class="q-step" id="step4" data-step="4" hidden>
+        <h3 tabindex="-1">Look good?</h3>
+        <p class="hint"><span class="sr">Step 4 of 4. </span><button type="button" class="edit-link" data-goto="1">Change something</button></p>
+        <ul class="review-list" id="reviewList"></ul>
+        <div class="salt-tip" id="saltNudge" role="note" hidden></div>
+        <div class="q-nav"><button class="btn btn-ghost" type="button" data-back>Back</button><button class="btn btn-blue" type="submit" id="sendBtn">Send for my price</button></div>
+        <p class="form-note" id="sendNote"></p>
+      </div>
+
+      <!-- DONE -->
+      <div class="q-step done" id="step5" hidden>
+        <div class="ring" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <h3 tabindex="-1" id="doneTitle">Almost done!</h3>
+        <p id="doneText"></p>
+        <div class="pay-box">
+          <p class="pay-note">Once you get your price, pay your way:</p>
+          <div class="pay-ways">
+          <button type="button" class="pay-btn zelle" data-copy="203-606-7553" aria-label="Zelle: 203-606-7553. Tap to copy the number"><span class="pm" style="background:#6d1ed4" aria-hidden="true">Z</span><span>Zelle<small>203-606-7553</small></span><em class="copied" aria-hidden="true">Tap to copy</em></button>
+          <a class="pay-btn" href="https://cash.app/$S1MR1" target="_blank" rel="noopener"><span class="pm" style="background:#00c244" aria-hidden="true">$</span><span>Cash App<small>$S1MR1</small></span></a>
+          <a class="pay-btn" href="https://venmo.com/u/s1mri" target="_blank" rel="noopener"><span class="pm" style="background:#008cff" aria-hidden="true">V</span><span>Venmo<small>@s1mri</small></span></a>
+        </div>
+        </div>
+        <button class="btn btn-ghost" type="button" id="startOver">Start a new quote</button>
+      </div>
+
+      <p class="alt-send">Easier to text? Send photos straight to <a href="sms:+12036067553">203-606-7553</a></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- 5. FOOTER -->
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true">S</span><span>S Snow Removal <small>CT</small></span></a>
+    <a class="big-phone" href="tel:+12036067553">203-606-7553</a>
+    <p>Family owned and run by two brothers.</p>
+    <p>Serving Connecticut. Residential snow removal only.</p>
+    <p>Call or text any time during a storm.</p>
+    <p style="margin-top:1rem">Pay your way:</p>
+    <div class="pay-ways">
+          <button type="button" class="pay-btn zelle" data-copy="203-606-7553" aria-label="Zelle: 203-606-7553. Tap to copy the number"><span class="pm" style="background:#6d1ed4" aria-hidden="true">Z</span><span>Zelle<small>203-606-7553</small></span><em class="copied" aria-hidden="true">Tap to copy</em></button>
+      <a class="pay-btn" href="https://cash.app/$S1MR1" target="_blank" rel="noopener"><span class="pm" style="background:#00c244" aria-hidden="true">$</span><span>Cash App<small>$S1MR1</small></span></a>
+      <a class="pay-btn" href="https://venmo.com/u/s1mri" target="_blank" rel="noopener"><span class="pm" style="background:#008cff" aria-hidden="true">V</span><span>Venmo<small>@s1mri</small></span></a>
+    </div>
+    <p style="margin-top:1rem;font-size:.9rem">&copy; <span id="yr">2026</span> S Snow Removal CT</p>
+  </div>
+</footer>
+
+<!-- Sticky Call / Text / Get price: one tap away on every screen -->
+<nav class="callbar" aria-label="Contact">
+  <div class="inner">
+    <a class="btn btn-ghost" href="tel:+12036067553" aria-label="Call 203-606-7553">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call</a>
+    <a class="btn btn-ghost" href="sms:+12036067553" aria-label="Text 203-606-7553">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Text</a>
+    <a class="btn btn-blue" href="#book">Get price</a>
+  </div>
+</nav>
+
+<script>
+(function(){
+  var PHONE = '+12036067553';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* ---------- Snowfall (skipped for reduced motion) ---------- */
+  function makeSnow(box, count, maxSize, maxOpacity){
+    for(var i=0;i<count;i++){
+      var s = document.createElement('span');
+      var size = (Math.random()*maxSize+1.5).toFixed(1);
+      s.style.width = s.style.height = size+'px';
+      s.style.left = (Math.random()*100)+'%';
+      s.style.animationDuration = (Math.random()*9+8).toFixed(1)+'s';
+      s.style.animationDelay = (-Math.random()*17).toFixed(1)+'s';
+      s.style.setProperty('--drift', (Math.random()*90-45).toFixed(0)+'px');
+      s.style.setProperty('--o', (Math.random()*maxOpacity+.25).toFixed(2));
+      box.appendChild(s);
+    }
+  }
+  if(!reduce){
+    var small = window.innerWidth < 600;
+    makeSnow(document.querySelector('.snow'), small?30:55, 4, .55);       /* busier in the hero */
+    makeSnow(document.querySelector('.snow-page'), small?18:32, 3, .35);  /* light snow everywhere */
+  }
+
+  /* Zelle has no payment link, so tapping it copies the number */
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var label = btn.querySelector('.copied'), num = btn.getAttribute('data-copy');
+      var done = function(){ label.textContent = '✓ Copied'; setTimeout(function(){ label.textContent = 'Tap to copy'; }, 2500); };
+      if(navigator.clipboard){ navigator.clipboard.writeText(num).then(done, function(){ label.textContent = num; }); }
+      else { label.textContent = num; }
+    });
+  });
+
+  /* ---------- Poster: gentle depth as you scroll (transform only) ---------- */
+  if(!reduce){
+    var pWord = document.getElementById('pWord'), pLand = document.getElementById('pLand'), ticking = false;
+    window.addEventListener('scroll', function(){
+      if(ticking) return; ticking = true;
+      requestAnimationFrame(function(){
+        var y = Math.min(window.scrollY, 900);
+        pWord.style.transform = 'translate3d(0,'+(y*0.35).toFixed(1)+'px,0)';
+        pLand.style.transform = 'translate3d(0,'+(y*0.12).toFixed(1)+'px,0)';
+        ticking = false;
+      });
+    }, {passive:true});
+  }
+
+  /* ---------- Fade/slide in on scroll + count up fleet numbers ---------- */
+  function countUp(el){
+    var end = +el.dataset.count, t0 = null;
+    function step(t){ if(!t0) t0=t; var p=Math.min((t-t0)/900,1); el.textContent=Math.round(end*p); if(p<1) requestAnimationFrame(step); }
+    if(!reduce) requestAnimationFrame(step);
+  }
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          e.target.classList.add('in');
+          e.target.querySelectorAll('[data-count]').forEach(countUp);
+          io.unobserve(e.target);
+        }
+      });
+    },{threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ---------- Booking form helpers (used by the weather too) ---------- */
+  var form = document.getElementById('bookForm');
+  var saltAdvice = null; /* filled in by the weather when salting is recommended */
+  function tipHTML(a, btn){
+    return '<span class="ai" aria-hidden="true">'+a.icon+'</span><div><strong>'+a.title+'</strong><p>'+a.text+'</p>'+
+      '<button type="button" class="btn btn-blue btn-sm" data-add-salt>'+btn+'</button></div>';
+  }
+  /* Step 3: the forecast tip sits right next to the salting question */
+  function showSaltTip(){
+    var tip = document.getElementById('saltTip');
+    if(!saltAdvice){ tip.hidden = true; return; }
+    tip.innerHTML = tipHTML(saltAdvice, 'Yes, add salting');
+    tip.hidden = false;
+  }
+  function setErr(id,msg){
+    var el = document.getElementById(id+'-err'); el.textContent = msg; el.classList.add('show');
+    var target = document.getElementById(id) || document.getElementById(id+'-set');
+    target.setAttribute('aria-invalid','true');
+  }
+  function clearErr(id){
+    var el = document.getElementById(id+'-err'); el.textContent=''; el.classList.remove('show');
+    var target = document.getElementById(id) || document.getElementById(id+'-set');
+    target.removeAttribute('aria-invalid');
+  }
+
+  /* ---------- Weather (Open-Meteo: free, no account needed) ---------- */
+  var wxCard = document.getElementById('wxCard');
+  var wxNow = document.getElementById('wxNow');
+  var wxBody = document.getElementById('wxBody');
+  var DROP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2s7 8 7 13a7 7 0 0 1-14 0c0-5 7-13 7-13z" fill="currentColor"/></svg>';
+
+  var CODES = {
+    0:['Clear','☀️'],1:['Mostly clear','🌤️'],2:['Partly cloudy','⛅'],3:['Cloudy','☁️'],
+    45:['Fog','🌫️'],48:['Freezing fog','🌫️'],
+    51:['Light drizzle','🌦️'],53:['Drizzle','🌦️'],55:['Heavy drizzle','🌧️'],
+    56:['Freezing drizzle','🧊'],57:['Freezing drizzle','🧊'],
+    61:['Light rain','🌧️'],63:['Rain','🌧️'],65:['Heavy rain','🌧️'],
+    66:['Freezing rain','🧊'],67:['Freezing rain','🧊'],
+    71:['Light snow','🌨️'],73:['Snow','🌨️'],75:['Heavy snow','❄️'],77:['Snow grains','🌨️'],
+    80:['Rain showers','🌦️'],81:['Rain showers','🌧️'],82:['Heavy showers','🌧️'],
+    85:['Snow showers','🌨️'],86:['Heavy snow showers','❄️'],
+    95:['Thunderstorm','⛈️'],96:['Thunderstorm with hail','⛈️'],99:['Thunderstorm with hail','⛈️']
+  };
+  function code(c){ return CODES[c] || ['Unknown','🌡️']; }
+  /* Night versions: moon instead of sun */
+  function icon(c, isDay){
+    if(!isDay){ if(c<=1) return '🌙'; if(c===2||c===3) return '☁️'; }
+    return code(c)[1];
+  }
+  function inch(n){ return n < 0.1 ? (n>0?'a trace':'0"') : (Math.round(n*10)/10)+'"'; }
+  function dayName(iso,i){ return i===0 ? 'Today' : new Date(iso+'T12:00').toLocaleDateString('en-US',{weekday:'short'}); }
+  /* "in the mid 20s" style wording, like a weather app */
+  function band(n){
+    n = Math.round(n);
+    if(n < 0) return 'below zero';
+    if(n < 10) return 'in the single digits';
+    var r = n % 10, tens = n - r;
+    return 'in the '+(r<4?'low':r<7?'mid':'upper')+' '+tens+'s';
+  }
+
+  /* Decide whether salting is worth it from the next 24 to 48 hours */
+  function advice(d){
+    var h = d.hourly, snow48 = 0, rain48 = 0, ice = false, min24 = 999;
+    for(var i=0;i<h.time.length;i++){
+      snow48 += h.snowfall[i] || 0;
+      rain48 += h.precipitation[i] || 0;
+      if([56,57,66,67].indexOf(h.weather_code[i]) > -1) ice = true;
+      if(i < 24) min24 = Math.min(min24, h.temperature_2m[i]);
+    }
+    min24 = Math.round(min24);
+    if(ice) return {need:true, icon:'🧊', title:'Ice expected: salting strongly recommended', text:'Freezing rain or drizzle is in the forecast. Salting keeps your driveway and steps from turning into a skating rink.'};
+    if(snow48 >= 2) return {need:true, icon:'❄️', title:'Plowable snow on the way', text:'About '+inch(snow48)+' of snow in the next 48 hours. Salting keeps it from refreezing after we plow.'};
+    if(snow48 > 0) return {need:true, icon:'🌨️', title:'Light snow: salting recommended', text:'Light snow ('+inch(snow48)+') is expected. Even a little can get slippery, so salting is a good idea.'};
+    if(min24 <= 32 && rain48 > 0.01) return {need:true, icon:'🧊', title:'Refreeze risk: salting recommended', text:'Wet weather and temps dropping to '+min24+'°F can freeze into black ice overnight.'};
+    if(min24 <= 32) return {need:false, icon:'🥶', title:'Cold but dry', text:'Down to '+min24+'°F with no precipitation expected. Salting is usually only needed if there\'s leftover snow or melt.'};
+    return {need:false, icon:'✅', title:'No salting needed right now', text:'Above freezing with no snow or ice expected in the next two days.'};
+  }
+
+  function render(d){
+    var cur = d.current, h = d.hourly, dy = d.daily;
+    var isDay = !!cur.is_day, c = code(cur.weather_code), a = advice(d);
+    var t = Math.round(cur.temperature_2m);
+    wxCard.classList.toggle('day', isDay);
+
+    /* Summary line, e.g. "Clear. Lows overnight in the mid 20s." */
+    var lo12 = 999, hi12 = -999, snow24 = 0;
+    for(var i=0;i<24 && i<h.time.length;i++){
+      if(i<12){ lo12 = Math.min(lo12,h.temperature_2m[i]); hi12 = Math.max(hi12,h.temperature_2m[i]); }
+      snow24 += h.snowfall[i]||0;
+    }
+    var summary = c[0]+'. '+(isDay ? 'Highs '+band(hi12) : 'Lows overnight '+band(lo12))+'.'+
+      (snow24>0 ? ' About '+inch(snow24)+' of snow in the next 24 hours.' : '');
+
+    wxNow.innerHTML =
+      '<div class="wx-big"><div class="wx-temp">'+t+'°</div><span class="wx-icon" aria-hidden="true">'+icon(cur.weather_code,isDay)+'</span></div>'+
+      '<div class="wx-cond">'+c[0]+'</div>'+
+      '<div class="wx-hilo"><span aria-hidden="true">↑</span><span class="sr">High </span>'+Math.round(dy.temperature_2m_max[0])+'° <span aria-hidden="true">/ ↓</span><span class="sr">, low </span>'+Math.round(dy.temperature_2m_min[0])+'°<br>Feels like '+Math.round(cur.apparent_temperature)+'°</div>'+
+      '<div class="wx-summary">'+summary+'</div>';
+    wxNow.setAttribute('aria-busy','false');
+
+    /* 7-day list */
+    var days = dy.time.map(function(day,i){
+      var sn = dy.snowfall_sum[i];
+      return '<div class="wx-dayrow"><span class="dn">'+dayName(day,i)+(sn>0?'<small>❄ '+inch(sn)+'<span class="sr"> of snow</span></small>':'')+'</span>'+
+        '<span class="pp">'+DROP.replace('<svg','<svg class="wx-drop"')+'<span class="sr">Chance of precipitation </span>'+(dy.precipitation_probability_max[i]||0)+'%</span>'+
+        '<span class="ic" aria-hidden="true">'+icon(dy.weather_code[i],true)+'</span>'+
+        '<span class="ic" aria-hidden="true">'+icon(dy.weather_code[i],false)+'</span>'+
+        '<span class="hl"><span class="sr">'+code(dy.weather_code[i])[0]+'. High </span>'+Math.round(dy.temperature_2m_max[i])+'°<span><span class="sr">, low </span>'+Math.round(dy.temperature_2m_min[i])+'°</span></span></div>';
+    }).join('');
+
+    wxBody.innerHTML =
+      '<div class="wx-panel"><h3>7-day forecast</h3>'+days+'</div>';
+
+    /* Little weather chip at the top of the page */
+    /* Live temperature as a little spec label on the poster */
+    document.getElementById('pTemp').innerHTML = t+'&deg;F'+(a.need?'<span class="p-adv"><br>Salting advised</span>':'');
+    document.getElementById('pNow').hidden = false;
+    saltAdvice = a.need ? a : null;
+    showSaltTip();
+  }
+
+  var LAT = '41.40', LON = '-72.90'; /* Hamden: one forecast covers the service area */
+  function load(){
+    wxNow.setAttribute('aria-busy','true');
+    var url = 'https://api.open-meteo.com/v1/forecast?latitude='+LAT+'&longitude='+LON+
+      '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,is_day'+
+      '&hourly=temperature_2m,snowfall,precipitation,precipitation_probability,weather_code,is_day&forecast_hours=48'+
+      '&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,precipitation_probability_max&forecast_days=7'+
+      '&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FNew_York';
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 12000);
+    fetch(url, ctrl ? {signal:ctrl.signal} : {})
+      .then(function(r){ if(!r.ok) throw new Error('bad response'); return r.json(); })
+      .then(function(d){ clearTimeout(timer); render(d); })
+      .catch(function(){
+        clearTimeout(timer);
+        wxNow.setAttribute('aria-busy','false');
+        /* Backup: the National Weather Service page for the same spot opens in the browser */
+        var nws = 'https://forecast.weather.gov/MapClick.php?lat='+LAT+'&lon='+LON;
+        wxNow.innerHTML = '<p class="wx-msg" style="margin-top:1.5rem">We couldn\'t load the weather right now. This can happen with a weak signal.</p>'+
+          '<div style="display:flex;flex-wrap:wrap;gap:.6rem">'+
+          '<button type="button" class="btn btn-ghost btn-sm" id="wxRetry">Try again</button>'+
+          '<a class="btn btn-ghost btn-sm" href="'+nws+'" target="_blank" rel="noopener">Open forecast on weather.gov</a></div>';
+        document.getElementById('wxRetry').addEventListener('click', load);
+      });
+  }
+  load(); /* Shows the service area's weather right away, nothing to tap */
+
+  /* ---------- Photo quote: 4 easy steps ----------
+     For now the photos are sent from the customer's phone (share sheet or a text).
+     Step 2 of the plan will upload them straight to Simri instead. */
+  var steps = [1,2,3,4,5].map(function(n){ return document.getElementById('step'+n); });
+  var bar = document.getElementById('qBar'), count = document.getElementById('qCount');
+  var progress = document.querySelector('.q-progress');
+  var media = document.getElementById('media'), thumbs = document.getElementById('thumbs');
+  var added = document.getElementById('added'), photoNext = document.getElementById('photoNext');
+  var files = [], current = 1;
+
+  function show(n, focus){
+    current = n;
+    steps.forEach(function(el,i){ el.hidden = (i+1 !== n); });
+    progress.hidden = n > 4;
+    bar.style.transform = 'scaleX('+(Math.min(n,4)/4)+')';
+    count.textContent = 'Step '+Math.min(n,4)+' of 4';
+    if(n === 4) buildReview();
+    if(focus !== false){
+      var h = steps[n-1].querySelector('h3');
+      if(n === 1) h = steps[0].querySelector('input');
+      h.focus({preventScroll:true});
+      var top = form.getBoundingClientRect().top;
+      if(top < 0 || top > window.innerHeight*0.4) form.scrollIntoView({behavior: reduce?'auto':'smooth', block:'start'});
+    }
+  }
+
+  function checkStep(n){
+    var f = form.elements;
+    if(n === 1){
+      clearErr('areas');
+      if(!form.querySelector('input[name=areas]:checked')){
+        setErr('areas','Please tap at least one thing you want cleared.');
+        form.querySelector('input[name=areas]').focus(); return false;
+      }
+    }
+    if(n === 3){
+      var name = f.name.value.trim(), address = f.address.value.trim(), digits = f.phone.value.replace(/\D/g,'');
+      var first = null;
+      ['name','address','phone','salt'].forEach(clearErr);
+      if(!name){ setErr('name','Please type your name.'); first = first || f.name; }
+      if(address.length < 5){ setErr('address','Please type your street address and town so we know where to come.'); first = first || f.address; }
+      if(digits.length < 10 || digits.length > 11){ setErr('phone','Please type a 10-digit phone number, like 203-555-0123.'); first = first || f.phone; }
+      if(!form.querySelector('input[name=salt]:checked')){ setErr('salt','Please choose Yes or No for salting.'); first = first || form.querySelector('input[name=salt]'); }
+      if(first){ first.focus(); return false; }
+    }
+    return true;
+  }
+
+  form.addEventListener('click', function(e){
+    var t = e.target.closest('button'); if(!t) return;
+    if(t.hasAttribute('data-add-salt')){
+      form.querySelector('input[name=salt][value=Yes]').checked = true; clearErr('salt');
+      if(current === 4){ buildReview(); document.getElementById('sendBtn').focus(); }
+      else { t.textContent = '✓ Salting added'; t.disabled = true; }
+      return;
+    }
+    if(t.hasAttribute('data-next')){ if(checkStep(current)) show(current+1); }
+    else if(t.hasAttribute('data-back')){ show(current-1); }
+    else if(t.hasAttribute('data-goto')){ show(+t.getAttribute('data-goto')); }
+  });
+  form.addEventListener('change', function(e){
+    if(e.target.name === 'areas') clearErr('areas');
+    if(e.target.name === 'salt'){ clearErr('salt'); if(e.target.value === 'No') showSaltTip(); }
+  });
+  ['name','address','phone'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', function(){ clearErr(id); });
+  });
+  /* Enter in a text box moves on instead of sending the whole form */
+  form.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' && e.target.tagName === 'INPUT' && current < 4){
+      e.preventDefault(); if(checkStep(current)) show(current+1);
+    }
+  });
+
+  /* Photos and videos */
+  function drawThumbs(){
+    thumbs.innerHTML = '';
+    files.forEach(function(file,i){
+      var li = document.createElement('li'), url = URL.createObjectURL(file), isVid = /^video\//.test(file.type);
+      var el = document.createElement(isVid ? 'video' : 'img');
+      el.src = url;
+      if(isVid){ el.muted = true; el.playsInline = true; el.preload = 'metadata'; el.setAttribute('aria-hidden','true'); }
+      else { el.alt = 'Photo '+(i+1); }
+      el.onload = el.onloadeddata = function(){ URL.revokeObjectURL(url); };
+      li.appendChild(el);
+      if(isVid){ var v = document.createElement('span'); v.className = 'vid'; v.textContent = '▶ Video'; li.appendChild(v); }
+      var rm = document.createElement('button');
+      rm.type = 'button'; rm.setAttribute('aria-label','Remove '+(isVid?'video ':'photo ')+(i+1));
+      rm.innerHTML = '<span aria-hidden="true">×</span>';
+      rm.addEventListener('click', function(){ files.splice(i,1); drawThumbs(); media.focus(); });
+      li.appendChild(rm);
+      thumbs.appendChild(li);
+    });
+    var n = files.length;
+    added.textContent = n ? '✓ '+n+(n===1?' item':' items')+' added. Add more any time.' : '';
+    photoNext.textContent = n ? 'Next' : 'Skip for now';
+  }
+  media.addEventListener('change', function(){
+    Array.prototype.forEach.call(media.files, function(f){ if(files.length < 12) files.push(f); });
+    media.value = '';
+    drawThumbs();
+  });
+
+  function details(){
+    var f = form.elements;
+    var areas = Array.prototype.map.call(form.querySelectorAll('input[name=areas]:checked'), function(c){ return c.value; });
+    var salt = form.querySelector('input[name=salt]:checked');
+    return {areas:areas.join(', '), name:f.name.value.trim(), address:f.address.value.trim(), phone:f.phone.value.trim(), salt:salt?salt.value:''};
+  }
+  function esc(t){ var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function buildReview(){
+    var d = details(), n = files.length;
+    var rows = [['Clear',d.areas],['Photos',n ? n+(n===1?' item':' items') : 'None yet'],['Name',d.name],['Address',d.address],['Phone',d.phone],['Salting',d.salt]];
+    document.getElementById('reviewList').innerHTML = rows.map(function(r){ return '<li><span>'+r[0]+'</span><b>'+esc(r[1])+'</b></li>'; }).join('');
+    /* Last chance: if the forecast calls for salting and they said no, offer it once more */
+    var nudge = document.getElementById('saltNudge');
+    nudge.hidden = !(saltAdvice && d.salt === 'No');
+    if(!nudge.hidden) nudge.innerHTML = tipHTML(saltAdvice, 'Add salting');
+    var canShareFiles = n && navigator.canShare && navigator.canShare({files:files});
+    document.getElementById('sendBtn').textContent = canShareFiles ? 'Send photos for my price' : 'Text it to us';
+    document.getElementById('sendNote').textContent = canShareFiles
+      ? 'Your phone will ask how to send it. Pick Messages and send it to 203-606-7553.'
+      : (n ? 'This opens a text to us with your details. Add the photos you took, then press send.'
+           : 'This opens a text to us with your details filled in. Just press send.');
+  }
+  function message(){
+    var d = details();
+    return 'New snow removal quote request\n'+
+      'Clear: '+d.areas+'\nName: '+d.name+'\nAddress: '+d.address+'\nPhone: '+d.phone+'\nSalting: '+d.salt+
+      (files.length ? '\nPhotos/videos: '+files.length : '');
+  }
+  function finish(shared){
+    document.getElementById('doneTitle').textContent = shared ? 'Got it. Thank you!' : 'Almost done!';
+    document.getElementById('doneText').innerHTML = shared
+      ? 'We\'ll look at your photos and text you your price. Pay with Zelle, Cash App or Venmo below.'
+      : 'Your text app should be open with your details. '+(files.length ? 'Add your photos, then ' : '')+'press send and we\'ll text you your price. Pay with Zelle, Cash App or Venmo below. Nothing opened? Call or text <a href="tel:'+PHONE+'">203-606-7553</a>.';
+    show(5);
+  }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(current !== 4) return;
+    var msg = message();
+    if(files.length && navigator.canShare && navigator.canShare({files:files})){
+      if(navigator.clipboard) navigator.clipboard.writeText('203-606-7553').catch(function(){});
+      navigator.share({files:files, title:'Snow removal quote', text:msg+'\n\nSend to: 203-606-7553'})
+        .then(function(){ finish(true); })
+        .catch(function(err){
+          if(err && err.name === 'AbortError') return; /* they closed the share sheet: stay put */
+          finish(false); window.location.href = 'sms:'+PHONE+'?&body='+encodeURIComponent(msg);
+        });
+      return;
+    }
+    finish(false);
+    window.location.href = 'sms:'+PHONE+'?&body='+encodeURIComponent(msg);
+  });
+  document.getElementById('startOver').addEventListener('click', function(){
+    form.reset(); files = []; drawThumbs(); showSaltTip(); show(1);
+  });
+})();
+
+  // Storm clips: load and play only while on screen; never under reduced motion or Data Saver
+  (function(){
+    var vids=document.querySelectorAll('.clip video'); if(!vids.length) return;
+    var still=(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||(navigator.connection&&navigator.connection.saveData);
+    if(still||!('IntersectionObserver' in window)) return;
+    var vo=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
+      if(e.isIntersecting){ if(!v.src) v.src=v.dataset.src; var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}); }
+      else v.pause();});},{threshold:.35});
+    vids.forEach(function(v){vo.observe(v);});
+  })();
+</script>
+</body>
+</html>
